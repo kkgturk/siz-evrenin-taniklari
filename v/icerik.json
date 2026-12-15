@@ -71,19 +71,11 @@
    "acik": false
   },
   {
-   "ad": "Kervanla Medine’ye",
+   "ad": "Devenin sırtında",
    "sayfa": "s. 123–192",
-   "metin": "Gece yürüyüşünden Uhud’a, deve sırtından Medine’ye.",
+   "metin": "Bekir’in devesinden kervanla Medine’ye: gece yürüyüşü, şafak, vaha, Uhud.",
    "gorsel": "/v/dn/yol.webp",
    "adres": "/yol/",
-   "acik": false
-  },
-  {
-   "ad": "Devenin sırtında",
-   "sayfa": "s. 111",
-   "metin": "Telefonunuzu çevirin: çöl, kervan ve devenin başı önünüzde.",
-   "gorsel": "/v/dn/deve.webp",
-   "adres": "/deve/",
    "acik": false
   },
   {
@@ -274,5 +266,156 @@
    "dosya": "/v/kapak.webp"
   }
  ],
- "kunye": "Roman · 13 × 19,5 cm · 246 sayfa · Kitapyurdu Doğrudan Yayıncılık"
+ "kunye": "Roman · 13 × 19,5 cm · 246 sayfa · Kitapyurdu Doğrudan Yayıncılık",
+ "youtube_videolar": [
+  {
+   "baslik": "Emevî Camii",
+   "id": "OWmfWxQnyFE",
+   "yayin": "2026-12-14T21:00:00+03:00"
+  },
+  {
+   "baslik": "Hafızadan parşömene",
+   "id": "07AYOXG3J9M",
+   "yayin": "2026-12-15T10:00:00+03:00"
+  },
+  {
+   "baslik": "Mescid-i Nebevî",
+   "id": "bkMKfwGvOY8",
+   "yayin": "2026-12-16T19:00:00+03:00"
+  },
+  {
+   "baslik": "Şam",
+   "id": "D-ibTbXBJec",
+   "yayin": "2026-12-17T10:00:00+03:00"
+  },
+  {
+   "baslik": "Yesrib'den Medine'ye",
+   "id": "-_sJ-ll5uDE",
+   "yayin": "2026-12-18T19:00:00+03:00"
+  },
+  {
+   "baslik": "Türk kölenin hayatı",
+   "id": "v075bpO877g",
+   "yayin": "2026-12-19T10:00:00+03:00"
+  },
+  {
+   "baslik": "Size kavuştum ya Resulullah",
+   "id": "ETAmLLhVr0g",
+   "yayin": "2026-12-20T19:00:00+03:00"
+  },
+  {
+   "baslik": "Kutlug",
+   "id": "8koLYWI5_mU",
+   "yayin": "2026-12-21T10:00:00+03:00"
+  },
+  {
+   "baslik": "Söz kalacak",
+   "id": "JVxxvzRwkt8",
+   "yayin": "2026-12-22T19:00:00+03:00"
+  },
+  {
+   "baslik": "Bu kadar küçük müydü?",
+   "id": "JpEcbPYD-VU",
+   "yayin": "2026-12-23T10:00:00+03:00"
+  },
+  {
+   "baslik": "Develer gülmez",
+   "id": "lBpXUkTFpxU",
+   "yayin": "2026-12-24T19:00:00+03:00"
+  },
+  {
+   "baslik": "Bunlar hadis değil",
+   "id": "FEIidpDqi0g",
+   "yayin": "2026-12-25T10:00:00+03:00"
+  },
+  {
+   "baslik": "Tef",
+   "id": "raa9hkPlMnM",
+   "yayin": "2026-12-26T19:00:00+03:00"
+  },
+  {
+   "baslik": "Kül rüyası",
+   "id": "TgOVtZgK2jw",
+   "yayin": "2026-12-27T10:00:00+03:00"
+  },
+  {
+   "baslik": "Evrenin yetim tanıkları",
+   "id": "FZQ_uusM9O8",
+   "yayin": "2026-12-28T19:00:00+03:00"
+  },
+  {
+   "baslik": "Ona söyleyemedim",
+   "id": "x8KxRlhKaXs",
+   "yayin": "2026-12-29T10:00:00+03:00"
+  },
+  {
+   "baslik": "Kimsenin okuyamadığı kitap",
+   "id": "3YOV8VP6-_k",
+   "yayin": "2026-12-31T10:00:00+03:00"
+  },
+  {
+   "baslik": "Çadırdaki parşömen",
+   "id": "wscNALWXUOg",
+   "yayin": "2027-01-01T19:00:00+03:00"
+  },
+  {
+   "baslik": "Bir tanık ne zaman tanıktır?",
+   "id": "MadTMuPU8uI",
+   "yayin": "2027-01-02T10:00:00+03:00"
+  },
+  {
+   "baslik": "Hakanın ipek çadırı",
+   "id": "Nr4H1iMz89g",
+   "yayin": "2027-01-03T19:00:00+03:00"
+  },
+  {
+   "baslik": "Otuz gün",
+   "id": "BpuHaGsMpNg",
+   "yayin": "2027-01-04T10:00:00+03:00"
+  },
+  {
+   "baslik": "Kervanda sabah ezanı",
+   "id": "zuHWwLhLQE0",
+   "yayin": "2027-01-05T19:00:00+03:00"
+  },
+  {
+   "baslik": "Yirmi beş dinar",
+   "id": "ym6d_jGX76I",
+   "yayin": "2027-01-06T10:00:00+03:00"
+  },
+  {
+   "baslik": "Ballar balını buldum (Yunus Emre)",
+   "id": "xD7TZpGYYLA",
+   "yayin": "2027-01-07T19:00:00+03:00"
+  },
+  {
+   "baslik": "Bir ben vardır bende (Yunus Emre)",
+   "id": "caCUopgtUk8",
+   "yayin": "2027-01-08T10:00:00+03:00"
+  },
+  {
+   "baslik": "Göçtü kervan (Yunus Emre)",
+   "id": "Ekn6Z6SFC8w",
+   "yayin": "2027-01-09T19:00:00+03:00"
+  },
+  {
+   "baslik": "Söz kalacak, söyleyiş gidecekti",
+   "id": "GgjZuRFgff4",
+   "yayin": "2027-01-10T10:00:00+03:00"
+  },
+  {
+   "baslik": "İki dürüst tanık, bir kapalı kapı",
+   "id": "vwrDQdBqW0c",
+   "yayin": "2027-01-11T19:00:00+03:00"
+  }
+ ],
+ "bekleme": {
+  "baslik": "Çıkınca ilk siz duyun",
+  "metin": "E-postanızı bırakın; kitap satışa çıktığı gün tek bir e-postayla haber verelim. Başka bir şey göndermeyiz.",
+  "form": "https://docs.google.com/forms/d/e/1FAIpQLScEuEJkcc3fHEIJlgd3euoaKy2Hq0jUHRoZseD_mvmmVxLnag/formResponse",
+  "ad": "entry.1782155835",
+  "eposta": "entry.496168337",
+  "onay": "entry.1974436593",
+  "onay_metni": "E-posta adresimin yalnızca kitap çıktığında bilgilendirme için kullanılmasını ve 6698 sayılı KVKK kapsamında işlenmesini kabul ediyorum."
+ }
 }
