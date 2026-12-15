@@ -1,0 +1,96 @@
+backend:
+  name: github
+  repo: kkgturk/siz-evrenin-taniklari
+  branch: main
+  commit_messages:
+    update: "Panelden güncellendi: {{path}}"
+site_url: https://evrenintaniklari.com
+display_url: https://evrenintaniklari.com
+logo_url: /v/kapak.webp
+locale: tr
+media_folder: v/yuklenen
+public_folder: /v/yuklenen
+collections:
+  - name: vitrin
+    label: "Vitrin (ana sayfa)"
+    files:
+      - name: icerik
+        label: Ana sayfa içeriği
+        file: v/icerik.json
+        format: json
+        fields:
+          - {name: baslik, label: Kitabın adı, widget: string}
+          - {name: yazarlar, label: Yazarlar, widget: string}
+          - {name: slogan, label: Kısa slogan, widget: string}
+          - {name: kapak, label: Kapak görseli, widget: image}
+          - {name: hero_gorsel, label: En üstteki büyük görsel, widget: image}
+          - name: ozet
+            label: "Roman özeti (paragraflar)"
+            widget: list
+            field: {name: p, label: Paragraf, widget: text}
+          - name: bolumler
+            label: Bölümler
+            widget: list
+            fields:
+              - {name: ad, label: Bölüm adı, widget: string}
+              - {name: kisi, label: Anlatıcı, widget: string}
+              - {name: yer, label: Yer ve yıl, widget: string}
+              - {name: metin, label: Kısa tanıtım, widget: text}
+          - name: satin
+            label: Kitabı edinin
+            widget: object
+            fields:
+              - {name: durum, label: Durum yazısı, widget: string}
+              - {name: baglanti, label: "Satın alma bağlantısı (boşsa düğme Haber ver olur)", widget: string, required: false}
+              - {name: dugme, label: Düğme yazısı, widget: string}
+          - name: sosyal
+            label: "Sosyal medya hesapları (boş bırakılan Yakında görünür)"
+            widget: object
+            fields:
+              - {name: youtube, label: YouTube adresi, widget: string, required: false}
+              - {name: instagram, label: Instagram adresi, widget: string, required: false}
+              - {name: x, label: X adresi, widget: string, required: false}
+              - {name: facebook, label: Facebook adresi, widget: string, required: false}
+          - name: duyurular
+            label: Duyurular
+            widget: list
+            fields:
+              - {name: tarih, label: Tarih, widget: string}
+              - {name: metin, label: Duyuru, widget: text}
+          - name: deneyimler
+            label: Deneyim kartları
+            widget: list
+            fields:
+              - {name: ad, label: Ad, widget: string}
+              - {name: sayfa, label: Kitaptaki sayfa, widget: string}
+              - {name: metin, label: Kısa açıklama, widget: text}
+              - {name: gorsel, label: Görsel, widget: image}
+              - {name: adres, label: Sayfa adresi, widget: string}
+              - {name: acik, label: "Herkese açık tadımlık mı?", widget: boolean, default: false}
+          - name: fragman
+            label: Fragman
+            widget: object
+            fields:
+              - {name: baslik, label: Başlık, widget: string}
+              - {name: video, label: "Video dosyası (mp4)", widget: file}
+              - {name: kapak, label: Kapak resmi, widget: image}
+          - name: videolar
+            label: Kısa videolar
+            widget: list
+            fields:
+              - {name: baslik, label: Başlık, widget: string}
+              - {name: video, label: "Video dosyası (mp4)", widget: file}
+              - {name: kapak, label: Kapak resmi, widget: image}
+          - name: alintilar
+            label: Alıntı kartları
+            widget: list
+            fields:
+              - {name: gorsel, label: Kart görseli, widget: image}
+              - {name: metin, label: "Kartın yazısı", widget: string, required: false}
+          - name: basin
+            label: Basın odası dosyaları
+            widget: list
+            fields:
+              - {name: ad, label: Ad, widget: string}
+              - {name: dosya, label: Dosya, widget: file}
+          - {name: kunye, label: Künye satırı, widget: string}
