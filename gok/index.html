@@ -35,10 +35,10 @@ const SAHNE={
   soz:'Buna rağmen yıldızlar alçalmış, çöl dinginleşmiş, onların sesine kulak veriyordu.',s:'Birinci Bölüm · s. 24',
   not:'Bu gök, o eylül gecesinin hesaplanmış göğüdür. Tarık adının anlamını birkaç gün sonra öğrenecekti: et-Târık, “karanlıkları delip geçen parlak yıldız” (s. 38). Güneyde parlayan Müşteri (Jüpiter).'},
  ay:{bas:'Eğri ay',yer:'Tebük ile Medine arası · Aralık 707 · şafak öncesi',lat:26.3,lon:38.3,t0:Date.UTC(707,11,30,1,40),dk:110,yon:115,
-  soz:'Ay, doğuda, ufkun az üstünde incecik yükselmişti. Şam’dan ayrıldıklarında dolunay vardı, şimdi bir yanı yenmiş gibi duran eğri bir ay.',s:'İkinci Bölüm · s. 180',
+  soz:'Ay, doğuda, ufkun az üstünde incecik yükselmişti. Şam’dan ayrıldıklarında dolunay vardı, şimdi bir yanı yenmiş gibi duran eğri bir ay.',s:'İkinci Bölüm · s. 181',
   not:'Romanın yılı Velîd’in Medine’deki inşaatının yıllarıdır. 17 Aralık 707’de dolunay vardı; on üç gün sonra, şafaktan önce doğuda tam romandaki gibi ince bir hilal ve üstünde Zühre (Venüs) doğar.'},
  tarik:{bas:'Sadece Tarık kalmıştı',yer:'Uhud’a yaklaşırken · Ocak 708 · şafak',lat:24.6,lon:39.6,t0:Date.UTC(707,11,31,23,50),dk:270,yon:118,
-  soz:'Karanlıkları delen yıldızlar, güneşe mağlup olarak sönüyordu. Sadece Tarık kalmıştı gökte.',s:'İkinci Bölüm · s. 191',
+  soz:'Karanlıkları delen yıldızlar, güneşe mağlup olarak sönüyordu. Sadece Tarık kalmıştı gökte.',s:'İkinci Bölüm · s. 192',
   not:'Zamanı akıtın: gökyüzü ağardıkça yıldızlar teker teker söner. En son sönen, doğu göğündeki Zühre’dir; kervandakiler ona “Tarık” der.'}};
 let k=(location.hash||'#hicret').slice(1);if(!SAHNE[k])k='hicret';let S=SAHNE[k];
 const sec=document.getElementById('sec');Object.entries(SAHNE).forEach(([a,v])=>{const b=document.createElement('a');b.className='d'+(a===k?' on':'');b.href='#'+a;b.textContent=v.bas;if(a===k)b.style.background='rgba(200,160,90,.55)';sec.append(b)});

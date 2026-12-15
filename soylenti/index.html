@@ -18,9 +18,9 @@
 .secim{display:flex;gap:10px;flex-wrap:wrap}
 @keyframes gel{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 </style></head><body><main>
-<div class="ust">İkinci Bölüm · s. 113</div>
+<div class="ust">İkinci Bölüm · s. 114</div>
 <h1>Kesik baş bulundu</h1>
-<blockquote>O sırada çocuk uğultuları da sokağı doldurmaya başladı, “Kesik baş bulundu,” diye bağırışmalar dört yandan geliyordu.<small>İkinci Bölüm · s. 113</small></blockquote>
+<blockquote>O sırada çocuk uğultuları da sokağı doldurmaya başladı, “Kesik baş bulundu,” diye bağırışmalar dört yandan geliyordu.<small>İkinci Bölüm · s. 114</small></blockquote>
 <p>Şam’da yeni caminin temeli kazılıyor. Bir şey bulunuyor ve söz ağızdan ağıza geçmeye başlıyor. Zincirin bir halkası sizsiniz: duyduğunuzu sıradakine nasıl aktaracaksınız?</p>
 <ol class="zincir" id="z"></ol>
 <div id="sor" class="kart"></div>
@@ -53,7 +53,7 @@ function sonraki(){
 function bitir(){const bozuk=zincir.filter(x=>x.bozuk).length,isnadli=zincir.every(x=>!x.bozuk);
  let s=`<p>Zincirde ${zincir.length} halka var; ${bozuk?bozuk+' halkada söz ballandırıldı.':'hiçbir halkada söz değişmedi.'}</p>`;
  s+= isnadli?`<p>Her halka kimden duyduğunu söyledi. Bu yüzden sözü geri, ilk göze kadar izleyebilirsiniz: amele bir sandık ve bir baş gördü, o kadar. Kimin başı olduğunu kimse görmedi.</p>`:`<p>Bir halka “herkes konuşuyor” dediği anda zincir koptu. Artık sözün ilk gözü bulunamaz; sözün kendisi büyüdükçe büyür.</p>`;
- s+=`<blockquote>Ahmet, “Nereden Yahya Peygamber’e ait olduğunu çıkarmışlar?” diye sordu.<small>İkinci Bölüm · s. 113</small></blockquote><p class="not">Bekir’in kervanı Medine’ye bu yüzden yazıyla gidiyordu: sözün kimden geldiğini, isimleriyle, sırasıyla kaydetmek için. Hadis âlimleri buna isnad dedi.</p><button id="yeni">Bir daha deneyin</button>`;
+ s+=`<blockquote>Ahmet, “Nereden Yahya Peygamber’e ait olduğunu çıkarmışlar?” diye sordu.<small>İkinci Bölüm · s. 114</small></blockquote><p class="not">Bekir’in kervanı Medine’ye bu yüzden yazıyla gidiyordu: sözün kimden geldiğini, isimleriyle, sırasıyla kaydetmek için. Hadis âlimleri buna isnad dedi.</p><button id="yeni">Bir daha deneyin</button>`;
  sor.innerHTML=s;document.getElementById('yeni').onclick=()=>{z.innerHTML='';zincir=[];adim=0;sonraki()}}
 sonraki();
 </script></body></html>

@@ -33,12 +33,12 @@ input[type=range]{width:100%;margin:14px 0 0;accent-color:#127a78;height:28px}
 </main>
 <script>
 const Y={
- emevi:{ust:'İkinci Bölüm · s. 84',bas:'Şam’da bir avlunun üç çağı',img:['emevi-1-roma','emevi-2-kilise','emevi-3-cami'],cag:[['Jüpiter Tapınağı','I.–IV. yüzyıl'],['Yahya Kilisesi','IV.–VIII. yüzyıl'],['Emevî Camii','706–715']],
-  soz:'Anlatılanlara göre Roma’nın tanrısı Jüpiter’e, ardından Vaftizci Yahya Kilisesi’ne ev sahipliği yapan bu yer şimdi camiye dönüşürken bir sahabeyi de ağırlayacak mıydı?',s:'İkinci Bölüm · s. 84',not:'Velîd b. Abdülmelik’in camisi, Roma tapınağının dış duvarlarını ve köşe kulelerini korudu; kulelerden ikisi minare oldu. Bekir’in yürüdüğü yıllarda avlu hem şantiye hem pazardı.'},
- mescid:{ust:'Üçüncü Bölüm · s. 208',bas:'Medine’de mescidin üç çağı',img:['mescid-3-nebi','mescid-2-osman','mescid-1-velid'],cag:[['Kerpiç ve hurma','622'],['Hz. Osman’ın taş mescidi','649–650'],['Velîd’in genişletmesi','707–710']],
-  soz:'Osman ki Allah ondan bin kez razı olsun, mescidi kerpiçten alıp oymalı taşa, hurma gövdelerinden taş sütunlara çevirmişti.',s:'Üçüncü Bölüm · s. 208',not:'Romanın Üçüncü Bölümü bu son genişlemenin günlerinde geçer: odalar yıkılır, minareler ilk kez yükselir, ve Mahmud hepsine tanıklık eder.'},
- sam:{ust:'İkinci Bölüm · s. 99',bas:'Şam’ın iki yüzü',img:['sam-1-bizans','sam-2-emevi'],cag:[['Bizans Şam’ı','634’ten önce'],['Emevî başkenti','706']],
-  soz:'Babam der ki, Şam üç dille yönetiliyor; halk Süryanice dertleşiyor, kilise Rumca dua ediyor ama saray Arapça buyuruyor.',s:'İkinci Bölüm · s. 99',not:'Müslümanlar Şam’ı aldıklarında şehri yıkmadılar; defterleriyle, kâtipleriyle birlikte devraldılar.'}};
+ emevi:{ust:'İkinci Bölüm · s. 85',bas:'Şam’da bir avlunun üç çağı',img:['emevi-1-roma','emevi-2-kilise','emevi-3-cami'],cag:[['Jüpiter Tapınağı','I.–IV. yüzyıl'],['Yahya Kilisesi','IV.–VIII. yüzyıl'],['Emevî Camii','706–715']],
+  soz:'Anlatılanlara göre Roma’nın tanrısı Jüpiter’e, ardından Vaftizci Yahya Kilisesi’ne ev sahipliği yapan bu yer şimdi camiye dönüşürken bir sahabeyi de ağırlayacak mıydı?',s:'İkinci Bölüm · s. 85',not:'Velîd b. Abdülmelik’in camisi, Roma tapınağının dış duvarlarını ve köşe kulelerini korudu; kulelerden ikisi minare oldu. Bekir’in yürüdüğü yıllarda avlu hem şantiye hem pazardı.'},
+ mescid:{ust:'Üçüncü Bölüm · s. 210',bas:'Medine’de mescidin üç çağı',img:['mescid-3-nebi','mescid-2-osman','mescid-1-velid'],cag:[['Kerpiç ve hurma','622'],['Hz. Osman’ın taş mescidi','649–650'],['Velîd’in genişletmesi','707–710']],
+  soz:'Osman ki Allah ondan bin kez razı olsun, mescidi kerpiçten alıp oymalı taşa, hurma gövdelerinden taş sütunlara çevirmişti.',s:'Üçüncü Bölüm · s. 210',not:'Romanın Üçüncü Bölümü bu son genişlemenin günlerinde geçer: odalar yıkılır, minareler ilk kez yükselir, ve Mahmud hepsine tanıklık eder.'},
+ sam:{ust:'İkinci Bölüm · s. 100',bas:'Şam’ın iki yüzü',img:['sam-1-bizans','sam-2-emevi'],cag:[['Bizans Şam’ı','634’ten önce'],['Emevî başkenti','706']],
+  soz:'Babam der ki, Şam üç dille yönetiliyor; halk Süryanice dertleşiyor, kilise Rumca dua ediyor ama saray Arapça buyuruyor.',s:'İkinci Bölüm · s. 100',not:'Müslümanlar Şam’ı aldıklarında şehri yıkmadılar; defterleriyle, kâtipleriyle birlikte devraldılar.'}};
 let k=(location.hash||'#emevi').slice(1);if(!Y[k])k='emevi';
 const $=i=>document.getElementById(i);
 const sec=$('sec');Object.entries(Y).forEach(([a,v])=>{const e=document.createElement('a');e.className='dugme'+(a===k?' on':'');e.href='#'+a;e.textContent=v.bas.replace('’de ','’de ');sec.append(e)});

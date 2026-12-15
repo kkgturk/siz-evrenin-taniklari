@@ -48,7 +48,7 @@
  "deneyimler": [
   {
    "ad": "Sadece Tarık kalmıştı",
-   "sayfa": "s. 191",
+   "sayfa": "s. 192",
    "metin": "708 yılının o şafağının gerçek göğü. Yıldızlar söner, Zühre kalır.",
    "gorsel": "/v/dn/gok.webp",
    "adres": "/gok/#tarik",
@@ -56,7 +56,7 @@
   },
   {
    "ad": "Kesik baş bulundu",
-   "sayfa": "s. 113",
+   "sayfa": "s. 114",
    "metin": "Bir söylenti elden ele geçerken nasıl büyür? Zincirin halkası sizsiniz.",
    "gorsel": "/v/dn/soylenti.webp",
    "adres": "/soylenti/",
@@ -64,7 +64,7 @@
   },
   {
    "ad": "Şam’da Ahmet’le",
-   "sayfa": "s. 55–81",
+   "sayfa": "s. 61",
    "metin": "Bekir’in gözünden Şam pazarı, Jüpiter kemeri, avlu ve yatsı vedası.",
    "gorsel": "/v/dn/sam.webp",
    "adres": "/sam/",
@@ -72,7 +72,7 @@
   },
   {
    "ad": "Devenin sırtında",
-   "sayfa": "s. 123–192",
+   "sayfa": "s. 124",
    "metin": "Bekir’in devesinden kervanla Medine’ye: gece yürüyüşü, şafak, vaha, Uhud.",
    "gorsel": "/v/dn/yol.webp",
    "adres": "/yol/",
@@ -80,7 +80,7 @@
   },
   {
    "ad": "Bir avlunun üç çağı",
-   "sayfa": "s. 84",
+   "sayfa": "s. 62",
    "metin": "Jüpiter tapınağından kiliseye, kiliseden Emevî camiine.",
    "gorsel": "/v/dn/zaman.webp",
    "adres": "/zaman/#emevi",
@@ -96,7 +96,7 @@
   },
   {
    "ad": "Tüccarın sözü",
-   "sayfa": "s. 137",
+   "sayfa": "s. 138",
    "metin": "Deveye binişinizden mizacınızı okusun.",
    "gorsel": "/v/dn/mizac.webp",
    "adres": "/mizac/",
@@ -104,7 +104,7 @@
   },
   {
    "ad": "Dizbağı",
-   "sayfa": "s. 156–158",
+   "sayfa": "s. 158",
    "metin": "Devenizi bağlar mısınız, bırakır mısınız?",
    "gorsel": "/v/dn/dizbagi.webp",
    "adres": "/dizbagi/",
@@ -112,7 +112,7 @@
   },
   {
    "ad": "Eğri ay",
-   "sayfa": "s. 180",
+   "sayfa": "s. 182",
    "metin": "Aralık 707 şafağında hilal ve Zühre.",
    "gorsel": "/v/dn/gokay.webp",
    "adres": "/gok/#ay",
@@ -120,10 +120,34 @@
   },
   {
    "ad": "Süryanice parşömen",
-   "sayfa": "s. 187",
+   "sayfa": "s. 58",
    "metin": "Mum ışığında okunmayan satırlar.",
    "gorsel": "/v/dn/parsomen.webp",
    "adres": "/parsomen/",
+   "acik": false
+  },
+  {
+   "ad": "Hicret yolunda bir gece",
+   "sayfa": "s. 24",
+   "metin": "622 Eylül’ünün gerçek göğü, saat saat.",
+   "gorsel": "/v/dn/gokay.webp",
+   "adres": "/gok/#hicret",
+   "acik": false
+  },
+  {
+   "ad": "Şam’ın iki yüzü",
+   "sayfa": "s. 100",
+   "metin": "Bizans’tan Emevî’ye bir şehir.",
+   "gorsel": "/v/dn/zaman.webp",
+   "adres": "/zaman/#sam",
+   "acik": false
+  },
+  {
+   "ad": "Mescidin üç çağı",
+   "sayfa": "s. 209",
+   "metin": "Mescid-i Nebevî’nin genişleyişi.",
+   "gorsel": "/v/dn/zaman.webp",
+   "adres": "/zaman/#mescid",
    "acik": false
   },
   {
