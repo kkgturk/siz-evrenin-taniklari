@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şam’da Ahmet’le · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Bekir’in gözünden Şam: Ahmet’le pazardan geçip Jüpiter Tapınağı’nın kemerinin altından, taş sokaklardan Ahmet’in evine yürüyün. Merve Özgenç Güler ve Kadir Kaan Güler’in romanından.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/sam/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Şam’da Ahmet’le · Bekir’in gözünden">
+<meta property="og:description" content="Kent iyiden iyiye kalabalıklaşmıştı artık. Bekir’in gözünden Şam’ın sokaklarında yürüyün.">
+<meta property="og:url" content="https://kkgturk.github.io/siz-evrenin-taniklari/sam/">
+<meta property="og:image" content="https://kkgturk.github.io/siz-evrenin-taniklari/sam/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"EB Garamond",Georgia,serif;color:#f3e8d2}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.ui{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ui h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(20px,3.4vw,30px);margin:0;line-height:1.1}
+.ui p{margin:2px 0 0;font-size:13px;opacity:.9;letter-spacing:.08em}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+button{font:inherit;font-size:14px;color:#f3e8d2;background:rgba(20,14,8,.55);border:1px solid rgba(243,232,210,.35);border-radius:20px;padding:6px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+button[aria-pressed=true]{background:rgba(200,150,80,.55)}
+.soz{position:fixed;left:50%;bottom:calc(46px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(660px,90vw);text-align:center;pointer-events:none;transition:opacity 2s;opacity:0;text-shadow:0 1px 10px rgba(0,0,0,1),0 0 3px rgba(0,0,0,.8)}
+.soz q{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.7vw,26px);quotes:"“" "”"}
+.soz small{display:block;margin-top:6px;font-size:13px;letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+.ipucu{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-size:16px;background:rgba(0,0,0,.45);padding:10px 16px;border-radius:24px;transition:opacity 1.5s;pointer-events:none}
+.alt{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:13px}
+.alt a{color:#f3e8d2;opacity:.75}
+.noktalar{display:flex;gap:8px}
+.noktalar i{width:9px;height:9px;border-radius:50%;background:rgba(243,232,210,.3);cursor:pointer;display:block}
+.noktalar i.on{background:#e8c48a}
+#perde{position:fixed;inset:0;background:#efe4cf;opacity:0;pointer-events:none;transition:opacity 1.4s}
+#yuk{position:fixed;inset:0;display:grid;place-items:center;background:#0b0907;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;transition:opacity 1s;text-align:center;padding:20px}
+#son{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,6,4,.78);text-align:center;padding:24px}
+#son div{max-width:520px}#son q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3.4vw,30px);display:block;quotes:"“" "”"}
+#son a,#son button{display:inline-block;margin:18px 8px 0;color:#f3e8d2}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<div id="yuk">Şam’ın sokakları…</div>
+<div class="ui"><div><h1>Şam’da Ahmet’le</h1><p id="yer">Bekir’in gözünden</p></div>
+<div class="btns"><button id="bses" aria-pressed="false">Ses</button><button id="byur" aria-pressed="true">Yürü</button><button id="bgyro" hidden>Telefonla bak</button></div></div>
+<div class="ipucu" id="ipucu">Sürükleyerek etrafınıza bakın</div>
+<div class="soz" id="soz"><q id="sozq"></q><small id="sozk"></small></div>
+<div id="perde"></div>
+<div class="alt"><a href="../">← Kitabın sitesi</a><div class="noktalar" id="nokta"></div><a href="../deve/">Devenin sırtında →</a></div>
+<div id="son"><div><q>Şam arkasında ince çizgi olarak kalmıştı.</q><small style="letter-spacing:.12em">İKİNCİ BÖLÜM · S. 123</small><br><a href="../deve/">Kervana katılın: devenin sırtında →</a><br><button id="bastan">Baştan yürü</button></div></div>
+<script type="module">
+import * as THREE from 'three';
+const SAHNE=[
+ {img:'img/s1-pazar.jpg',yer:'Şam pazarı',soz:'Kent iyiden iyiye kalabalıklaşmıştı artık. Şehirden yükselen uğultular inşaat seslerine karışıyordu.',s:61,ses:'pazar'},
+ {img:'img/s2-tapinak.jpg',yer:'Jüpiter Tapınağı’nın kalıntıları',soz:'Şimdi ameleler, o asırlık taş blokları yeni caminin temeline taşımak üzere dev makaralar ve halatlarla yerinden oynatmaya çalışıyor, her sarsıntıda etrafa bir kireç tozu yayılıyordu.',s:62,ses:'insaat'},
+ {img:'img/s3-sokak.jpg',yer:'Dar bir sokak',soz:'Burada evler pazar yerindeki gürültüden uzak, taş duvarlarla çevriliydi.',s:62,ses:'sokak'},
+ {img:'img/s4-kapi.jpg',yer:'Ahmet’in evinin kapısı',soz:'Ahmet’in evinin kapısı, tahtadan olmasına rağmen üzerine işlenmiş geometrik nakışlarla süslüydü.',s:62,ses:'sokak'},
+ {img:'img/s5-avlu.jpg',yer:'Avlu',soz:'Avluya doğru girdiklerinde ortada küçük bir havuz, kenarlarında nar ağaçları, yerlerde ise Acem işi olduğu belli olan renkli kilimler seriliydi.',s:62,ses:'avlu'},
+ {img:'img/s6-gece.jpg',yer:'Yatsıdan sonra',soz:'Gerek yok, Şam ile tek başına vedalaşmam lazım.',s:81,ses:'gece'}
+];
+const SURE=34; // saniye/sahne
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(R.domElement);
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);cam.rotation.order='YXZ';
+const ARC=THREE.MathUtils.degToRad(150),RAD=10;
+function hfov(){return 2*Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov)/2)*cam.aspect)}
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+const loader=new THREE.TextureLoader();
+function yuz(tex){const asp=tex.image.width/tex.image.height;const h=RAD*ARC/asp;
+ const g=new THREE.CylinderGeometry(RAD,RAD,h,96,1,true,Math.PI-ARC/2,ARC);
+ const m=new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false});
+ const me=new THREE.Mesh(g,m);me.scale.x=-1;me.userData.h=h;return me}
+// silindir yüzü kameraya (−z) baksın: thetaStart ayarı ile ortası −z’de
+const tex=[],mesh=[];let hazir=0;
+SAHNE.forEach((s,i)=>{loader.load(s.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();tex[i]=t;mesh[i]=yuz(t);S.add(mesh[i]);hazir++;if(i===0)basla()})});
+// toz zerrecikleri (yakın plan, hareket hissi)
+const tozG=new THREE.BufferGeometry(),TN=500,tp=new Float32Array(TN*3);for(let i=0;i<TN;i++){tp[i*3]=(Math.random()-.5)*8;tp[i*3+1]=(Math.random()-.5)*4;tp[i*3+2]=-Math.random()*8}
+tozG.setAttribute('position',new THREE.BufferAttribute(tp,3));
+const tozT=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');const r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,240,210,1)');r.addColorStop(1,'rgba(255,240,210,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+const toz=new THREE.Points(tozG,new THREE.PointsMaterial({size:.035,map:tozT,transparent:true,opacity:.55,depthWrite:false}));S.add(toz);
+// bakış
+let yaw=0,pitch=0,dragging=false,lx=0,ly=0,gyro=false,g0=null,elle=0;
+const ip=document.getElementById('ipucu');
+R.domElement.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;R.domElement.setPointerCapture(e.pointerId);ip.style.opacity=0});
+addEventListener('pointerup',()=>dragging=false);
+addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lx)*.0035;pitch+=(e.clientY-ly)*.003;lx=e.clientX;ly=e.clientY;elle=performance.now()});
+if('DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){const b=document.getElementById('bgyro');b.hidden=false;b.onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}}catch(e){}gyro=!gyro;g0=null;b.setAttribute('aria-pressed',gyro);ip.style.opacity=0}}
+addEventListener('deviceorientation',e=>{if(!gyro||e.alpha==null)return;if(g0===null)g0={a:e.alpha,y:yaw};let d=e.alpha-g0.a;if(d>180)d-=360;if(d<-180)d+=360;yaw=g0.y+d*Math.PI/180;pitch=((e.beta||90)-85)*Math.PI/180*.7;elle=performance.now()});
+// yürü/dur
+let yuru=true;document.getElementById('byur').onclick=e=>{yuru=!yuru;e.target.textContent=yuru?'Yürü':'Dur';e.target.setAttribute('aria-pressed',yuru)};
+// sahne akışı
+let cur=-1,t0=0,yol=0,walkT=0;const perde=document.getElementById('perde'),soz=document.getElementById('soz');
+const nk=document.getElementById('nokta');SAHNE.forEach((s,i)=>{const d=document.createElement('i');d.title=s.yer;d.onclick=()=>git(i);nk.append(d)});
+function git(i){if(!mesh[i]){setTimeout(()=>git(i),300);return}
+ document.getElementById('son').style.display='none';
+ perde.style.opacity=cur<0?0:.85;
+ setTimeout(()=>{mesh.forEach((m,k)=>{if(m){m.visible=k===i;m.material.opacity=k===i?1:0}});cur=i;yol=0;yaw=0;pitch=0;
+  perde.style.opacity=0;document.getElementById('yer').textContent='Bekir’in gözünden · '+SAHNE[i].yer;
+  [...nk.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  soz.style.opacity=0;setTimeout(()=>{document.getElementById('sozq').textContent=SAHNE[i].soz;document.getElementById('sozk').textContent='İkinci Bölüm · s. '+SAHNE[i].s;soz.style.opacity=1},1800);
+  setTimeout(()=>{if(cur===i)soz.style.opacity=0},SURE*1000-5000);
+  sesSahne(SAHNE[i].ses)},cur<0?0:1400)}
+function basla(){document.getElementById('yuk').style.opacity=0;setTimeout(()=>document.getElementById('yuk').remove(),1000);git(0);setTimeout(()=>ip.style.opacity=0,6000);requestAnimationFrame(tick)}
+document.getElementById('bastan').onclick=()=>git(0);
+// ses (kodla: adım, uğultu, keski, su, cırcır)
+let AC=null,master=null,sesAcik=false,amb=null,ambF=null,olay=null;
+function gurultu(){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}const s=AC.createBufferSource();s.buffer=b;s.loop=true;return s}
+function sesKur(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+ const n=gurultu();ambF=AC.createBiquadFilter();ambF.type='bandpass';ambF.frequency.value=400;ambF.Q.value=.7;amb=AC.createGain();amb.gain.value=.2;n.connect(ambF).connect(amb).connect(master);n.start();sesSahne(SAHNE[Math.max(cur,0)].ses)}
+let sesTur='pazar';function sesSahne(t){sesTur=t;if(!AC)return;const T=AC.currentTime;const k={pazar:[500,.5],insaat:[380,.45],sokak:[260,.12],avlu:[900,.06],gece:[300,.05]}[t];ambF.frequency.setTargetAtTime(k[0],T,1);amb.gain.setTargetAtTime(k[1],T,1)}
+function tik(f,d,v,tip='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=tip;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+d)}
+function adim(){if(!AC||!sesAcik)return;const b=AC.createBuffer(1,AC.sampleRate*.12,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=sesTur==='avlu'?1400:700;const g=AC.createGain();g.gain.value=.35;s.connect(f).connect(g).connect(master);s.start()}
+setInterval(()=>{if(!AC||!sesAcik)return;const r=Math.random();
+ if(sesTur==='insaat'&&r<.55){tik(1800+Math.random()*900,.18,.12,'triangle');setTimeout(()=>tik(2100+Math.random()*600,.15,.08,'triangle'),140)}
+ if(sesTur==='pazar'&&r<.25)tik(700+Math.random()*300,.08,.04,'square');
+ if(sesTur==='avlu'&&r<.7){tik(1200+Math.random()*1600,.06,.03)}
+ if(sesTur==='gece'&&r<.8){for(let k=0;k<3;k++)setTimeout(()=>tik(4300,.04,.025),k*70)}
+ if(sesTur==='sokak'&&r<.12)tik(2600,.25,.02)},900);
+document.getElementById('bses').onclick=e=>{if(!AC)sesKur();sesAcik=!sesAcik;AC.resume();master.gain.setTargetAtTime(sesAcik?.9:0,AC.currentTime,.4);e.target.setAttribute('aria-pressed',sesAcik)};
+// döngü
+let last=performance.now(),sonAdim=0;
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(cur>=0&&yuru){yol+=dt;walkT+=dt}
+ const p=Math.min(1,yol/SURE);
+ // yürüyüş: ileri yaklaşma (fov daralır), baş sallanması
+ const ph=walkT*Math.PI*2/1.1;
+ const bob=yuru?Math.sin(ph*2)*.012:0,sw=yuru?Math.sin(ph)*.012:0;
+ // kendiliğinden bakınma (kullanıcı dokunmadıysa)
+ const bos=(now-elle)>4000&&!gyro;const oto=bos?Math.sin(now/5200)*.22+Math.sin(now/2300)*.05:0;
+const hH=mesh[cur]?mesh[cur].userData.h:11;const f0=Math.min(56,THREE.MathUtils.radToDeg(2*Math.atan(hH/2/RAD))*.95);cam.fov=f0-14*p;cam.updateProjectionMatrix();
+ const vf=THREE.MathUtils.degToRad(cam.fov);const vlim=Math.max(0,Math.atan(hH/2/RAD)-vf/2-.01);pitch=Math.max(-vlim,Math.min(vlim,pitch));
+ const hf=hfov(),lim=Math.max(0,ARC/2-hf/2-.02);yaw=Math.max(-lim,Math.min(lim,yaw));
+ const yy=Math.max(-lim,Math.min(lim,yaw+oto*(lim>0?1:0)));
+ cam.rotation.set(Math.max(-vlim,Math.min(vlim,pitch+bob)),yy+sw*.5,sw*.6);
+ cam.position.set(0,0,0);
+ if(yuru&&walkT-sonAdim>.55){sonAdim=walkT;adim()}
+ // toz
+ const a=tozG.attributes.position;for(let i=0;i<TN;i++){let z=a.getZ(i)+(yuru?dt*.6:0);let y=a.getY(i)+Math.sin(now/1000+i)*.0005;if(z>0)z-=8;a.setZ(i,z);a.setY(i,y)}a.needsUpdate=true;
+ toz.material.opacity=cur===1?.75:cur===5?.0:cur===4?.25:.4;
+ if(cur>=0&&yol>=SURE&&yuru){if(cur<SAHNE.length-1)git(cur+1);else{yuru=false;document.getElementById('son').style.display='grid';yuru=true;yol=-1e9}}
+ R.render(S,cam);requestAnimationFrame(tick)}
+</script>
+</body>
+</html>
