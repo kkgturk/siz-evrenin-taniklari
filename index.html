@@ -113,11 +113,27 @@ ol.club li{margin:0 0 12px}
 footer{background:var(--night);color:#a99d86;font-size:15px;padding:28px 0}
 @media(max-width:760px){.hero .wrap,.head,.grid{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.ilahi{margin-top:18px;max-width:34em}
+.ilahi .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;padding:0}
+.ilahi .yt span{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px;text-align:left}
+.ilahi .yt i{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(200,40,30,.9)}
+.ilahi .yt i:after{content:"";position:absolute;left:26px;top:13px;border-left:16px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ilahi iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.fonlist{list-style:none;padding:0;margin:18px 0 0;max-width:46em}
+.fonlist li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 6px;scroll-margin-top:90px}
+.fonlist li.on{background:rgba(255,255,255,.06);border-radius:8px}
+.fonlist button{grid-row:span 2;min-width:46px;height:46px;border-radius:50%;padding:0;font-size:18px}
+.fonlist .s{font-size:13px;color:var(--soft)}
+.fonlist .d{grid-column:2;font-size:14.5px;color:var(--soft)}
+.fonlist h4{margin:0;font-weight:500;font-size:17px}
+.fonbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;gap:12px;padding:10px 16px;background:rgba(14,16,30,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.fonbar.on{display:flex}.fonbar b{font-weight:500;flex:1;font-size:15px}.fonbar small{color:var(--soft);display:block;font-size:12.5px}
+.fonbar button{padding:8px 12px}
 </style>
 </head>
 <body>
 <nav><div class="wrap" id="nav">
-<a href="#giris">Giriş</a><a href="#birinci">Birinci Bölüm</a><a href="#ikinci">İkinci Bölüm</a><a href="#ucuncu">Üçüncü Bölüm</a><a href="#zincir">Tanıklık zinciri</a><a href="#yol">Bekir’in yolu</a><a href="#dinle">Dinle</a><a href="#paylas">Paylaş</a><a href="#kulup">Kitap kulübü</a><a href="cocuk/">Çocuklar için</a><a href="#son">Son sayfa</a>
+<a href="#giris">Giriş</a><a href="#birinci">Birinci Bölüm</a><a href="#ikinci">İkinci Bölüm</a><a href="#ucuncu">Üçüncü Bölüm</a><a href="#zincir">Tanıklık zinciri</a><a href="#yol">Bekir’in yolu</a><a href="#dinle">Dinle</a><a href="#fon">Fon müziği</a><a href="#paylas">Paylaş</a><a href="#kulup">Kitap kulübü</a><a href="cocuk/">Çocuklar için</a><a href="#son">Son sayfa</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -156,6 +172,13 @@ footer{background:var(--night);color:#a99d86;font-size:15px;padding:28px 0}
 <p class="kicker">Sesli sahneler</p><h2>Dinle</h2>
 <p style="max-width:40em" class="note">Seçilen sahneler, cihazınızın Türkçe sesiyle okunur. Okunan paragraf işaretlenir. Yazarların kendi seslendirmesi eklendiğinde burada yer alacak.</p>
 <div id="scenes"></div>
+</div></section>
+
+<section class="part tool" id="fon"><div class="wrap">
+<p class="kicker">Okurken dinleyin</p><h2>Fon müziği</h2>
+<p style="max-width:40em">Kitap yirmi iki okuma bölümüne ayrıldı. Her bölümün başındaki karekod, o sayfaların havasına göre yazılmış bir ney, kanun ve def ezgisini açar. Müzik kesintisiz döner; siz okumayı sürdürürken arka planda çalar. Bir sonraki karekoda geldiğinizde ezgi de değişir.</p>
+<p class="note" style="max-width:40em">Ezgiler bu kitap için bilgisayarda üretildi, makamları sahnelere göre seçildi. Telefonunuzun sesini kısık tutmanız önerilir.</p>
+<ol class="fonlist" id="fonlist"><li id="f-1"><button data-fon="1" aria-label="Veda ve şehadet çal">▶</button><div><span class="s">s. 13–24</span><h4>Veda ve şehadet</h4></div><p class="d">Mekke’de son gün: babanın vedası, yola çıkış, kelime-i şehadet.</p></li><li id="f-2"><button data-fon="2" aria-label="Putların dağları çal">▶</button><div><span class="s">s. 24–30</span><h4>Putların dağları</h4></div><p class="d">Çöl yolu, dağlar ve deve: gergin, ağır adımlı bir yürüyüş.</p></li><li id="f-3"><button data-fon="3" aria-label="Tabircinin mezarı çal">▶</button><div><span class="s">s. 32–43</span><h4>Tabircinin mezarı</h4></div><p class="d">Rüya, ölü tabirci ve çölde gömme: karanlık, sorgulayan.</p></li><li id="f-4"><button data-fon="4" aria-label="Kavuşma çal">▶</button><div><span class="s">s. 43–50</span><h4>Kavuşma</h4></div><p class="d">Yesrib’e varış, defler ve Resulullah’ın gelişi: sevinç.</p></li><li id="f-5"><button data-fon="5" aria-label="Parşömen kokusu çal">▶</button><div><span class="s">s. 55–64</span><h4>Parşömen kokusu</h4></div><p class="d">Şam’da kitapçılar çarşısı, varrakın odası: merak.</p></li><li id="f-6"><button data-fon="6" aria-label="Şam çarşısı çal">▶</button><div><span class="s">s. 65–74</span><h4>Şam çarşısı</h4></div><p class="d">Terzi, Vehb, mescidin ışığı: hafif, gündelik.</p></li><li id="f-7"><button data-fon="7" aria-label="Halka ve hatıra çal">▶</button><div><span class="s">s. 75–81</span><h4>Halka ve hatıra</h4></div><p class="d">İbn Şihab’ın halkası, Cebele Usta’nın hac anısı, Şam’la veda.</p></li><li id="f-8"><button data-fon="8" aria-label="Harezmî’nin hikâyesi çal">▶</button><div><span class="s">s. 82–93</span><h4>Harezmî’nin hikâyesi</h4></div><p class="d">Harezm’den gelen ihtiyar, Emevî camiinin ustaları: hayranlık.</p></li><li id="f-9"><button data-fon="9" aria-label="Okunmayan dil çal">▶</button><div><span class="s">s. 94–103</span><h4>Okunmayan dil</h4></div><p class="d">Süryanice parşömen, Yuhanna Amca, sütun dibindeki Harezmî: sır.</p></li><li id="f-10"><button data-fon="10" aria-label="Kesik baş çal">▶</button><div><span class="s">s. 104–113</span><h4>Kesik baş</h4></div><p class="d">Harezmî’nin soruları, deve alımı ve “Kesik baş bulundu”: gerilim.</p></li><li id="f-11"><button data-fon="11" aria-label="Annenin sofrası çal">▶</button><div><span class="s">s. 114–121</span><h4>Annenin sofrası</h4></div><p class="d">Kervana yazılma, son akşam yemeği, vedalaşma: hasret.</p></li><li id="f-12"><button data-fon="12" aria-label="Kervan yürüdü çal">▶</button><div><span class="s">s. 121–132</span><h4>Kervan yürüdü</h4></div><p class="d">Gece yürüyüşü, abdest, hüzün ve yol ağrıları.</p></li><li id="f-13"><button data-fon="13" aria-label="Çöl gecesi çal">▶</button><div><span class="s">s. 132–141</span><h4>Çöl gecesi</h4></div><p class="d">Mizaç ustası, halifeye dair fısıltılar: tedirgin bir gece.</p></li><li id="f-14"><button data-fon="14" aria-label="Eski savaş çal">▶</button><div><span class="s">s. 142–152</span><h4>Eski savaş</h4></div><p class="d">Rivayetler ve Rum’la savaşın hatırası: yiğit ve sert.</p></li><li id="f-15"><button data-fon="15" aria-label="Seyreden göz çal">▶</button><div><span class="s">s. 152–162</span><h4>Seyreden göz</h4></div><p class="d">Çocukluk hatırası, ceza, Tebük ziyafetinin çağrısı.</p></li><li id="f-16"><button data-fon="16" aria-label="Geride kalan çal">▶</button><div><span class="s">s. 162–171</span><h4>Geride kalan</h4></div><p class="d">Hasta Zekvan ve babayı bekleyen çocuk: özlem.</p></li><li id="f-17"><button data-fon="17" aria-label="Şahit misin? çal">▶</button><div><span class="s">s. 172–181</span><h4>Şahit misin?</h4></div><p class="d">“Hakikat güzel sözden doğar”; ak yüzlü adamın sorusu: en yoğun an.</p></li><li id="f-18"><button data-fon="18" aria-label="Medine görünür çal">▶</button><div><span class="s">s. 181–191</span><h4>Medine görünür</h4></div><p class="d">Ecel üzerine bir söz, Uhud ve tepedeki taş evler: varış.</p></li><li id="f-19"><button data-fon="19" aria-label="Kapıdaki kılıçlar çal">▶</button><div><span class="s">s. 197–206</span><h4>Kapıdaki kılıçlar</h4></div><p class="d">Medine’de kargaşa: muhafızlar, kılıçlar, hücreler için itiraz.</p></li><li id="f-20"><button data-fon="20" aria-label="Uhud’un gölgesi çal">▶</button><div><span class="s">s. 206–216</span><h4>Uhud’un gölgesi</h4></div><p class="d">Halid, vali ve Mahmud; Uhud şehitlerinin halkası: ağıt.</p></li><li id="f-21"><button data-fon="21" aria-label="Odaların yıkılışı çal">▶</button><div><span class="s">s. 216–227</span><h4>Odaların yıkılışı</h4></div><p class="d">Hücreler yıkılırken Halid ağlıyor: kitabın en ağır sayfaları.</p></li><li id="f-22"><button data-fon="22" aria-label="Son halka çal">▶</button><div><span class="s">s. 228–238</span><h4>Son halka</h4></div><p class="d">İbn Şihab’ın halkası, Ahmet’in gidişi, Mahmud’un son günleri: dinginlik.</p></li></ol>
 </div></section>
 
 <section class="part tool" id="paylas"><div class="wrap">
@@ -246,11 +269,16 @@ Göçtü kervan, kaldık dağlar başında.`}
 const COLOR=new Set(window.RENKLI||[]);
 const src=(k,c)=>c&&COLOR.has(k)?`img/${k}-renkli.webp`:`img/${k}-cizim.webp`;
 const fig=(k,cap)=>`<figure><img loading="lazy" src="${src(k,true)}" data-k="${k}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+const ILAHI={birinci:{v:'AXHZLg97hz8',k:'Ahmet Faruk Ayaz',alt:['ShHY8lwGLZk','Tuncay Korkmaz, An’dan İçeri']},
+ ikinci:{v:'fshcm_L2Pag',k:'Halvetica',alt:['zmqe47YBy0o','Yolcular']},
+ ucuncu:{v:'_9r7IwgwYUM',k:'TRT 2, İlahiler Senfonisi',alt:['rqOi77OLxkM','Fatih Koca, TRT Müzik']}};
+const ilahi=id=>{const x=ILAHI[id];if(!x)return'';return `<div class="ilahi"><h3>Bu şiiri dinleyin</h3><button class="yt" data-yt="${x.v}" style="background-image:url(https://i.ytimg.com/vi/${x.v}/hqdefault.jpg)" aria-label="İlahiyi oynat: ${x.k}"><i></i><span>İlahi olarak · ${x.k}</span></button><p class="note">Başka bir yorum: <a href="https://www.youtube.com/watch?v=${x.alt[0]}" target="_blank" rel="noopener">${x.alt[1]}</a>. Kayıtlar YouTube’daki resmi kanallardan açılır.</p></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);const a=document.getElementById('fonaudio');if(a&&!a.paused)a.pause()});
 document.getElementById('parts').innerHTML=P.map(p=>`
 <section class="part" id="${p.id}"><div class="wrap">
  <div class="head">
   <div><p class="kicker">${p.n} · ${p.tema}</p><h2>${p.title}</h2><p>${p.intro}</p>
-   <div class="poem">${p.poem}<b>Yunus Emre</b></div></div>
+   <div class="poem">${p.poem}<b>Yunus Emre</b></div>${ilahi(p.id)}</div>
   <div class="fig"><img src="${src(p.img,true)}" data-k="${p.img}" alt="${p.n} açılış görseli" width="900" height="1350">
    <div class="toggle" role="group" aria-label="Görsel türü"><button aria-pressed="true" data-v="r">Renkli</button><button aria-pressed="false" data-v="c">Kitaptaki çizim</button></div></div>
  </div>
@@ -301,10 +329,10 @@ zsel(0);
 const nav=[...document.querySelectorAll('#nav a')];
 function show(){
  const h=(location.hash||'#giris').slice(1);
- const sub={halka:'zincir'};const sec=sub[h]||(h.startsWith('dinle-')?'dinle':h);
+ const sub={halka:'zincir'};const sec=sub[h]||(h.startsWith('dinle-')?'dinle':h.startsWith('fon-')?'fon':h);
  document.querySelectorAll('section.part').forEach(s=>s.classList.toggle('on',s.id===sec));
  nav.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+sec));
- const t=document.getElementById(h.startsWith('dinle-')?'s-'+h.slice(6):h);
+ const t=document.getElementById(h.startsWith('dinle-')?'s-'+h.slice(6):h.startsWith('fon-')?'f-'+h.slice(4):h);
  if(t&&h!=='giris')t.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
@@ -348,6 +376,17 @@ host.addEventListener('click',e=>{const p=e.target.dataset.play,st=e.target.data
  if(!p)return;ss.cancel();clear();const s=SAHNE.find(x=>x.id===p);const ps=document.querySelectorAll('#s-'+p+' .txt p');
  s.p.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(voice)u.voice=voice;u.rate=.95;u.onstart=()=>{clear();ps[i].classList.add('now')};if(i===s.p.length-1)u.onend=clear;ss.speak(u)})});
 show();addEventListener('load',()=>setTimeout(show,50));})();
+/* fon müziği */
+(()=>{const FON=[["Veda ve şehadet", 13, 24], ["Putların dağları", 24, 30], ["Tabircinin mezarı", 32, 43], ["Kavuşma", 43, 50], ["Parşömen kokusu", 55, 64], ["Şam çarşısı", 65, 74], ["Halka ve hatıra", 75, 81], ["Harezmî’nin hikâyesi", 82, 93], ["Okunmayan dil", 94, 103], ["Kesik baş", 104, 113], ["Annenin sofrası", 114, 121], ["Kervan yürüdü", 121, 132], ["Çöl gecesi", 132, 141], ["Eski savaş", 142, 152], ["Seyreden göz", 152, 162], ["Geride kalan", 162, 171], ["Şahit misin?", 172, 181], ["Medine görünür", 181, 191], ["Kapıdaki kılıçlar", 197, 206], ["Uhud’un gölgesi", 206, 216], ["Odaların yıkılışı", 216, 227], ["Son halka", 228, 238]];const au=document.getElementById('fonaudio'),bar=document.getElementById('fonbar'),pp=document.getElementById('fonpp'),ad=document.getElementById('fonad');let cur=0;
+const mark=()=>{document.querySelectorAll('#fonlist li').forEach((li,i)=>{li.classList.toggle('on',i+1===cur);li.querySelector('button').textContent=(i+1===cur&&!au.paused)?'❚❚':'▶'});pp.textContent=au.paused?'▶':'❚❚';pp.setAttribute('aria-label',au.paused?'Çal':'Duraklat')};
+function sel(n,play){n=Math.max(1,Math.min(FON.length,n));if(n!==cur){cur=n;au.src='fon/fon-'+String(n).padStart(2,'0')+'.mp3';const f=FON[n-1];ad.innerHTML=f[0]+'<small>s. '+f[1]+'–'+f[2]+' · döngüde çalıyor</small>';if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:f[0],artist:'Siz Evrenin Tanıkları Susarsınız Söze',album:'Okurken dinleyin'})}bar.classList.add('on');if(play)au.play().catch(()=>{});mark()}
+au.addEventListener('play',mark);au.addEventListener('pause',mark);
+document.getElementById('fonlist').addEventListener('click',e=>{const b=e.target.closest('[data-fon]');if(!b)return;const n=+b.dataset.fon;if(n===cur&&!au.paused){au.pause();return}sel(n,true)});
+pp.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+document.getElementById('fonnext').onclick=()=>sel(cur+1,true);
+document.getElementById('fonx').onclick=()=>{au.pause();bar.classList.remove('on')};
+const fromHash=()=>{const m=location.hash.match(/^#fon-(\d+)$/);if(m)sel(+m[1],true)};addEventListener('hashchange',fromHash);fromHash();})();
+
 /* paylaş */
 (()=>{let qi=0,ii='01';const IM=['01','02','03','04','05','06','07','08','09','10','11'];
 const ql=document.getElementById('qlist'),pk=document.getElementById('pick'),cv=document.getElementById('card'),cx=cv.getContext('2d');
@@ -388,5 +427,7 @@ f.onsubmit=async e=>{e.preventDefault();const ad=inp.value.trim().slice(0,40);if
  m.textContent='Adınız bu cihazda zincire eklendi. Paylaş sayfasından kendi halka kartınızı da hazırlayabilirsiniz.';show([ad])};
 })();
 </script>
+<div class="fonbar" id="fonbar" role="region" aria-label="Fon müziği çalar"><button id="fonpp" class="pri" aria-label="Duraklat">❚❚</button><b id="fonad"></b><button id="fonnext">Sonraki bölüm →</button><button id="fonx" aria-label="Kapat">✕</button></div>
+<audio id="fonaudio" loop preload="none"></audio>
 </body>
 </html>
