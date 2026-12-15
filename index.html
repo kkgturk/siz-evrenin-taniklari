@@ -41,8 +41,8 @@ header.dolu .menub i{background:var(--ink)}
 #menu li{counter-increment:m;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}
 #menu.ac li{opacity:1;transform:none}
 #menu li:nth-child(2){transition-delay:.04s}#menu li:nth-child(3){transition-delay:.08s}#menu li:nth-child(4){transition-delay:.12s}#menu li:nth-child(5){transition-delay:.16s}#menu li:nth-child(6){transition-delay:.2s}#menu li:nth-child(7){transition-delay:.24s}
-#menu a{display:flex;align-items:baseline;gap:16px;font-family:"Cormorant Garamond",serif;font-size:clamp(34px,6vw,58px);line-height:1.25;color:var(--ink);text-decoration:none}
-#menu a:before{content:"0" counter(m);font-family:"EB Garamond",serif;font-size:15px;color:var(--tq);letter-spacing:.1em}
+#menu a{display:flex;align-items:baseline;gap:16px;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,min(5.4vw,5.2vh),54px);line-height:1.22;color:var(--ink);text-decoration:none}
+#menu a:before{content:counter(m,decimal-leading-zero);font-family:"EB Garamond",serif;font-size:15px;color:var(--tq);letter-spacing:.1em}
 #menu a:hover{color:var(--tq)}
 #menu .alt{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:15px;color:var(--soft)}
 /* mobil alt gezinti */
@@ -160,6 +160,12 @@ footer .ic{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#b8ab95}
 .gor{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
 .gor.var{opacity:1;transform:none}
+#gunun{display:none;background:#0f5257;color:#f6efe2;text-align:center;padding:38px 22px}
+#gunun.var{display:block}
+#gunun small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8fd3cf;margin-bottom:10px}
+#gunun q{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.2vw,32px);font-style:italic;line-height:1.35;max-width:820px;margin:0 auto;quotes:"“" "”"}
+#gunun span{display:block;margin-top:10px;font-size:14px;color:#cfe7e4}
+#gunun a{color:#f6efe2}
 </style>
 </head><body>
 <header id="ust">
@@ -169,7 +175,7 @@ footer a{color:#b8ab95}
 <button class="menub" id="menub" aria-label="Menü"><i></i><i></i><i></i></button>
 </header>
 <div id="menu" aria-hidden="true"><button class="kapat" id="kapat" aria-label="Kapat">✕</button>
-<ol><li><a href="/kitap/">Bu kitap nedir?</a></li><li><a href="#roman">Roman</a></li><li><a href="#bekle">İstek listesi</a></li><li><a href="#deneyimler">Deneyimler</a></li><li><a href="#videolar">Videolar</a></li><li><a href="#alintilar">Alıntılar</a></li><li><a href="#basin">Basın odası</a></li><li><a href="#takip">Takip edin</a></li><li><a href="/okur/">Okur girişi</a></li></ol>
+<ol><li><a href="/kitap/">Bu kitap nedir?</a></li><li><a href="#roman">Roman</a></li><li><a href="#bekle">İstek listesi</a></li><li><a href="#deneyimler">Deneyimler</a></li><li><a href="#videolar">Videolar</a></li><li><a href="#alintilar">Alıntılar</a></li><li><a href="/defter/">Kervan Defteri</a></li><li><a href="/boyama/">Boyama</a></li><li><a href="#basin">Basın odası</a></li><li><a href="#takip">Takip edin</a></li><li><a href="/okur/">Okur girişi</a></li></ol>
 <div class="alt">evrenintaniklari.com</div></div>
 <nav id="altbar">
 <a href="#bas" class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Ana</a>
@@ -200,6 +206,7 @@ footer a{color:#b8ab95}
  <div class="uc" id="bolumler"></div>
 </div></section>
 
+<div id="gunun"><small>Günün cümlesi</small><q id="gq"></q><span id="gk"></span><span><a href="/defter/">Kervan Defteri’ne göz atın →</a></span></div>
 <section class="koyu" id="katman"><div class="ic">
  <div class="ust">Kitabın etkileşimli katmanı</div>
  <h2>Sayfalardan dışarı açılan bir dünya</h2>
@@ -273,6 +280,7 @@ x:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#111"/><pa
 facebook:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877f2"/><path fill="#fff" d="M15.6 12.6l.4-2.8h-2.7V8c0-.8.4-1.5 1.6-1.5H16V4.1s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.7v2.8h2.4V20h3.2v-7.4z"/></svg>'};
 const AD={youtube:['YouTube','Evrenin Tanıkları'],instagram:['Instagram','@evrenintaniklari'],x:['X','@EvreninTaniklar'],facebook:['Facebook','Siz Evrenin Tanıkları']};
 const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/v/akis/cumleler.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{a=(Array.isArray(a)?a:(a.cumleler||[])).filter(x=>x&&(typeof x=='string'||x.metin||x.cumle));if(!a.length)return;const g=Math.floor((Date.now()+108e5)/864e5),c=a[g%a.length];const m=typeof c=='string'?c:(c.metin||c.cumle);document.getElementById('gq').textContent=m;const k=typeof c=='string'?'':[c.kaynak||c.kisi,c.sayfa?('s. '+c.sayfa):''].filter(Boolean).join(' · ');document.getElementById('gk').textContent=k;document.getElementById('gunun').classList.add('var')}).catch(()=>{});
 fetch('/v/icerik.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  document.querySelectorAll('[data-k]').forEach(n=>{if(d[n.dataset.k])n.textContent=d[n.dataset.k]});
  if(d.kapak)$('#kapak').src=d.kapak;if(d.hero_gorsel)$('.hero .bg').style.backgroundImage=`url(${d.hero_gorsel})`;
