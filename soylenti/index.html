@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kesik baş bulundu · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Şam’da bir söz ağızdan ağıza geçiyor. Siz aktarın: kimden duyduğunuzu söyleyerek mi, ballandırarak mı? Haberin sonunda ne kaldığını görün.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/soylenti/">
+<meta property="og:title" content="Kesik baş bulundu: bir söylentiyi siz aktarın"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/sayfa.css">
+<style>
+.zincir{list-style:none;padding:0;margin:18px 0}
+.zincir li{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:0 0 12px;animation:gel .6s ease}
+.zincir .n{width:30px;height:30px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font-size:15px}
+.zincir .n.k{background:#9a3b2a}
+.zincir .s{background:var(--kart);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.zincir .kim{font-size:13px;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.zincir .isnad{font-size:14px;color:var(--tq);margin-top:4px}
+.secim{display:flex;gap:10px;flex-wrap:wrap}
+@keyframes gel{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+</style></head><body><main>
+<div class="ust">İkinci Bölüm · s. 113</div>
+<h1>Kesik baş bulundu</h1>
+<blockquote>O sırada çocuk uğultuları da sokağı doldurmaya başladı, “Kesik baş bulundu,” diye bağırışmalar dört yandan geliyordu.<small>İkinci Bölüm · s. 113</small></blockquote>
+<p>Şam’da yeni caminin temeli kazılıyor. Bir şey bulunuyor ve söz ağızdan ağıza geçmeye başlıyor. Zincirin bir halkası sizsiniz: duyduğunuzu sıradakine nasıl aktaracaksınız?</p>
+<ol class="zincir" id="z"></ol>
+<div id="sor" class="kart"></div>
+<div class="alt"><a href="../">← Kitabın sitesi</a><a href="../#zincir">Tanıklık zinciri →</a></div>
+</main>
+<script>
+const KISI=['Temeli kazan amele','Su taşıyan çocuk','Pazardaki bakırcı','Hamamdaki adam','Vehb','Siz'];
+// her halkada ballandırılmış sürüm
+const BAL=[
+ 'Kazıda, temelin dibinde bir sandık bulduk, içinde bir baş var.',
+ 'Caminin temelinden bir kesik baş çıkmış!',
+ 'Kesik baş çıkmış, kanı daha kurumamış diyorlar.',
+ 'Kesik baş bulunmuş, gözleri açıkmış, bakanı çarpıyormuş.',
+ 'Yahya Peygamber’in kesik başı bulunmuş efendim!',
+ 'Kesik baş konuşmuş; şehre bir şey olacakmış!'];
+const DUZ='Kazıda, eski kilisenin altında bir sandık bulundu; içinde bir baş olduğu söyleniyor. Kimin olduğu bilinmiyor.';
+const SAHIT=['kendi gözüyle gördü','ameleden duydu','çocuktan duydu','bakırcıdan duydu','hamamdaki adamdan duydu','Vehb’den duydunuz'];
+let adim=0,metin=BAL[0],zincir=[];
+const z=document.getElementById('z'),sor=document.getElementById('sor');
+function ekle(kim,s,isnad,bozuk){const li=document.createElement('li');li.innerHTML=`<div class="n ${bozuk?'k':''}">${zincir.length+1}</div><div class="s"><div class="kim">${kim}</div>“${s}”${isnad?`<div class="isnad">${isnad}</div>`:''}</div>`;z.append(li);zincir.push({kim,s,isnad,bozuk})}
+function sonraki(){
+ if(adim===0){ekle(KISI[0],BAL[0],'Kendi gözüyle gördü.',false);adim=1}
+ if(adim<5){sor.innerHTML=`<p><b>${KISI[adim]}</b> bu sözü ${KISI[adim-1].toLocaleLowerCase('tr')}dan duydu. Sıradakine nasıl aktarsın?</p><div class="secim"><button class="ana" id="a">Duyduğu gibi, kimden duyduğunu söyleyerek</button><button id="b">Ballandırarak, “herkes konuşuyor” diye</button></div>`;
+  document.getElementById('a').onclick=()=>{const once=zincir[zincir.length-1];const saglam=zincir.every(x=>!x.bozuk);ekle(KISI[adim],once.s,saglam?('Senet: '+[KISI[adim],...zincir.map(x=>x.kim).reverse()].join(' ← ')):'Kendisine geldiği gibi aktardı, ama sözün nereden çıktığı artık belli değil.',false);adim++;sonraki()};
+  document.getElementById('b').onclick=()=>{ekle(KISI[adim],BAL[adim],'“Herkes konuşuyor.”',true);adim++;sonraki()};
+  return}
+ // siz
+ sor.innerHTML=`<p>Söz size geldi. Ahmet’in sorusunu siz de sorabilirsiniz:</p><div class="secim"><button class="ana" id="c">“Kim bulmuş? Kim görmüş?”</button><button id="d">Sıradakine aktarın</button></div>`;
+ document.getElementById('c').onclick=bitir;document.getElementById('d').onclick=()=>{ekle('Siz',BAL[5],'“Herkes konuşuyor.”',true);bitir()}}
+function bitir(){const bozuk=zincir.filter(x=>x.bozuk).length,isnadli=zincir.every(x=>!x.bozuk);
+ let s=`<p>Zincirde ${zincir.length} halka var; ${bozuk?bozuk+' halkada söz ballandırıldı.':'hiçbir halkada söz değişmedi.'}</p>`;
+ s+= isnadli?`<p>Her halka kimden duyduğunu söyledi. Bu yüzden sözü geri, ilk göze kadar izleyebilirsiniz: amele bir sandık ve bir baş gördü, o kadar. Kimin başı olduğunu kimse görmedi.</p>`:`<p>Bir halka “herkes konuşuyor” dediği anda zincir koptu. Artık sözün ilk gözü bulunamaz; sözün kendisi büyüdükçe büyür.</p>`;
+ s+=`<blockquote>Ahmet, “Nereden Yahya Peygamber’e ait olduğunu çıkarmışlar?” diye sordu.<small>İkinci Bölüm · s. 113</small></blockquote><p class="not">Bekir’in kervanı Medine’ye bu yüzden yazıyla gidiyordu: sözün kimden geldiğini, isimleriyle, sırasıyla kaydetmek için. Hadis âlimleri buna isnad dedi.</p><button id="yeni">Bir daha deneyin</button>`;
+ sor.innerHTML=s;document.getElementById('yeni').onclick=()=>{z.innerHTML='';zincir=[];adim=0;sonraki()}}
+sonraki();
+</script></body></html>

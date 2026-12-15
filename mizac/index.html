@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tüccarın sözü · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Kervandaki ilaç tüccarı insanın mizacını deveye binişinden okuyordu. Sorularına cevap verin, bakalım size ne diyecek.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/mizac/">
+<meta property="og:title" content="Deveye binişinizden mizacınız"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/sayfa.css">
+<style>.sec{display:grid;gap:8px;margin-top:10px}.sec button{text-align:left;border-radius:12px}
+.unsur{font-family:"Cormorant Garamond",serif;font-size:56px;text-align:center;line-height:1;margin:6px 0}
+.ilerle{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.ilerle i{display:block;height:100%;background:var(--tq);transition:width .4s}</style>
+</head><body><main>
+<div class="ust">İkinci Bölüm · s. 137–138</div>
+<h1>Tüccarın sözü</h1>
+<blockquote>“Sizin deveye binişlerinizden burcunuz nedir bildim, kimi yıldızları okur, yol bulur; ben yıldızları okurum, insanı bulurum.”<small>İkinci Bölüm</small></blockquote>
+<p>Kervanda yanınıza bir ilaç tüccarı düştü. Babası tabipmiş: “İnsanın mizacı bilinmeden ilaç verilmez.” Size altı soru soracak.</p>
+<div class="kart" id="k"></div>
+<div class="alt"><a href="../">← Kitabın sitesi</a><a href="../yol/">Kervanla Medine’ye →</a></div>
+</main>
+<script>
+// unsurlar: 0 hava (dem), 1 ateş (safra), 2 su (balgam), 3 toprak (sevda)
+const S=[
+ ['Deveye nasıl binersiniz?',[['Deve çöker çökmez atlarım, kalkışta gülerim.',0],['Deveciyi beklemem, ipi kendim tutarım.',1],['Deve iyice yerleşsin, sonra usulca otururum.',2],['Önce semeri yoklarım, kayışları bir daha bağlarım.',3]]],
+ ['Konakta devenizi bağlar mısınız?',[['Bağlarım ama düğümü gevşek atarım, kaçmaz o.',0],['Sıkı bağlarım, sabah ilk ben çözerim.',1],['Başkası bağlarsa ses etmem.',2],['İki kere bağlarım, gece kalkar bakarım.',3]]],
+ ['Gece yürüyüşünde ne yaparsınız?',[['Yanımdakiyle fısıldaşırım.',0],['Önü görmek için doğrulurum, hep öndekine bakarım.',1],['Devenin sallantısında uyurum.',2],['Yıldızları sayar, yolu aklımda tutarım.',3]]],
+ ['Kervanda sofraya ilk ne zaman uzanırsınız?',[['Herkesle birlikte, gülüşe gülüşe.',0],['Önce ben, acıktım mı beklemem.',1],['Bana uzatılınca.',2],['Herkes alsın, kalanı yeter.',3]]],
+ ['Kuyu sırası uzadı. Siz?',[['Sıradakilerle laflarım, zaman geçer.',0],['Öne geçeni uyarırım, gerekirse bağırırım.',1],['Beklerim, su nasılsa gelir.',2],['Kırbamı önceden doldurmuştum.',3]]],
+ ['Yolun sonunda ne beklersiniz?',[['Yeni yüzler, yeni sözler.',0],['Bir iş başarmış olmayı.',1],['Dinlenmeyi.',2],['Yolun bana ne öğrettiğini.',3]]]];
+const U=[['Hava','mizacı havadır','Dem: kan. Neşeli, sözü bol, yerinde durmaz.'],['Ateş','mizacı ateştir','Safra: sarı öd. Çabuk parlar, önde yürür.'],['Su','mizacı sudur','Balgam: ağır, sakin, yolun akışına bırakır.'],['Toprak','mizacı topraktır','Sevda: kara öd. Düşünceli, tedbirli, hatırlar.']];
+let i=0,p=[0,0,0,0];const k=document.getElementById('k');
+function soru(){if(i>=S.length)return sonuc();const [q,c]=S[i];
+ k.innerHTML=`<div class="ilerle"><i style="width:${i/S.length*100}%"></i></div><p><b>${q}</b></p><div class="sec">${c.map((x,j)=>`<button data-j="${j}">${x[0]}</button>`).join('')}</div>`;
+ k.querySelectorAll('button').forEach(b=>b.onclick=()=>{p[c[b.dataset.j][1]]++;i++;soru()})}
+function sonuc(){const m=p.indexOf(Math.max(...p));const u=U[m];
+ k.innerHTML=`<p>Tüccar sizi bir süre süzdü.</p><div class="unsur">${u[0]}</div><p style="text-align:center">“Bu zat… ${u[1]},” dedi.<br><span class="not">${u[2]}</span></p>
+ <p>“Peki zaafım ne, ilacım ne?” diye sordunuz.</p>
+ <blockquote>“Sana zaaf desem ne fayda, ilaç desem ne fayda.”<small>İkinci Bölüm · s. 138</small></blockquote>
+ <p>Yanınızda devesini bağlamayan beyaz sakallı ihtiyar söze karıştı:</p>
+ <blockquote>“Mizacımdan değildir, Allah’tandır.”<small>İkinci Bölüm · s. 138</small></blockquote>
+ <p class="not">Romanda Ahmet de Bekir de tüccarın bu “yıldız okumasına” tövbe çeker. Dört mizaç (ahlât-ı erbaa) Galenos’tan Osmanlı tıbbına kadar hekimliğin temelinde durdu; insanın huyunu deveye binişinden okumak ise tüccarın kendi marifetidir.</p>
+ <button id="y">Yeniden</button>`;document.getElementById('y').onclick=()=>{i=0;p=[0,0,0,0];soru()}}
+soru();
+</script></body></html>

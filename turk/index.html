@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babasının harfleri · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Bekir bin Abdullah et-Türkî babasının dilini bilmiyordu. Adınızı Göktürk harfleriyle yazın, taşa kazınmış gibi görün.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/turk/">
+<meta property="og:title" content="Adınızı Göktürk harfleriyle yazın"><meta property="og:image" content="https://kkgturk.github.io/siz-evrenin-taniklari/turk/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/sayfa.css">
+<style>
+.tas{font-family:"Noto Sans Old Turkic";direction:rtl;font-size:clamp(40px,11vw,76px);letter-spacing:.08em;text-align:center;padding:26px 10px;border-radius:14px;background:#8d8270 radial-gradient(circle at 30% 20%,#a59a86,#7a6f5e);color:#2a241c;text-shadow:1px 1px 0 rgba(255,255,255,.35),-1px -1px 0 rgba(0,0,0,.35);min-height:1.6em;word-break:break-all}
+.harf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;direction:rtl}
+.harf span{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--soft);min-width:30px}
+.harf b{font-family:"Noto Sans Old Turkic";font-size:28px;color:var(--ink);font-weight:400}
+</style></head><body><main>
+<div class="ust">İkinci Bölüm · s. 98</div>
+<h1>Babasının harfleri</h1>
+<blockquote>“Babam Horasan’ın ötesinden gelmiş,” dedi. “Ben Şam’da doğdum. Bekir bin Abdullah et-Türkî derler.”<small>Üçüncü Bölüm · s. 235</small></blockquote>
+<p>Bekir babasının dilini bilmezdi. Türklerin hakanlarını, ipek çadırlarını Rum Yuhanna’dan dinledi. Oysa babasının atalarının bir yazısı vardı: Orhun kıyısında taşlara kazınmış, sağdan sola okunan Göktürk harfleri.</p>
+<p>Adınızı yazın, o taşlardaki harflerle görün.</p>
+<input type="text" id="ad" maxlength="24" placeholder="Adınız" value="Bekir" autocomplete="off">
+<div class="tas" id="tas" aria-live="polite"></div>
+<div class="harf" id="harf"></div>
+<p style="text-align:center;margin-top:18px"><button class="ana" id="indir">Taş kitabeyi indir</button></p>
+<div class="kart not">Göktürk yazısında sesli harflerin çoğu yazılmaz; ünsüzler kelimenin kalın ya da ince oluşuna göre başka harfle yazılır. Buradaki yazım, Orhun kitabelerinin kurallarına dayanan yaklaşık bir çeviridir; Türkçede olmayan seslere (f, h, v, c) en yakın harf konmuştur.</div>
+<div class="alt"><a href="../">← Kitabın sitesi</a><a href="../sam/">Şam’da Ahmet’le →</a></div>
+</main>
+<script>
+const KALIN='aıou',INCE='eiöü';
+const T={b:['𐰉','𐰋'],d:['𐰑','𐰓'],g:['𐰍','𐰏'],ğ:['𐰍','𐰏'],k:['𐰴','𐰚'],q:['𐰴','𐰚'],h:['𐰴','𐰚'],l:['𐰞','𐰠'],n:['𐰣','𐰤'],r:['𐰺','𐰼'],s:['𐰽','𐰾'],t:['𐱃','𐱅'],y:['𐰖','𐰘'],j:['𐰖','𐰘'],v:['𐰉','𐰋'],w:['𐰉','𐰋'],ç:['𐰲','𐰲'],c:['𐰲','𐰲'],m:['𐰢','𐰢'],p:['𐰯','𐰯'],f:['𐰯','𐰯'],ş:['𐱁','𐱁'],z:['𐰔','𐰔'],x:['𐰴𐰽','𐰚𐰾']};
+const V={a:'𐰀',e:'𐰀',ı:'𐰃',i:'𐰃',o:'𐰆',u:'𐰆',ö:'𐰇',ü:'𐰇'};
+function kelime(w){const L=[];const lo=w.toLocaleLowerCase('tr').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u');
+ let kalin=null;for(const c of lo){if(KALIN.includes(c)){kalin=true;break}if(INCE.includes(c)){kalin=false;break}}if(kalin===null)kalin=true;
+ const ch=[...lo];for(let i=0;i<ch.length;i++){const c=ch[i];
+  if(c==='n'&&ch[i+1]==='g'){L.push(['𐰭','ng']);i++;continue}
+  if(KALIN.includes(c))kalin=true;else if(INCE.includes(c))kalin=false;
+  if(V[c]){const son=i===ch.length-1;if('ae'.includes(c)&&!son&&i!==0)continue;if('ae'.includes(c)&&i===0&&ch.length>1)continue;L.push([V[c],c]);continue}
+  // sonraki sesli kalınlığı belirler
+  let k=kalin;for(let j=i+1;j<ch.length;j++){if(KALIN.includes(ch[j])){k=true;break}if(INCE.includes(ch[j])){k=false;break}}
+  if(T[c])L.push([T[c][k?0:1],c])}
+ return L}
+function yaz(){const ad=document.getElementById('ad').value.trim()||' ';const kel=ad.split(/\s+/).filter(Boolean).map(kelime);
+ document.getElementById('tas').textContent=kel.map(k=>k.map(x=>x[0]).join('')).join(' : ');
+ const h=document.getElementById('harf');h.innerHTML='';kel.forEach((k,n)=>{if(n){const s=document.createElement('span');s.innerHTML='<b>:</b>&nbsp;';h.append(s)}k.forEach(([g,l])=>{const s=document.createElement('span');s.innerHTML='<b>'+g+'</b>'+l;h.append(s)})})}
+document.getElementById('ad').addEventListener('input',yaz);document.fonts.ready.then(yaz);yaz();
+document.getElementById('indir').onclick=async()=>{await document.fonts.load('80px "Noto Sans Old Turkic"');const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const gr=g.createRadialGradient(360,160,50,600,315,800);gr.addColorStop(0,'#aa9f8a');gr.addColorStop(1,'#6f6553');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ for(let i=0;i<9000;i++){g.fillStyle=`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()*.06})`;g.fillRect(Math.random()*W,Math.random()*H,2,2)}
+ const t=document.getElementById('tas').textContent;let fs=150;g.font=fs+'px "Noto Sans Old Turkic"';while(g.measureText(t).width>W-140&&fs>40){fs-=6;g.font=fs+'px "Noto Sans Old Turkic"'}
+ g.textAlign='center';g.direction='rtl';g.fillStyle='rgba(255,255,255,.35)';g.fillText(t,W/2+2,300+2);g.fillStyle='rgba(0,0,0,.4)';g.fillText(t,W/2-2,300-2);g.fillStyle='#2e271e';g.fillText(t,W/2,300);
+ g.direction='ltr';g.font='italic 38px "Cormorant Garamond"';g.fillStyle='#231c14';g.fillText(document.getElementById('ad').value.trim(),W/2,430);
+ g.font='22px "EB Garamond"';g.fillText('Siz Evrenin Tanıkları Susarsınız Söze · kkgturk.github.io/siz-evrenin-taniklari',W/2,560);
+ const a=document.createElement('a');a.download='gokturk-adim.png';a.href=c.toDataURL('image/png');a.click()};
+</script></body></html>

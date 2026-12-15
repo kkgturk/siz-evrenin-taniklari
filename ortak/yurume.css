@@ -1,0 +1,24 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"EB Garamond",Georgia,serif;color:#f3e8d2}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.ui{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ui h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(20px,3.4vw,30px);margin:0;line-height:1.1}
+.ui p{margin:2px 0 0;font-size:13px;opacity:.9;letter-spacing:.08em}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+button{font:inherit;font-size:14px;color:#f3e8d2;background:rgba(20,14,8,.55);border:1px solid rgba(243,232,210,.35);border-radius:20px;padding:6px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+button[aria-pressed=true]{background:rgba(200,150,80,.55)}
+.soz{position:fixed;left:50%;bottom:calc(46px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(660px,90vw);text-align:center;pointer-events:none;transition:opacity 2s;opacity:0;text-shadow:0 1px 10px rgba(0,0,0,1),0 0 3px rgba(0,0,0,.8)}
+.soz q{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.7vw,26px);quotes:"“" "”"}
+.soz small{display:block;margin-top:6px;font-size:13px;letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+.ipucu{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-size:16px;background:rgba(0,0,0,.45);padding:10px 16px;border-radius:24px;transition:opacity 1.5s;pointer-events:none}
+.alt{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:13px}
+.alt a{color:#f3e8d2;opacity:.75}
+.noktalar{display:flex;gap:8px}
+.noktalar i{width:9px;height:9px;border-radius:50%;background:rgba(243,232,210,.3);cursor:pointer;display:block}
+.noktalar i.on{background:#e8c48a}
+#perde{position:fixed;inset:0;background:#efe4cf;opacity:0;pointer-events:none;transition:opacity 1.4s}
+#yuk{position:fixed;inset:0;display:grid;place-items:center;background:#0b0907;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;transition:opacity 1s;text-align:center;padding:20px}
+#son{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,6,4,.78);text-align:center;padding:24px}
+#son div{max-width:520px}#son q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3.4vw,30px);display:block;quotes:"“" "”"}
+#son a,#son button{display:inline-block;margin:18px 8px 0;color:#f3e8d2}
+
+#bses{min-width:92px}
