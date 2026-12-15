@@ -352,7 +352,7 @@ function show(){
  const sub={halka:'zincir'};const sec=sub[h]||(h.startsWith('dinle-')?'dinle':h.startsWith('fon-')?'fon':h);
  document.querySelectorAll('section.part').forEach(s=>s.classList.toggle('on',s.id===sec));
  nav.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+sec));
- const t=document.getElementById(h.startsWith('dinle-')?'s-'+h.slice(6):h.startsWith('fon-')?'f-'+h.slice(4):h);
+ const t=document.getElementById(h.startsWith('dinle-')?'s-'+h.slice(6):h.startsWith('fon-')?'nerede':h);
  if(t&&h!=='giris')t.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
