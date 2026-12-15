@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bekir’in Devesi · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Şam’dan Medine’ye giden kervanda, Bekir’in kızıla çalan tüylü devesinin sırtından çöle bakın. Yavaş yavaş, sallanarak. Merve Özgenç Güler ve Kadir Kaan Güler’in romanından.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/deve/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Bekir’in devesinin sırtından çöl">
+<meta property="og:description" content="Kervan gece serinliğinde kalkar. Devenin boynu önünüzde, çöl etrafınızda.">
+<meta property="og:url" content="https://kkgturk.github.io/siz-evrenin-taniklari/deve/">
+<meta property="og:image" content="https://kkgturk.github.io/siz-evrenin-taniklari/deve/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"EB Garamond",Georgia,serif;color:#f3e8d2}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.ui{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.ui h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(20px,3.4vw,30px);margin:0;line-height:1.1}
+.ui p{margin:2px 0 0;font-size:13px;opacity:.85;letter-spacing:.08em}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+button{font:inherit;font-size:14px;color:#f3e8d2;background:rgba(20,14,8,.55);border:1px solid rgba(243,232,210,.35);border-radius:20px;padding:6px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+button[aria-pressed=true]{background:rgba(200,150,80,.55)}
+.soz{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,88vw);text-align:center;pointer-events:none;transition:opacity 2.5s;opacity:0;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.soz q{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.8vw,26px);quotes:"“" "”"}
+.soz small{display:block;margin-top:6px;font-size:13px;letter-spacing:.12em;opacity:.8;text-transform:uppercase}
+.ipucu{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-size:16px;background:rgba(0,0,0,.45);padding:10px 16px;border-radius:24px;transition:opacity 1.5s;pointer-events:none}
+.geri{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:13px;opacity:.7;color:#f3e8d2}
+#yuk{position:fixed;inset:0;display:grid;place-items:center;background:#0b0907;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;transition:opacity 1s}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<div id="yuk">Kervan toplanıyor…</div>
+<div class="ui"><div><h1>Bekir’in devesi</h1><p>Şam’dan Medine’ye · kervan yolu</p></div>
+<div class="btns"><button id="bvakit" aria-pressed="true">Gece</button><button id="bses" aria-pressed="false">Ses</button><button id="byur" aria-pressed="true">Yürü</button><button id="bgyro" hidden>Telefonla bak</button></div></div>
+<div class="ipucu" id="ipucu">Sürükleyerek etrafınıza bakın</div>
+<div class="soz" id="soz"><q id="sozq"></q><small id="sozk"></small></div>
+<a class="geri" href="../">← Kitabın sitesi</a>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(R.domElement);
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.05,4000);
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+// ---------- gürültü / arazi ----------
+const P=new Uint8Array(512);{const p=[...Array(256).keys()];let s=7;for(let i=255;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+const fade=t=>t*t*(3-2*t);const hsh=(x,z)=>P[(P[x&255]+z)&255]/255;
+function vn(x,z){const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=fade(xf),v=fade(zf);const a=hsh(xi,zi),b=hsh(xi+1,zi),c=hsh(xi,zi+1),d=hsh(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function H(x,z){let h=0;h+=16*(vn(x*.006,z*.006)-.5);h+=9*Math.abs(Math.sin(x*.018+vn(x*.01,z*.01)*4))*(vn(x*.004+9,z*.004)*1.2);h+=1.2*(vn(x*.05,z*.05)-.5);
+ const road=Math.exp(-Math.pow((x-Math.sin(z*.004)*30)/14,2));return h*(1-.85*road)}
+const pathX=z=>Math.sin(z*.004)*30;
+const TS=3000,TN=220;const tg=new THREE.PlaneGeometry(TS,TS,TN,TN);tg.rotateX(-Math.PI/2);
+const sandTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);for(let i=0;i<256*256;i++){const n=200+Math.random()*40;im.data[i*4]=n;im.data[i*4+1]=n*.93;im.data[i*4+2]=n*.82;im.data[i*4+3]=255}g.putImageData(im,0,0);for(let i=0;i<220;i++){g.strokeStyle='rgba(120,90,50,.08)';g.beginPath();const y=Math.random()*256;g.moveTo(0,y);g.bezierCurveTo(80,y+6,170,y-6,256,y+2);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(600,600);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const terr=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({color:0xd9b98a,map:sandTex,roughness:1}));S.add(terr);
+let tcx=1e9,tcz=1e9;function reTerrain(x,z){x=Math.round(x/100)*100;z=Math.round(z/100)*100;if(x===tcx&&z===tcz)return;tcx=x;tcz=z;terr.position.set(x,0,z);const p=tg.attributes.position;for(let i=0;i<p.count;i++){p.setY(i,H(p.getX(i)+x,p.getZ(i)+z))}p.needsUpdate=true;tg.computeVertexNormals()}
+// uzak dağlar (harre)
+const mg=new THREE.CylinderGeometry(1900,1900,1,128,1,true);const mp=mg.attributes.position;for(let i=0;i<mp.count;i++){if(mp.getY(i)>0){const a=Math.atan2(mp.getZ(i),mp.getX(i));mp.setY(i,40+90*vn(a*3+5,1.3)+60*Math.max(0,vn(a*9,4)-.4))}else mp.setY(i,-30)}
+const dag=new THREE.Mesh(mg,new THREE.MeshBasicMaterial({color:0x2a2118,side:THREE.BackSide,fog:false}));S.add(dag);
+// gök
+const skyU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2500,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:skyU,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,hor;varying vec3 p;void main(){float h=clamp(p.y*1.6,0.,1.);gl_FragColor=vec4(mix(hor,top,pow(h,.6)),1.);}'}));S.add(sky);
+const yildiz=(()=>{const g=new THREE.BufferGeometry(),n=2500,a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2*Math.PI,v=Math.acos(Math.random()*.95);a[i*3]=2200*Math.sin(v)*Math.cos(u);a[i*3+1]=2200*Math.cos(v);a[i*3+2]=2200*Math.sin(v)*Math.sin(u)}g.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,fog:false,transparent:true,opacity:.9}))})();S.add(yildiz);
+const ay=new THREE.Mesh(new THREE.CircleGeometry(38,48),new THREE.MeshBasicMaterial({color:0xfff2d0,fog:false}));S.add(ay);
+const amb=new THREE.HemisphereLight(0xffffff,0x553311,1);S.add(amb);const sun=new THREE.DirectionalLight(0xffffff,1);S.add(sun);S.add(sun.target);
+S.fog=new THREE.Fog(0x000000,60,1500);
+let gece=true;function vakit(){if(gece){skyU.top.value.set(0x050a1e);skyU.hor.value.set(0x24304a);S.fog.color.set(0x1b2234);S.fog.near=40;S.fog.far=900;amb.color.set(0x8fa2d6);amb.groundColor.set(0x221a12);amb.intensity=.55;sun.color.set(0xbfd0ff);sun.intensity=.9;yildiz.visible=true;ay.material.color.set(0xfff2d0);dag.material.color.set(0x0c0d14);R.toneMappingExposure=1.15}
+ else{skyU.top.value.set(0x4f86c6);skyU.hor.value.set(0xf1d3a6);S.fog.color.set(0xe9cfa4);S.fog.near=80;S.fog.far=1700;amb.color.set(0xfff3dc);amb.groundColor.set(0x8a6a44);amb.intensity=.9;sun.color.set(0xfff0d6);sun.intensity=2.2;yildiz.visible=false;ay.material.color.set(0xfffbe8);dag.material.color.set(0x6b5a48);R.toneMappingExposure=.9}
+ document.getElementById('bvakit').textContent=gece?'Gece':'Gündüz'}
+vakit();
+// ---------- deve (yakın plan) ----------
+const furTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=512;const g=c.getContext('2d');g.fillStyle='#a8673c';g.fillRect(0,0,128,512);for(let i=0;i<5000;i++){const x=Math.random()*128,y=Math.random()*512,l=4+Math.random()*10;g.strokeStyle=`rgba(${Math.random()<.5?'70,35,15':'220,160,110'},${.08+Math.random()*.12})`;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*3,y+l);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t})();
+const fur=new THREE.MeshStandardMaterial({color:0xffffff,map:furTex,roughness:.95});
+const deve=new THREE.Group();S.add(deve);
+// boyun: değişken kalınlıklı tüp
+const npts=[new THREE.Vector3(0,1.55,-.55),new THREE.Vector3(0,1.42,-1.05),new THREE.Vector3(0,1.5,-1.55),new THREE.Vector3(0,1.85,-1.95),new THREE.Vector3(0,2.12,-2.18)];
+const ncurve=new THREE.CatmullRomCurve3(npts);const TSG=40,RSG=20;const ng=new THREE.TubeGeometry(ncurve,TSG,1,RSG,false);
+{const p=ng.attributes.position;for(let i=0;i<=TSG;i++){const u=i/TSG,c=ncurve.getPointAt(u),r=.34-.2*u+.05*Math.sin(u*Math.PI);for(let j=0;j<=RSG;j++){const k=i*(RSG+1)+j,v=new THREE.Vector3(p.getX(k),p.getY(k),p.getZ(k)).sub(c);const a=j/RSG*Math.PI*2;v.multiplyScalar(r);v.x*=.85;p.setXYZ(k,c.x+v.x,c.y+v.y,c.z+v.z)}}ng.computeVertexNormals()}
+const boyunPivot=new THREE.Group();deve.add(boyunPivot);boyunPivot.position.set(0,1.55,-.55);
+const boyun=new THREE.Mesh(ng,fur);boyun.position.set(0,-1.55,.55);boyunPivot.add(boyun);
+// yele tutamları
+for(let i=3;i<34;i++){const u=i/TSG,c=ncurve.getPointAt(u),t=ncurve.getTangentAt(u);const r=.34-.2*u+.05*Math.sin(u*Math.PI);const tuft=new THREE.Mesh(new THREE.ConeGeometry(.05,.06+.04*Math.random(),6),new THREE.MeshStandardMaterial({color:0x9a5a32,roughness:1}));const n=new THREE.Vector3(0,1,0).sub(t.clone().multiplyScalar(t.y)).normalize();tuft.position.copy(c).add(n.clone().multiplyScalar(r*.97));tuft.lookAt(tuft.position.clone().add(n));tuft.rotateX(Math.PI/2);tuft.rotation.z+=(Math.random()-.5)*.6;boyun.add(tuft)}
+// baş
+const bas=new THREE.Group();const headEnd=ncurve.getPointAt(1);bas.position.set(0,headEnd.y+.04,headEnd.z-.06);boyun.add(bas);
+const kafa=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),fur);kafa.scale.set(.95,.85,1.15);bas.add(kafa);
+const burun=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),fur);burun.scale.set(.82,.78,2.2);burun.position.set(0,-.07,-.33);burun.rotation.x=.18;bas.add(burun);
+const dudak=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),new THREE.MeshStandardMaterial({color:0x6b4128,roughness:1}));dudak.scale.set(1,.7,1);dudak.position.set(0,-.16,-.62);bas.add(dudak);
+for(const sx of[-1,1]){const kulak=new THREE.Mesh(new THREE.ConeGeometry(.045,.13,8),fur);kulak.position.set(.14*sx,.12,.08);kulak.rotation.set(.5,0,-.6*sx);bas.add(kulak);
+ const goz=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),new THREE.MeshStandardMaterial({color:0x140c06,roughness:.3}));goz.position.set(.175*sx,.03,-.12);bas.add(goz);
+ const kas=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),fur);kas.scale.set(1,.5,1.2);kas.position.set(.16*sx,.08,-.12);bas.add(kas);
+ const bur=new THREE.Mesh(new THREE.CapsuleGeometry(.012,.05,4,8),new THREE.MeshStandardMaterial({color:0x2a160a}));bur.position.set(.06*sx,-.05,-.66);bur.rotation.x=1.2;bas.add(bur)}
+bas.rotation.x=.25;
+// yular ve püsküller
+const ip=new THREE.MeshStandardMaterial({color:0x3c2a1a,roughness:.9});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.016,8,32),ip);ring.scale.set(.85,.82,1);ring.position.set(0,-.08,-.42);bas.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(.215,.016,8,32),ip);ring2.rotation.y=Math.PI/2;ring2.scale.set(1,1.05,.95);ring2.position.set(0,.02,.02);bas.add(ring2);
+const renk=[0xb5302a,0x1f6f73,0xd9a441,0x6b2f6b];
+for(let i=0;i<6;i++){const a=-Math.PI*.15+i*Math.PI*.06;const g=new THREE.Group();g.position.set(Math.sin(a)*.2*(i%2?1:-1),-.15,.02);const ipc=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.14,4),ip);ipc.position.y=-.07;g.add(ipc);const pom=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),new THREE.MeshStandardMaterial({color:renk[i%4],roughness:1}));pom.position.y=-.15;g.add(pom);bas.add(g);g.userData.ph=i}
+const pusk=bas.children.filter(c=>c.userData.ph!==undefined);
+// dizgin: yulardan binicinin eline
+const dizginC=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,0)]);
+const dizgin=new THREE.Mesh(new THREE.TubeGeometry(dizginC,24,.011,6),ip);S.add(dizgin);
+// eyer önü: ahşap kaş + kilim
+const eyer=new THREE.Group();deve.add(eyer);
+const kas1=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,8,24,Math.PI),new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.6}));kas1.position.set(0,1.98,-.32);kas1.rotation.y=Math.PI/2;kas1.rotation.z=0;eyer.add(kas1);
+const kilimTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#7a1f1a';g.fillRect(0,0,256,64);for(let x=0;x<256;x+=32){g.fillStyle='#d9a441';g.beginPath();g.moveTo(x,32);g.lineTo(x+16,12);g.lineTo(x+32,32);g.lineTo(x+16,52);g.fill();g.fillStyle='#1f4f55';g.fillRect(x+12,28,8,8)}g.fillStyle='#2b1a10';g.fillRect(0,0,256,5);g.fillRect(0,59,256,5);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.repeat.set(2,1);return t})();
+const kilim=new THREE.Mesh(new THREE.CylinderGeometry(.55,.62,.5,32,1,true,-Math.PI*.42,Math.PI*.84),new THREE.MeshStandardMaterial({map:kilimTex,side:THREE.DoubleSide,roughness:1}));kilim.position.set(0,1.72,-.05);kilim.rotation.y=Math.PI;eyer.add(kilim);
+const omuz=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),fur);omuz.scale.set(.9,.55,1);omuz.position.set(0,1.62,-.45);deve.add(omuz);
+// taşlar ve kuru çalılar (hareket hissi)
+const TASN=260,tasD=[];const tasM=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.22,0),new THREE.MeshStandardMaterial({color:0x6e5a44,roughness:1,flatShading:true}),TASN);S.add(tasM);
+const calN=120;const calM=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.35,0),new THREE.MeshStandardMaterial({color:0x7d7046,roughness:1,flatShading:true}),calN);S.add(calM);
+for(let i=0;i<TASN+calN;i++){const sd=(Math.random()<.5?-1:1);tasD.push({d:Math.random()*200,x:sd*(3+Math.pow(Math.random(),1.6)*70),s:.4+Math.random()*1.6,r:Math.random()*6})}
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_sc=new THREE.Vector3();
+function tasGuncelle(z){tasD.forEach((t,i)=>{const wz=z-150+(((t.d-z)%200)+200)%200,wx=pathX(wz)+t.x;const cal=i>=TASN;_v.set(wx,H(wx,wz)+(cal?.12:.02)*t.s,wz);_e.set(t.r,t.r*2,0);_q.setFromEuler(_e);_sc.set(t.s,(cal?.6:.55)*t.s,t.s);_m.compose(_v,_q,_sc);(cal?calM:tasM).setMatrixAt(cal?i-TASN:i,_m)});tasM.instanceMatrix.needsUpdate=true;calM.instanceMatrix.needsUpdate=true}
+// ---------- kervan: öndeki develer ----------
+function uzakDeve(yuk){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x8a5a35,roughness:1});const govde=new THREE.Mesh(new THREE.SphereGeometry(.8,16,12),m);govde.scale.set(.75,.7,1.3);govde.position.y=1.7;g.add(govde);const hork=new THREE.Mesh(new THREE.SphereGeometry(.45,12,10),m);hork.position.y=2.2;g.add(hork);
+ const by=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.1,8),m);by.position.set(0,2.1,-1.05);by.rotation.x=.9;g.add(by);const bs=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),m);bs.scale.set(.8,.8,1.6);bs.position.set(0,2.55,-1.45);g.add(bs);
+ const bacak=[];for(const [x,z] of [[-.3,.7],[.3,.7],[-.3,-.6],[.3,-.6]]){const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.5,6),m);b.position.set(x,.75,z);g.add(b);bacak.push(b)}g.userData.bacak=bacak;
+ if(yuk){for(const sx of[-1,1]){const d=new THREE.Mesh(new THREE.BoxGeometry(.4,.6,.9),new THREE.MeshStandardMaterial({color:[0x6d4c2f,0x4b5a3a,0x7a2a20][Math.floor(Math.random()*3)],roughness:1}));d.position.set(.62*sx,1.85,0);g.add(d)}}
+ else{const pel=new THREE.Mesh(new THREE.ConeGeometry(.32,1.05,10),new THREE.MeshStandardMaterial({color:0x3a3028,roughness:1}));pel.position.set(0,2.95,.05);g.add(pel);const ba=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),new THREE.MeshStandardMaterial({color:0xd8cfbf,roughness:1}));ba.position.set(0,3.5,.05);g.add(ba)}
+ return g}
+const kervan=[];for(let i=0;i<9;i++){const d=uzakDeve(i%3!==1);d.userData.off=14+i*9.5+Math.random()*2;d.userData.ph=Math.random()*6;S.add(d);kervan.push(d)}
+// ---------- bakış ----------
+let yaw=0,pitch=-.15,dragging=false,lx=0,ly=0,gyro=false,g0=null;
+R.domElement.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;ipucuKapa()});
+addEventListener('pointerup',()=>dragging=false);
+addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lx)*.005;pitch=Math.max(-.9,Math.min(.6,pitch+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+const ip_=document.getElementById('ipucu');function ipucuKapa(){ip_.style.opacity=0}setTimeout(ipucuKapa,6000);
+if('DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){const b=document.getElementById('bgyro');b.hidden=false;b.onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}}catch(e){}gyro=!gyro;g0=null;b.setAttribute('aria-pressed',gyro)}}
+addEventListener('deviceorientation',e=>{if(!gyro||e.alpha==null)return;if(g0===null)g0={a:e.alpha,y:yaw};yaw=g0.y-(e.alpha-g0.a)*Math.PI/180;pitch=Math.max(-.9,Math.min(.6,((e.beta||90)-80)*Math.PI/180*.8))});
+// ---------- ses ----------
+let AC=null,sesAcik=false,master;
+function sesKur(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.0;master.connect(AC.destination);
+ const n=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=AC.createBufferSource();src.buffer=n;src.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.6;const wg=AC.createGain();wg.gain.value=.18;src.connect(bp).connect(wg).connect(master);src.start();
+ const lfo=AC.createOscillator();lfo.frequency.value=.07;const lg=AC.createGain();lg.gain.value=220;lfo.connect(lg).connect(bp.frequency);lfo.start();const lfo2=AC.createOscillator();lfo2.frequency.value=.11;const lg2=AC.createGain();lg2.gain.value=.08;lfo2.connect(lg2).connect(wg.gain);lfo2.start()}
+function can(v){if(!AC||!sesAcik)return;const t=AC.currentTime;for(const [f,a,dk] of [[612,.09,2.2],[1490,.035,1.2],[2350,.02,.8]]){const o=AC.createOscillator();o.frequency.value=f*(1+(Math.random()-.5)*.004);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dk);o.connect(g).connect(master);o.start(t);o.stop(t+dk)}}
+function adim(){if(!AC||!sesAcik)return;const t=AC.currentTime;const b=AC.createBuffer(1,AC.sampleRate*.25,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*.05));const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=500;const g=AC.createGain();g.gain.value=.25;s.connect(f).connect(g).connect(master);s.start(t)}
+document.getElementById('bses').onclick=e=>{if(!AC)sesKur();sesAcik=!sesAcik;AC.resume();master.gain.setTargetAtTime(sesAcik?.9:0,AC.currentTime,.4);e.target.setAttribute('aria-pressed',sesAcik)};
+document.getElementById('bvakit').onclick=e=>{gece=!gece;vakit()};
+let yuru=true;document.getElementById('byur').onclick=e=>{yuru=!yuru;e.target.setAttribute('aria-pressed',yuru);e.target.textContent=yuru?'Yürü':'Dur'};
+// ---------- sözler ----------
+const SOZ=[["Hayvan burada kalır, yükler mühürlenir. Yolcu, yatsıdan sonra burada olur. Kervan gece serinliğinde kalkar.","İkinci Bölüm · s. 116"],["Deve orta yaşlı, kızıla çalan tüylü, sol dizi kınalı bir hayvandı.","İkinci Bölüm · s. 111"],["Huyu yumuşaktır, yokuşta acele ettirme.","Seyis · s. 111"],["Kervandaki yerlerine geri geldiklerinde Ahmet’in de ulaştığını gördüler.","Şam"],["Bekir efendim, Tebük’e geldik, Tebük’e!","Tebük"],["Önümüzdeki yol, bereketi kesilmiş bir yoldur.","Hicr"],["Hicr’den bu yana kaç gece yürüdüklerini, Vâdi’l-Kurâ’nın hurmalıklarında kaç gün dinlendiklerini dahi sayamıyordu.","Vâdi’l-Kurâ"],["Bu harre taşları Medine’nin habercisidir.","Harre"],["Boğazını yokladı, bedenini yokladı, niyetini yokladı: Sapasağlamdı.","Medine"]];
+let si=-1;const sz=document.getElementById('soz');function sozGoster(){si=(si+1)%SOZ.length;sz.style.opacity=0;setTimeout(()=>{document.getElementById('sozq').textContent=SOZ[si][0];document.getElementById('sozk').textContent=SOZ[si][1];sz.style.opacity=1;setTimeout(()=>sz.style.opacity=0,12000)},2600)}
+setTimeout(sozGoster,3500);setInterval(sozGoster,40000);
+// ---------- döngü ----------
+let z=0,walkT=0,lastT=performance.now(),adimSay=0;const HIZ=1.05;
+const ileri=new THREE.Vector3();
+function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(yuru){z-=HIZ*dt;walkT+=dt}
+ const x=pathX(z),gy=H(x,z);const dir=Math.atan2(-(pathX(z-1)-x),1);
+ reTerrain(x,z);tasGuncelle(z);
+ const ph=walkT*Math.PI*2/1.7; // tam adım döngüsü 1,7 sn (yavaş)
+ const bob=yuru?Math.abs(Math.sin(ph))*.07:0, roll=yuru?Math.sin(ph)*.045:0, sway=yuru?Math.sin(ph)*.06:0;
+ deve.position.set(x+sway*.4,gy+bob*.5,z);deve.rotation.set(0,dir,roll*.6);
+ boyunPivot.rotation.x=yuru?Math.sin(ph*2+.8)*.035:Math.sin(now/1500)*.01;boyunPivot.rotation.y=Math.sin(ph*.5)*.05+Math.sin(now/7000)*.12;
+ bas.rotation.x=.25+(yuru?Math.sin(ph*2+1.6)*.05:0);bas.rotation.y=Math.sin(now/5300)*.18;
+ pusk.forEach((p,i)=>{p.rotation.z=Math.sin(ph*2+i)*.25+Math.sin(now/600+i)*.05;p.rotation.x=Math.sin(ph*2+i*.7)*.15});
+ // kamera: binici gözü
+ const eye=new THREE.Vector3(0,2.5+bob,.25).applyEuler(deve.rotation).add(deve.position);
+ cam.position.copy(eye);cam.rotation.set(0,0,0,'YXZ');cam.rotation.order='YXZ';cam.rotation.y=dir+yaw;cam.rotation.x=pitch+(yuru?Math.sin(ph*2)*.012:0);cam.rotation.z=roll;
+
+ // dizgin
+ const hand=new THREE.Vector3(.08,1.95,-.15).applyEuler(deve.rotation).add(deve.position);const yp=new THREE.Vector3();ring.getWorldPosition(yp);const mid=hand.clone().lerp(yp,.5);mid.y-=.32+Math.sin(ph*2)*.03;
+ dizginC.points=[hand,mid,yp];dizgin.geometry.dispose();dizgin.geometry=new THREE.TubeGeometry(dizginC,24,.011,6);
+ // kervan
+ kervan.forEach((d,i)=>{const dz=z-d.userData.off,dx=pathX(dz)+Math.sin(i*1.7)*1.2;const p2=walkT*Math.PI*2/1.7+d.userData.ph;d.position.set(dx,H(dx,dz)+Math.abs(Math.sin(p2))*.06,dz);d.rotation.set(0,Math.atan2(-(pathX(dz-1)-pathX(dz)),1),Math.sin(p2)*.04);d.userData.bacak.forEach((b,k)=>b.rotation.x=yuru?Math.sin(p2+(k%2?Math.PI:0)+(k>1?Math.PI/2:0))*.35:0)});
+ // ses
+ if(yuru){const s=Math.floor(walkT/(1.7/2));if(s!==adimSay){adimSay=s;adim();if(s%2===0)can(.9)}}
+ // gök cisimleri
+ sky.position.copy(cam.position);yildiz.position.copy(cam.position);dag.position.set(cam.position.x,0,cam.position.z);
+ const ad=gece?new THREE.Vector3(-.4,.55,-.75):new THREE.Vector3(.75,.38,-.35);ay.position.copy(cam.position).add(ad.clone().normalize().multiplyScalar(2000));ay.lookAt(cam.position);ay.visible=gece;
+ sun.position.copy(deve.position).add(ad.clone().multiplyScalar(100));sun.target.position.copy(deve.position);
+ R.render(S,cam);requestAnimationFrame(tick)}
+requestAnimationFrame(t=>{lastT=t;tick(t);const y=document.getElementById('yuk');y.style.opacity=0;setTimeout(()=>y.remove(),1000)});
+</script>
+</body>
+</html>
