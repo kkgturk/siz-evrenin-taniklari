@@ -204,6 +204,16 @@
    "baslik": "Söz kalacak",
    "video": "/v/video/reels-03-soz-kalacak.mp4",
    "kapak": "/v/video/reels-03-soz-kalacak.jpg"
+  },
+  {
+   "baslik": "Şam’ın üç çağı",
+   "video": "/v/video/reels-13-sam.mp4",
+   "kapak": "/v/video/reels-13-sam.jpg"
+  },
+  {
+   "baslik": "Ballar balını buldum",
+   "video": "/v/video/reels-24-yunus-birinci.mp4",
+   "kapak": "/v/video/reels-24-yunus-birinci.jpg"
   }
  ],
  "alintilar": [
@@ -266,6 +276,18 @@
   },
   {
    "gorsel": "/v/kart/k20.webp"
+  },
+  {
+   "gorsel": "/v/kart/k13-kervan-beklemez.webp"
+  },
+  {
+   "gorsel": "/v/kart/k14-yol-edebi.webp"
+  },
+  {
+   "gorsel": "/v/kart/k15-iki-vurus.webp"
+  },
+  {
+   "gorsel": "/v/kart/k17-uc-dil.webp"
   }
  ],
  "basin": [

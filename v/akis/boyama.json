@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "id": "emevi-camii",
+  "baslik": "Emevî Camii, Şam",
+  "sahne": "Velîd’in Şam’da yaptırdığı büyük cami",
+  "bolum": "İkinci Bölüm",
+  "gorsel": "/v/boyama/emevi-camii.png",
+  "pdf": "/v/boyama/emevi-camii.pdf",
+  "tarih": "2026-12-15"
+ },
+ {
+  "id": "raflar-ve-tomarlar",
+  "baslik": "Raflar ve tomarlar",
+  "sahne": "İkinci Bölüm’ün açılış çizimi",
+  "bolum": "İkinci Bölüm",
+  "gorsel": "/v/boyama/raflar-ve-tomarlar.png",
+  "pdf": "/v/boyama/raflar-ve-tomarlar.pdf",
+  "tarih": "2026-12-15"
+ },
+ {
+  "id": "hurma-direkli-mescid",
+  "baslik": "Hurma direkli mescid",
+  "sahne": "Hurma gövdesi direkler, hurma dalı tavan",
+  "bolum": "Üçüncü Bölüm",
+  "gorsel": "/v/boyama/hurma-direkli-mescid.png",
+  "pdf": "/v/boyama/hurma-direkli-mescid.pdf",
+  "tarih": "2026-12-15"
+ },
+ {
+  "id": "pencere-kenari",
+  "baslik": "Pencere kenarı",
+  "sahne": "Bir oda, bir hasır, bir parşömen",
+  "bolum": "İkinci Bölüm",
+  "gorsel": "/v/boyama/pencere-kenari.png",
+  "pdf": "/v/boyama/pencere-kenari.pdf",
+  "tarih": "2026-12-15"
+ }
+]

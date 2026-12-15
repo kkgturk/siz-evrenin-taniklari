@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "baslik": "Odaların yıkıldığı gün",
+  "yil": "707 · h. 88",
+  "kisa": "Resulullah’ın eşlerinin odaları yıkılıp mescide katılırken Medine’de ağlayanlar.",
+  "govde": [
+   "Halife Velîd b. Abdülmelik, Medine valisi Ömer b. Abdülazîz’e Mescid-i Nebevî’nin genişletilmesini emretti. Genişletme, Resulullah’ın eşlerinin mescide bitişik odalarının yıkılması demekti.",
+   "İbn Sa‘d’ın Tabakât’ında aktarılan rivayetlere göre odalar hurma dallarından örülmüş, üstü çamurla sıvanmıştı; kapılarında siyah kıldan perdeler asılıydı. Yıkım haberi duyulunca Medine’de ağlayanlar oldu.",
+   "Tâbiînin büyüklerinden Saîd b. el-Müseyyib’in o gün şöyle dediği nakledilir: “Keşke onları olduğu gibi bıraksalardı da Medine’de yetişenler ve uzaktan gelenler, Resulullah’ın hayatında neyle yetindiğini görselerdi.”",
+   "Romanın Üçüncü Bölümü bu günlerde geçer. Mahmud, çocukluğunu bildiği odaların birer birer çöküşünü izler."
+  ],
+  "kaynak": "İbn Sa‘d, et-Tabakâtü’l-kübrâ; Semhûdî, Vefâü’l-vefâ",
+  "romanda": "“Bu kadar küçük müydü?” diye düşündü Mahmud.",
+  "romanda_yer": "Üçüncü Bölüm",
+  "id": "odalarin-yikildigi-gun",
+  "tarih": "2026-12-15"
+ },
+ {
+  "baslik": "Tavana uzanan çocuk",
+  "yil": "Hz. Osman dönemi · 644–656",
+  "kisa": "Bir çocuğun elinin yetiştiği tavan, odaların ne kadar alçak olduğunu anlatır.",
+  "govde": [
+   "Hasan el-Basrî, tâbiîn neslinin en tanınmış âlimlerinden biridir. Annesi Hayre, Resulullah’ın eşi Ümmü Seleme’nin azatlısıydı; Hasan çocukluğunu bu odaların çevresinde geçirdi.",
+   "Buhârî’nin el-Edebü’l-müfred’inde Hasan’ın şu sözü aktarılır: “Osman’ın halifeliği zamanında Peygamber’in eşlerinin evlerine girerdim; elimle tavanlarına dokunurdum.”",
+   "Romanda Mahmud bu çocuğu hatırlar. Yıllar sonra odalar yıkılırken bir çocuğun parmak ucunda yükselip dokunduğu tavan, kaybolan şeyin ölçüsü olur."
+  ],
+  "kaynak": "Buhârî, el-Edebü’l-müfred, 450; İbn Sa‘d, et-Tabakât",
+  "romanda": "Tavanları öyle alçaktı ki Ümmü Seleme’nin azatlısının oğlu Hasan çocukken parmaklarının ucunda yükselip eliyle tavana dokunur, Mahmud da bunu görüp gülümserdi.",
+  "romanda_yer": "Üçüncü Bölüm",
+  "id": "tavana-uzanan-cocuk",
+  "tarih": "2026-12-15"
+ },
+ {
+  "baslik": "Üzerinde resim olmayan altın",
+  "yil": "696–697 · h. 77",
+  "kisa": "Abdülmelik b. Mervân’ın para reformu: yalnız yazı taşıyan ilk İslam dinarları.",
+  "govde": [
+   "İslam’ın ilk yıllarında Müslümanlar Bizans’ın altınını ve Sâsânîlerin gümüşünü kullanıyordu. Paraların üzerinde imparatorların, ateşgedelerin, haçların resimleri vardı.",
+   "Halife Abdülmelik b. Mervân önce üzerinde kendi ayakta duran figürünün bulunduğu dinarlar bastırdı. Hicrî 77 yılında ise yeni bir dinar çıktı: yüzlerinde hiç resim yoktu, yalnız kelime-i tevhid ve Kur’an’dan ayetler yazılıydı.",
+   "Bu sikkeler bir devletin kendi dilini ve inancını parasına yazdığı ilk örneklerden sayılır. Romanın İkinci Bölümünde el değiştiren dinarlar bu yeni paralardır."
+  ],
+  "kaynak": "Belâzürî, Fütûhu’l-büldân; Makrîzî, Şüzûrü’l-ukûd",
+  "id": "uzerinde-resim-olmayan-altin",
+  "tarih": "2026-12-15"
+ }
+]

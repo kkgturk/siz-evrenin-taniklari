@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "soru": "Roman gerçek olaylara mı dayanıyor?",
+  "cevap": "Romanın arka planı tarihtir: hicret, Emevî Camii’nin inşaatı, Mescid-i Nebevî’nin genişletilmesi ve Resulullah’ın eşlerinin odalarının yıkılması kaynaklarda geçen olaylardır. İbn Şihab ez-Zührî ve Mahmud b. Rebî gibi bazı kişiler de tarihte yaşamıştır.\nTarık, Bekir, Ahmet gibi kahramanlar ise kurgudur. Roman bazı olayları zaman içinde birbirine yaklaştırır; kitabın sonundaki kronoloji hangi olayın ne zaman olduğunu ayrıca gösterir.",
+  "tarih": "2026-12-15"
+ },
+ {
+  "soru": "Kitaptaki karekodlar ne işe yarıyor?",
+  "cevap": "Kitabın sayfalarındaki karekodlar, o sayfadaki sahneye açılan bir deneyime götürür: sahnenin gerçek göğü, bölümün fon müziği, Şam pazarında bir yürüyüş, elden ele geçen bir söylenti oyunu gibi.\nTelefonun kamerasıyla karekodu okutmanız yeterlidir. Uygulama indirmeniz ya da üye olmanız gerekmez.",
+  "tarih": "2026-12-15"
+ },
+ {
+  "soru": "Etkileşimli bölümleri kitabı almadan açabilir miyim?",
+  "cevap": "Bazı deneyimler herkese açık tadımlık olarak sitede duruyor. Çoğu ise kitabın okurlarına ayrılmıştır ve kitaptaki karekodla açılır. Karekodu olmayan biri, kitabın belli bir sayfasının ilk kelimesini yazarak da girebilir.",
+  "tarih": "2026-12-15"
+ }
+]

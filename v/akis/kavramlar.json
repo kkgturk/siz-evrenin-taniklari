@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "ad": "İsnad",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Bir sözü kimin kimden duyduğunu gösteren zincir. Romanın omurgası.",
+  "govde": [
+   "İsnad, bir hadisi aktaranların sırayla sayılmasıdır: “Bana falan haber verdi, o da falandan işitmiş, o da Resulullah’tan duymuş.” Zincirin her halkası bir insandır ve her insanın hafızası, dürüstlüğü, kimden ne zaman duyduğu ayrı ayrı sorulur.",
+   "Hicretin ilk yüzyılının sonuna doğru sahabe birer birer dünyadan göçerken, onlardan duyanlar da yaşlanıyordu. Bir sözün Resulullah’a ait olup olmadığını bilmenin yolu artık o sözü taşıyan insanları tanımaktan geçiyordu. İsnadın titizlikle sorulmaya başlanması bu yıllara rastlar.",
+   "Romanda Bekir, hocası İbn Şihab’ın yanında bu zincirin nasıl kurulduğunu, bazen de nasıl çözüldüğünü görür. Kitabın ön sayfalarındaki tanıklık zinciri de aynı fikirle kurulmuştur: Tarık’tan Mahmud’a, Mahmud’dan Bekir’e, oradan okura."
+  ],
+  "romanda": "Yola çıkmadan evvel işittiğin son hadis bu olsun. Ezberle, isnadıyla ezberle.",
+  "romanda_yer": "İbn Şihab, Bekir’e · İkinci Bölüm",
+  "id": "i-snad",
+  "tarih": "2026-12-15"
+ },
+ {
+  "ad": "Varrak",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kâğıt, parşömen ve kitap satan, kitap çoğaltan esnaf.",
+  "govde": [
+   "Varrak kelimesi Arapçada yaprak anlamına gelen “varak”tan türer. Varraklar yazı malzemesi satar, ısmarlanan kitabı elle kopyalar, eski kitapların alım satımına aracılık ederdi.",
+   "Abbâsîler döneminde Bağdat’ta varraklar çarşısı yüzlerce dükkândan oluşan bir kitap pazarına dönüşecekti. Romanın geçtiği Emevî Şam’ında ise bu meslek henüz küçüktü; parşömen pahalıydı, kitapların çoğu Rumca ya da Süryanice idi.",
+   "Bekir’in Süryanice parşömeni Şam pazarındaki bir baba oğul varrakın tezgâhından çıkar. Baba konuşur, oğlu Arapçaya çevirir."
+  ],
+  "romanda": "Baba varrak, Şam pazarında sıkı pazarlığa alışmıştı, yüz ifadesinde bir şey değiştirmeden, “Efendim, anlaşırız, anlaşırız.”",
+  "romanda_yer": "Şam pazarı · İkinci Bölüm",
+  "id": "varrak",
+  "tarih": "2026-12-15"
+ },
+ {
+  "ad": "Mükebbir",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kalabalık camide imamın sesini arka saflara ulaştıran kişi.",
+  "govde": [
+   "Hoparlörün olmadığı çağlarda büyük bir camide imamın tekbiri ve hatibin sözü arka saflara ulaşmazdı. Bu işi gür sesli adamlar görürdü: imamın söylediğini yüksek sesle tekrarlar, ses saftan safa taşınırdı.",
+   "Kelime “Allahu ekber” demek anlamındaki tekbirden gelir. Osmanlı camilerindeki müezzin mahfilleri de bu ihtiyacın mimariye yansımasıdır.",
+   "Romanda Şam’daki cuma hutbesi böyle duyulur. Söz minberden çıkar, mükebbirlerin ağzından geçerek kalabalığa yayılır. Bir sözün ağızdan ağıza geçerken nasıl taşındığını anlatan bir romanda bu sahne ayrı bir yer tutar."
+  ],
+  "romanda": "Hutbe uzaktı, ses arka saflara mükebbirlerle taşınıyordu: minberin dibindeki gür sesli adamlar halifenin cümlelerini bölük bölük tekrarlıyor, söz kalabalığın üstünden dalga dalga arkaya yürüyordu.",
+  "romanda_yer": "Şam, cuma namazı · İkinci Bölüm",
+  "id": "mukebbir",
+  "tarih": "2026-12-15"
+ },
+ {
+  "ad": "Harbe",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kıbleyi göstermek için imamın önüne dikilen kısa mızrak.",
+  "govde": [
+   "Harbe kısa saplı bir mızraktır. Hadis kaynakları Resulullah’ın bayram namazları gibi açık alanda kılınan namazlarda önüne bir harbe diktirdiğini ve ona doğru namaz kıldırdığını anlatır (Buhârî, Salât, 90).",
+   "Mihrabın camilere girmesi daha sonradır. Mescid-i Nebevî’ye mihrap ilk kez 707–710 yıllarındaki yeniden yapımda eklendi.",
+   "Romanda Bekir, inşaatı süren Emevî Camii’nde, henüz mihrabı olmayan avluda imamın önüne saplanmış bir harbe görür. Aynı harbe yolda, çölün ortasında kılınan sabah namazında yeniden karşısına çıkar."
+  ],
+  "romanda": "Sanki bütün o taşlar, sütunlar, kemerler fazlalıkmış da namaz için gereken tek şey şu bir karış demirle onun gösterdiği yönmüş gibi.",
+  "romanda_yer": "Şam, Emevî Camii inşaatı · İkinci Bölüm",
+  "id": "harbe",
+  "tarih": "2026-12-15"
+ }
+]
