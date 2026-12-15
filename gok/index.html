@@ -30,6 +30,8 @@ button.on{background:rgba(200,160,90,.55)}
 <div class="not" id="not"></div><div style="font-size:12px;margin-top:6px;opacity:.6"><a href="../" style="color:inherit">← Kitabın sitesi</a> · <button id="bcizgi" style="font-size:12px;padding:2px 10px">Takımyıldızlar</button></div></div>
 <script src="astronomy.browser.min.js"></script>
 <script>
+let ETK=[];function etk(t,x,y){const w=g.measureText(t).width;let k=0;while(k<8&&ETK.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y-12<r[1]+2&&y+2>r[1]-12)){y+=15;k++}ETK.push([x,y,w]);g.fillText(t,x,y)}
+
 const SAHNE={
  hicret:{bas:'Hicret yolunda bir gece',yer:'Mekke–Yesrib yolu · Eylül 622 · gece',lat:23.8,lon:39.4,t0:Date.UTC(622,8,15,17,0),dk:300,yon:150,
   soz:'Buna rağmen yıldızlar alçalmış, çöl dinginleşmiş, onların sesine kulak veriyordu.',s:'Birinci Bölüm · s. 24',
@@ -80,13 +82,13 @@ function ciz(){if(!veri)return;const dt=zaman(),T=Astronomy.MakeTime(dt);
   const ext=Math.max(0,1-(1/Math.max(Math.sin(al*Math.PI/180),.05)-1)*.06);const r=Math.max(.5,(6.2-m)*.55)*(100/fov)**.4;const a=Math.min(1,(lim-m)/2.5)*ext;
   const c=bv<0?'200,215,255':bv<.6?'245,245,255':bv<1.2?'255,240,215':'255,210,170';g.fillStyle=`rgba(${c},${a})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()}
  // adlı yıldızlar
- if(sonuk>.3){g.font='13px "EB Garamond"';for(const [ra,de,ad] of ADLI){const [al,az]=hor2((ra+360)%360,de);if(al<3)continue;const p=ekr(al,az);if(!p)continue;g.fillStyle=`rgba(239,230,210,${.6*sonuk})`;g.fillText(ad,p[0]+7,p[1]-5)}}
+ ETK=[];if(sonuk>.3){g.font='13px "EB Garamond"';for(const [ra,de,ad] of ADLI){const [al,az]=hor2((ra+360)%360,de);if(al<3)continue;const p=ekr(al,az);if(!p)continue;g.fillStyle=`rgba(239,230,210,${.6*sonuk})`;etk(ad,p[0]+7,p[1]-5)}}
  // gezegenler ve ay
  for(const b of ['Mercury','Venus','Mars','Jupiter','Saturn','Moon']){const e=Astronomy.Equator(b,T,obs,true,true),h=Astronomy.Horizon(T,obs,e.ra,e.dec,'normal');if(h.altitude<-1)continue;const p=ekr(h.altitude,h.azimuth);if(!p)continue;
-  if(b==='Moon'){const il=Astronomy.Illumination('Moon',T);ayCiz(p,il.phase_fraction,sp?Math.atan2(sp[1]-p[1],sp[0]-p[0]):0);g.fillStyle='rgba(255,245,220,.85)';g.font='14px "EB Garamond"';g.fillText(AD.Moon,p[0]+16,p[1]+4);continue}
+  if(b==='Moon'){const il=Astronomy.Illumination('Moon',T);ayCiz(p,il.phase_fraction,sp?Math.atan2(sp[1]-p[1],sp[0]-p[0]):0);g.fillStyle='rgba(255,245,220,.85)';g.font='14px "EB Garamond"';etk(AD.Moon,p[0]+16,p[1]+4);continue}
   const mag=Astronomy.Illumination(b,T).mag;const a=Math.min(1,Math.max(0,(sonuk*6+2-mag)/3));if(a<=0.02)continue;
   const r=Math.max(1.5,(1.5-mag)*1.4);const gl=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*5);gl.addColorStop(0,`rgba(255,250,235,${a})`);gl.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=gl;g.beginPath();g.arc(p[0],p[1],r*5,0,7);g.fill();
-  g.fillStyle=`rgba(255,250,235,${a})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.font='14px "EB Garamond"';g.fillStyle=`rgba(255,235,200,${a*.9})`;g.fillText(AD[b],p[0]+r+6,p[1]+4)}
+  g.fillStyle=`rgba(255,250,235,${a})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.font='14px "EB Garamond"';g.fillStyle=`rgba(255,235,200,${a*.9})`;etk(AD[b],p[0]+r+6,p[1]+4)}
  // ufuk: kum tepeleri / harre siluet
  g.fillStyle=`rgb(${8+L*40},${7+L*30},${6+L*22})`;g.beginPath();g.moveTo(0,H);const hp=[];for(let d=-179;d<=179;d+=1.5){const az=az0+d;const al=.8+1.2*Math.sin(az*.11)+.7*Math.sin(az*.37+1)+.4*Math.sin(az*1.3);const p=ekr(al,az);if(p)hp.push(p)}hp.sort((a,b)=>a[0]-b[0]);if(hp.length){g.lineTo(0,hp[0][1]);for(const p of hp)g.lineTo(p[0],p[1]);g.lineTo(W,hp[hp.length-1][1])}g.lineTo(W,H);g.closePath();g.fill();
  // yönler
