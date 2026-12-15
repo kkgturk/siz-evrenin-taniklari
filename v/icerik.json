@@ -174,6 +174,11 @@
  },
  "videolar": [
   {
+   "baslik": "İki vuruş dolu, bir vuruş boş",
+   "video": "/v/video/reels-30-iki-vurus.mp4",
+   "kapak": "/v/video/reels-30-iki-vurus.jpg"
+  },
+  {
    "baslik": "Etkileşimli bir roman",
    "video": "/v/video/reels-29-etkilesimli-kitap.mp4",
    "kapak": "/v/video/reels-29-etkilesimli-kitap.jpg"
@@ -225,6 +230,9 @@
   }
  ],
  "alintilar": [
+  {
+   "gorsel": "/v/kart/k21-son-siir.webp"
+  },
   {
    "gorsel": "/v/kart/k01.webp"
   },
@@ -318,6 +326,10 @@
   {
    "ad": "Kapak görseli",
    "dosya": "/v/kapak.webp"
+  },
+  {
+   "ad": "Kapanış şiiri afişi (A3)",
+   "dosya": "/v/basin/siir-afisi-A3.pdf"
   }
  ],
  "kunye": "Roman · 13 × 19,5 cm · 248 sayfa · Kitapyurdu Doğrudan Yayıncılık",
