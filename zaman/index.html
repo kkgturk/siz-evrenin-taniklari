@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bir yerin çağları · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Aynı yerin çağları: Şam’da Jüpiter Tapınağı’ndan Emevî Camii’ne, Medine’de kerpiç mescitten taş mescide. Parmağınızla zamanı kaydırın.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/zaman/">
+<meta property="og:title" content="Bir yerin çağları: zamanı kaydırın"><meta property="og:image" content="https://kkgturk.github.io/siz-evrenin-taniklari/zaman/img/emevi-3-cami.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/sayfa.css">
+<style>
+body{background:#efe6d2;color:#2a2016}
+main{max-width:560px;padding-top:18px}
+.sahne{position:relative;width:100%;aspect-ratio:972/1300;overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(60,40,10,.18);touch-action:pan-y;background:#f3ead8}
+.sahne img{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);user-select:none;-webkit-user-drag:none}
+.cag{display:flex;justify-content:space-between;margin:12px 2px 0;font-size:14px;color:#6b5a46}
+.cag b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;color:#2a2016;font-weight:500}
+.cag span{text-align:center;flex:1;cursor:pointer;opacity:.55;transition:opacity .3s}.cag span.on{opacity:1}
+input[type=range]{width:100%;margin:14px 0 0;accent-color:#127a78;height:28px}
+.etiket{position:absolute;left:12px;top:10px;background:rgba(255,250,240,.85);padding:4px 12px;border-radius:16px;font-size:15px}
+.secenek{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.secenek a{font-size:15px;padding:6px 12px}
+.secenek a.on{background:#127a78;color:#fff;border-color:#127a78}
+</style></head><body><main>
+<div class="ust" id="ust"></div>
+<h1 id="bas"></h1>
+<div class="secenek" id="sec"></div>
+<div class="sahne" id="sahne"><div class="etiket" id="et"></div></div>
+<input type="range" id="r" min="0" max="1000" value="0" aria-label="Zaman">
+<div class="cag" id="cag"></div>
+<blockquote id="soz"></blockquote>
+<p class="not" id="not"></p>
+<div class="alt"><a href="../">← Kitabın sitesi</a><a href="../sam/">Şam’da Ahmet’le →</a></div>
+</main>
+<script>
+const Y={
+ emevi:{ust:'İkinci Bölüm · s. 84',bas:'Şam’da bir avlunun üç çağı',img:['emevi-1-roma','emevi-2-kilise','emevi-3-cami'],cag:[['Jüpiter Tapınağı','I.–IV. yüzyıl'],['Yahya Kilisesi','IV.–VIII. yüzyıl'],['Emevî Camii','706–715']],
+  soz:'Anlatılanlara göre Roma’nın tanrısı Jüpiter’e, ardından Vaftizci Yahya Kilisesi’ne ev sahipliği yapan bu yer şimdi camiye dönüşürken bir sahabeyi de ağırlayacak mıydı?',s:'İkinci Bölüm · s. 84',not:'Velîd b. Abdülmelik’in camisi, Roma tapınağının dış duvarlarını ve köşe kulelerini korudu; kulelerden ikisi minare oldu. Bekir’in yürüdüğü yıllarda avlu hem şantiye hem pazardı.'},
+ mescid:{ust:'Üçüncü Bölüm · s. 208',bas:'Medine’de mescidin üç çağı',img:['mescid-3-nebi','mescid-2-osman','mescid-1-velid'],cag:[['Kerpiç ve hurma','622'],['Hz. Osman’ın taş mescidi','649–650'],['Velîd’in genişletmesi','707–710']],
+  soz:'Osman ki Allah ondan bin kez razı olsun, mescidi kerpiçten alıp oymalı taşa, hurma gövdelerinden taş sütunlara çevirmişti.',s:'Üçüncü Bölüm · s. 208',not:'Romanın Üçüncü Bölümü bu son genişlemenin günlerinde geçer: odalar yıkılır, minareler ilk kez yükselir, ve Mahmud hepsine tanıklık eder.'},
+ sam:{ust:'İkinci Bölüm · s. 99',bas:'Şam’ın iki yüzü',img:['sam-1-bizans','sam-2-emevi'],cag:[['Bizans Şam’ı','634’ten önce'],['Emevî başkenti','706']],
+  soz:'Babam der ki, Şam üç dille yönetiliyor; halk Süryanice dertleşiyor, kilise Rumca dua ediyor ama saray Arapça buyuruyor.',s:'İkinci Bölüm · s. 99',not:'Müslümanlar Şam’ı aldıklarında şehri yıkmadılar; defterleriyle, kâtipleriyle birlikte devraldılar.'}};
+let k=(location.hash||'#emevi').slice(1);if(!Y[k])k='emevi';
+const $=i=>document.getElementById(i);
+const sec=$('sec');Object.entries(Y).forEach(([a,v])=>{const e=document.createElement('a');e.className='dugme'+(a===k?' on':'');e.href='#'+a;e.textContent=v.bas.replace('’de ','’de ');sec.append(e)});
+addEventListener('hashchange',()=>location.reload());
+const y=Y[k];$('ust').textContent=y.ust;$('bas').textContent=y.bas;document.title=y.bas+' · Siz Evrenin Tanıkları Susarsınız Söze';
+$('soz').innerHTML=`${y.soz}<small>${y.s}</small>`;$('not').textContent=y.not;
+const sahne=$('sahne'),imgs=y.img.map((n,i)=>{const im=new Image();im.src='img/'+n+'.jpg';im.alt=y.cag[i][0];im.style.opacity=i?0:1;sahne.insertBefore(im,$('et'));return im});
+const cag=$('cag');y.cag.forEach((c,i)=>{const s=document.createElement('span');s.innerHTML=`<b>${c[0]}</b>${c[1]}`;s.onclick=()=>git(i/(y.cag.length-1)*1000);cag.append(s)});
+const r=$('r');function goster(v){const t=v/1000*(imgs.length-1);imgs.forEach((im,i)=>{im.style.opacity=Math.max(0,Math.min(1,1-Math.abs(t-i)))*(i<=Math.floor(t)+1?1:0)});
+ imgs.forEach((im,i)=>{const w=Math.max(0,1-Math.abs(t-i));im.style.opacity=w});const n=Math.round(t);$('et').textContent=y.cag[n][0]+' · '+y.cag[n][1];[...cag.children].forEach((s,i)=>s.classList.toggle('on',i===n))}
+r.oninput=()=>goster(+r.value);
+let anim=null;function git(h){cancelAnimationFrame(anim);const b=+r.value,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1400),e=p*p*(3-2*p);r.value=b+(h-b)*e;goster(+r.value);if(p<1)anim=requestAnimationFrame(f)})(t0)}
+// sahnede yatay sürükleme de zamanı kaydırır
+let dx=null;sahne.addEventListener('pointerdown',e=>{dx=e.clientX;sahne.setPointerCapture(e.pointerId)});sahne.addEventListener('pointermove',e=>{if(dx==null)return;r.value=Math.max(0,Math.min(1000,+r.value+(e.clientX-dx)*2.2));dx=e.clientX;goster(+r.value)});sahne.addEventListener('pointerup',()=>dx=null);
+goster(0);setTimeout(()=>git(1000),1500);
+</script></body></html>

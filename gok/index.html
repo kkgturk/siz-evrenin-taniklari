@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O gecenin göğü · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Romandaki gecelerin gerçek gökyüzü: yıldızlar, Ay ve gezegenler o yılın, o yerin, o saatin konumlarıyla hesaplandı. Sürükleyin, zamanı ilerletin, şafağı izleyin.">
+<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/gok/">
+<meta property="og:title" content="O gecenin göğü"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#efe6d2;font-family:"EB Garamond",Georgia,serif}
+canvas{display:block;touch-action:none;cursor:grab}
+.ust{position:fixed;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;text-shadow:0 1px 6px #000}
+.ust h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(20px,3.4vw,30px);margin:0}
+.ust p{margin:2px 0 0;font-size:13px;opacity:.85;letter-spacing:.06em}
+.sec{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start}
+button,a.d{font:inherit;font-size:14px;color:#efe6d2;background:rgba(20,24,40,.6);border:1px solid rgba(239,230,210,.35);border-radius:20px;padding:6px 12px;cursor:pointer;text-decoration:none}
+button.on{background:rgba(200,160,90,.55)}
+.alt{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:center}
+.soz{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(18px,2.6vw,24px);max-width:680px;margin:0 auto 4px;text-shadow:0 1px 8px #000}
+.soz small{display:block;font-family:"EB Garamond";font-style:normal;font-size:12px;letter-spacing:.12em;opacity:.8;text-transform:uppercase;margin-top:4px}
+.zaman{display:flex;gap:10px;align-items:center;max-width:620px;margin:8px auto 0;font-size:14px}
+.zaman input{flex:1;accent-color:#c8a05a}
+.not{font-size:13px;opacity:.75;max-width:640px;margin:6px auto 0}
+.geri{position:fixed;left:16px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px;color:#efe6d2;opacity:.6;display:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="ust"><div><h1 id="bas">O gecenin göğü</h1><p id="yer"></p></div><div class="sec" id="sec"></div></div>
+<div class="alt"><div class="soz" id="soz"></div>
+<div class="zaman"><button id="oynat">▶ Zamanı akıt</button><input type="range" id="tr" min="0" max="1000" value="0" aria-label="Saat"><span id="saat"></span></div>
+<div class="not" id="not"></div><div style="font-size:12px;margin-top:6px;opacity:.6"><a href="../" style="color:inherit">← Kitabın sitesi</a> · <button id="bcizgi" style="font-size:12px;padding:2px 10px">Takımyıldızlar</button></div></div>
+<script src="astronomy.browser.min.js"></script>
+<script>
+const SAHNE={
+ hicret:{bas:'Hicret yolunda bir gece',yer:'Mekke–Yesrib yolu · Eylül 622 · gece',lat:23.8,lon:39.4,t0:Date.UTC(622,8,15,17,0),dk:300,yon:150,
+  soz:'Buna rağmen yıldızlar alçalmış, çöl dinginleşmiş, onların sesine kulak veriyordu.',s:'Birinci Bölüm · s. 24',
+  not:'Bu gök, o eylül gecesinin hesaplanmış göğüdür. Tarık adının anlamını birkaç gün sonra öğrenecekti: et-Târık, “karanlıkları delip geçen parlak yıldız” (s. 38). Güneyde parlayan Müşteri (Jüpiter).'},
+ ay:{bas:'Eğri ay',yer:'Tebük ile Medine arası · Aralık 707 · şafak öncesi',lat:26.3,lon:38.3,t0:Date.UTC(707,11,30,1,40),dk:110,yon:115,
+  soz:'Ay, doğuda, ufkun az üstünde incecik yükselmişti. Şam’dan ayrıldıklarında dolunay vardı, şimdi bir yanı yenmiş gibi duran eğri bir ay.',s:'İkinci Bölüm · s. 180',
+  not:'Romanın yılı Velîd’in Medine’deki inşaatının yıllarıdır. 17 Aralık 707’de dolunay vardı; on üç gün sonra, şafaktan önce doğuda tam romandaki gibi ince bir hilal ve üstünde Zühre (Venüs) doğar.'},
+ tarik:{bas:'Sadece Tarık kalmıştı',yer:'Uhud’a yaklaşırken · Ocak 708 · şafak',lat:24.6,lon:39.6,t0:Date.UTC(707,11,31,23,50),dk:270,yon:118,
+  soz:'Karanlıkları delen yıldızlar, güneşe mağlup olarak sönüyordu. Sadece Tarık kalmıştı gökte.',s:'İkinci Bölüm · s. 191',
+  not:'Zamanı akıtın: gökyüzü ağardıkça yıldızlar teker teker söner. En son sönen, doğu göğündeki Zühre’dir; kervandakiler ona “Tarık” der.'}};
+let k=(location.hash||'#hicret').slice(1);if(!SAHNE[k])k='hicret';let S=SAHNE[k];
+const sec=document.getElementById('sec');Object.entries(SAHNE).forEach(([a,v])=>{const b=document.createElement('a');b.className='d'+(a===k?' on':'');b.href='#'+a;b.textContent=v.bas;if(a===k)b.style.background='rgba(200,160,90,.55)';sec.append(b)});
+addEventListener('hashchange',()=>location.reload());
+document.getElementById('bas').textContent=S.bas;document.getElementById('yer').textContent=S.yer;
+document.getElementById('soz').innerHTML=S.soz+'<small>'+S.s+'</small>';document.getElementById('not').textContent=S.not;
+const AD={Sun:'Güneş',Moon:'Ay',Venus:'Zühre (Venüs)',Jupiter:'Müşteri (Jüpiter)',Saturn:'Zuhal (Satürn)',Mars:'Merih (Mars)',Mercury:'Utarid (Merkür)'};
+if(k==='tarik'||k==='ay')AD.Venus=k==='tarik'?'Tarık (Zühre)':'Zühre (Venüs)';
+const ADLI=[[37.95,89.26,'Demirkazık'],[56.75,24.12,'Ülker'],[101.29,-16.72,'Şi‘râ'],[95.99,-52.70,'Süheyl'],[68.98,16.51,'Deberân'],[213.92,19.18,'Simâk'],[279.23,38.78,'Vega'],[297.70,8.87,'Altair'],[88.79,7.41,'Yedü’l-Cevzâ'],[78.63,-8.20,'Ricl'],[152.09,11.97,'Kalbü’l-Esed'],[247.35,-26.43,'Kalbü’l-Akrep']];
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H,D;function boy(){D=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}boy();addEventListener('resize',boy);
+let veri=null;fetch('gok-veri.json').then(r=>r.json()).then(v=>{veri=v;ciz()});
+const obs=new Astronomy.Observer(S.lat,S.lon,600);
+let az0=S.yon,alt0=18,fov=100,cizgi=false,tval=0;
+const tr=document.getElementById('tr');
+function zaman(){return new Date(S.t0+tval/1000*S.dk*60000)}
+function vek(raDeg,dec){const r=raDeg*Math.PI/180,d=dec*Math.PI/180;return {x:Math.cos(d)*Math.cos(r),y:Math.cos(d)*Math.sin(r),z:Math.sin(d),t:null}}
+// yatay koordinat (alt,az) -> ekran (stereografik, bakış yönü merkezli)
+function ekran(alt,az){const a=alt*Math.PI/180,z=az*Math.PI/180,a0=alt0*Math.PI/180,z0=az0*Math.PI/180;
+ // yön vektörleri: x doğu, y kuzey, z yukarı
+ const v=[Math.cos(a)*Math.sin(z),Math.cos(a)*Math.cos(z),Math.sin(a)];const f=[Math.cos(a0)*Math.sin(z0),Math.cos(a0)*Math.cos(z0),Math.sin(a0)];
+ const r=[Math.cos(z0),-Math.sin(z0),0];const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const cf=v[0]*f[0]+v[1]*f[1]+v[2]*f[2];if(cf<-.2)return null;const cr=v[0]*r[0]+v[1]*r[1]+v[2]*r[2],cu=v[0]*u[0]+v[1]*u[1]+v[2]*u[2];
+ const k=2/(1+cf);const sc=(Math.max(W,H*.85)/2)/(2*Math.tan(fov*Math.PI/360/2));return [W/2+cr*k*sc,H*.32-cu*k*sc]}
+function ekr(alt,az){const p=ekran(alt,az);if(!p)return null;p[0]=W/2+(p[0]-W/2);return p}
+function ciz(){if(!veri)return;const dt=zaman(),T=Astronomy.MakeTime(dt);
+ const rot=Astronomy.Rotation_EQJ_HOR(T,obs);
+ const se=Astronomy.Equator('Sun',T,obs,true,true),sh=Astronomy.Horizon(T,obs,se.ra,se.dec,'normal');const sAlt=sh.altitude;
+ // gök rengi
+ const L=Math.max(0,Math.min(1,(sAlt+18)/18));const top=[5+L*60,8+L*90,22+L*150],hor=[18+L*200,20+L*120,40+L*80];
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgb(${top})`);gr.addColorStop(.75,`rgb(${hor})`);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // güneş yönünde parıltı
+ const sp=ekr(Math.max(sAlt,-2),sh.azimuth);if(sp&&sAlt>-18){const rg=g.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],Math.max(W,H)*.6);rg.addColorStop(0,`rgba(255,${140+L*80},80,${.55*L})`);rg.addColorStop(1,'rgba(255,140,80,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)}
+ const sonuk=Math.max(0,Math.min(1,(-sAlt-4)/10)); // yıldız görünürlüğü
+ const hor2=(ra,dec)=>{const v=vek(ra,dec);const s=Astronomy.RotateVector(rot,new Astronomy.Vector(v.x,v.y,v.z,T));const sp=Astronomy.SphereFromVector(s);return [sp.lat,(360-sp.lon)%360]};
+ // takımyıldız çizgileri
+ if(cizgi&&sonuk>0){g.strokeStyle=`rgba(150,180,255,${.28*sonuk})`;g.lineWidth=1;for(const seg of veri.l){g.beginPath();let on=false;for(const [ra,de] of seg){const [al,az]=hor2((ra+360)%360,de);const p=al>-2?ekr(al,az):null;if(p){on?g.lineTo(...p):g.moveTo(...p);on=true}else on=false}g.stroke()}}
+ // yıldızlar
+ for(const [ra,de,m,bv] of veri.s){const lim=6-(1-sonuk)*7;if(m>lim)continue;const [al,az]=hor2((ra+360)%360,de);if(al<0)continue;const p=ekr(al,az);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H)continue;
+  const ext=Math.max(0,1-(1/Math.max(Math.sin(al*Math.PI/180),.05)-1)*.06);const r=Math.max(.5,(6.2-m)*.55)*(100/fov)**.4;const a=Math.min(1,(lim-m)/2.5)*ext;
+  const c=bv<0?'200,215,255':bv<.6?'245,245,255':bv<1.2?'255,240,215':'255,210,170';g.fillStyle=`rgba(${c},${a})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()}
+ // adlı yıldızlar
+ if(sonuk>.3){g.font='13px "EB Garamond"';for(const [ra,de,ad] of ADLI){const [al,az]=hor2((ra+360)%360,de);if(al<3)continue;const p=ekr(al,az);if(!p)continue;g.fillStyle=`rgba(239,230,210,${.6*sonuk})`;g.fillText(ad,p[0]+7,p[1]-5)}}
+ // gezegenler ve ay
+ for(const b of ['Mercury','Venus','Mars','Jupiter','Saturn','Moon']){const e=Astronomy.Equator(b,T,obs,true,true),h=Astronomy.Horizon(T,obs,e.ra,e.dec,'normal');if(h.altitude<-1)continue;const p=ekr(h.altitude,h.azimuth);if(!p)continue;
+  if(b==='Moon'){const il=Astronomy.Illumination('Moon',T);ayCiz(p,il.phase_fraction,sp?Math.atan2(sp[1]-p[1],sp[0]-p[0]):0);g.fillStyle='rgba(255,245,220,.85)';g.font='14px "EB Garamond"';g.fillText(AD.Moon,p[0]+16,p[1]+4);continue}
+  const mag=Astronomy.Illumination(b,T).mag;const a=Math.min(1,Math.max(0,(sonuk*6+2-mag)/3));if(a<=0.02)continue;
+  const r=Math.max(1.5,(1.5-mag)*1.4);const gl=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*5);gl.addColorStop(0,`rgba(255,250,235,${a})`);gl.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=gl;g.beginPath();g.arc(p[0],p[1],r*5,0,7);g.fill();
+  g.fillStyle=`rgba(255,250,235,${a})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.font='14px "EB Garamond"';g.fillStyle=`rgba(255,235,200,${a*.9})`;g.fillText(AD[b],p[0]+r+6,p[1]+4)}
+ // ufuk: kum tepeleri / harre siluet
+ g.fillStyle=`rgb(${8+L*40},${7+L*30},${6+L*22})`;g.beginPath();g.moveTo(0,H);const hp=[];for(let d=-179;d<=179;d+=1.5){const az=az0+d;const al=.8+1.2*Math.sin(az*.11)+.7*Math.sin(az*.37+1)+.4*Math.sin(az*1.3);const p=ekr(al,az);if(p)hp.push(p)}hp.sort((a,b)=>a[0]-b[0]);if(hp.length){g.lineTo(0,hp[0][1]);for(const p of hp)g.lineTo(p[0],p[1]);g.lineTo(W,hp[hp.length-1][1])}g.lineTo(W,H);g.closePath();g.fill();
+ // yönler
+ g.font='12px "EB Garamond"';g.fillStyle='rgba(239,230,210,.55)';for(const [d,a] of [['Kuzey',0],['Doğu',90],['Güney',180],['Batı',270]]){const p=ekr(1,a);if(p&&p[0]>0&&p[0]<W)g.fillText(d,p[0]-12,p[1]+18)}
+ document.getElementById('saat').textContent=dt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Etc/GMT-3'})+' (yerel)';}
+function ayCiz(p,frac,aci){const r=11;g.save();g.translate(p[0],p[1]);g.rotate(aci);
+ const gl=g.createRadialGradient(0,0,r,0,0,r*4);gl.addColorStop(0,'rgba(255,245,220,.25)');gl.addColorStop(1,'rgba(255,245,220,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,r*4,0,7);g.fill();
+ g.fillStyle='rgba(60,60,70,.35)';g.beginPath();g.arc(0,0,r,0,7);g.fill();
+ // aydınlık kısım: +x yönü güneşe bakar
+ g.fillStyle='#fff6dc';g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);const e=(1-2*frac)*r;g.ellipse(0,0,Math.abs(e),r,0,Math.PI/2,-Math.PI/2,e>0);g.fill();g.restore()}
+// etkileşim
+let sur=null;cv.addEventListener('pointerdown',e=>{sur=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!sur)return;az0-=(e.clientX-sur[0])*fov/W;alt0=Math.max(-5,Math.min(85,alt0+(e.clientY-sur[1])*fov/W));sur=[e.clientX,e.clientY];ciz()});
+addEventListener('pointerup',()=>sur=null);
+cv.addEventListener('wheel',e=>{fov=Math.max(30,Math.min(140,fov*(1+e.deltaY*.001)));ciz();e.preventDefault()},{passive:false});
+tr.oninput=()=>{tval=+tr.value;ciz()};
+let oyna=false;document.getElementById('oynat').onclick=e=>{oyna=!oyna;e.target.textContent=oyna?'❚❚ Durdur':'▶ Zamanı akıt';if(oyna)(function f(){if(!oyna)return;tval=(tval+1.2)%1000;tr.value=tval;ciz();requestAnimationFrame(f)})()};
+document.getElementById('bcizgi').onclick=e=>{cizgi=!cizgi;e.target.classList.toggle('on',cizgi);ciz()};
+addEventListener('resize',ciz);
+</script></body></html>
