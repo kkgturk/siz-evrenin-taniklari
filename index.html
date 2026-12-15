@@ -154,6 +154,7 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4
 .bekle .onay{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);line-height:1.4;margin-bottom:14px}
 .bekle .onay input{margin-top:3px;accent-color:var(--tq);width:18px;height:18px;flex:none}
 .bekle .sonuc{font-size:16px;color:var(--tq);min-height:1.2em;margin:10px 0 0}
+[id]{scroll-margin-top:90px}
 footer{background:#0a0d18;color:#8f8573;font-size:15px;padding:34px 0}
 footer .ic{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#b8ab95}
@@ -164,11 +165,11 @@ footer a{color:#b8ab95}
 <header id="ust">
 <a class="logo" href="#">EVRENİN TANIKLARI</a>
 <a class="kisa" href="#deneyimler">Deneyimler</a><a class="kisa" href="#videolar">Videolar</a>
-<a class="edinb" href="#edin">Kitabı edin</a>
+<a class="edinb" href="#bekle">✦ İstek listesi</a>
 <button class="menub" id="menub" aria-label="Menü"><i></i><i></i><i></i></button>
 </header>
 <div id="menu" aria-hidden="true"><button class="kapat" id="kapat" aria-label="Kapat">✕</button>
-<ol><li><a href="#roman">Roman</a></li><li><a href="#deneyimler">Deneyimler</a></li><li><a href="#videolar">Videolar</a></li><li><a href="#alintilar">Alıntılar</a></li><li><a href="#basin">Basın odası</a></li><li><a href="#takip">Takip edin</a></li><li><a href="/okur/">Okur girişi</a></li></ol>
+<ol><li><a href="/kitap/">Bu kitap nedir?</a></li><li><a href="#roman">Roman</a></li><li><a href="#bekle">İstek listesi</a></li><li><a href="#deneyimler">Deneyimler</a></li><li><a href="#videolar">Videolar</a></li><li><a href="#alintilar">Alıntılar</a></li><li><a href="#basin">Basın odası</a></li><li><a href="#takip">Takip edin</a></li><li><a href="/okur/">Okur girişi</a></li></ol>
 <div class="alt">evrenintaniklari.com</div></div>
 <nav id="altbar">
 <a href="#bas" class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Ana</a>
@@ -185,7 +186,7 @@ footer a{color:#b8ab95}
   <h1 data-k="baslik">Siz Evrenin Tanıkları Susarsınız Söze</h1>
   <div class="yaz" data-k="yazarlar">Merve Özgenç Güler · Kadir Kaan Güler</div>
   <p class="slogan" data-k="slogan">Okunan, dinlenen, zincirine katılınan bir roman.</p>
-  <div class="dugmeler"><a class="d ana" href="#videolar">▶ Fragmanı izle</a><a class="d cizgi" href="#deneyimler">Deneyimleri keşfet</a><a class="d cizgi" href="#edin">Kitabı edin</a></div>
+  <div class="dugmeler"><a class="d ana" href="#bekle">✦ İstek listesine katıl</a><a class="d cizgi" href="#videolar">▶ Fragman</a><a class="d cizgi" href="/kitap/">Bu kitap nedir?</a></div>
  </div>
  <div class="kapak"><img id="kapak" src="/v/kapak.webp" alt="Kitabın kapağı"></div>
 </div>
@@ -250,7 +251,7 @@ footer a{color:#b8ab95}
 
 <section class="edin" id="edin"><div class="ic">
  <div class="ayrac">✦ ✦ ✦</div>
- <h2>Kitabı edinin</h2>
+ <h2>Yakında</h2>
  <p id="satindurum" style="font-size:21px">Kitapyurdu Doğrudan Yayıncılık’tan çok yakında</p>
  <div class="dugmeler" style="justify-content:center;margin-top:20px"><a class="d ana" id="satinbtn" href="#bekle">Haber ver</a><a class="d koyu-c" href="/okur/">Kitabınız elinizde mi? Okur girişi</a></div>
  <form class="bekle" id="bekle" autocomplete="on">
@@ -301,12 +302,17 @@ fetch('/v/icerik.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   if(localStorage.getItem('et-liste'))$('#bsonuc').textContent='Listedesiniz. Kitap çıkınca haber vereceğiz.';
   $('#bekle').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,p=new URLSearchParams();p.append(bk.ad,f.ad.value.trim());p.append(bk.eposta,f.eposta.value.trim());if(f.onay.checked)p.append(bk.onay,bk.onay_metni);
    const b=f.querySelector('button');b.disabled=true;b.textContent='Gönderiliyor…';
-   try{await fetch(bk.form,{method:'POST',mode:'no-cors',body:p});localStorage.setItem('et-liste','1');$('#bsonuc').textContent='Teşekkürler! Kitap çıktığı gün size haber vereceğiz.';f.reset();b.textContent='Listedesiniz ✓'}catch(x){b.disabled=false;b.textContent='Listeye yazıl';$('#bsonuc').textContent='Gönderilemedi, bir daha deneyin.'}}}
+   try{await fetch(bk.form,{method:'POST',mode:'no-cors',body:p});localStorage.setItem('et-liste','1');kutla();$('#bsonuc').textContent='Teşekkürler! Kitap çıktığı gün size haber vereceğiz.';f.reset();b.textContent='Listedesiniz ✓'}catch(x){b.disabled=false;b.textContent='Listeye yazıl';$('#bsonuc').textContent='Gönderilemedi, bir daha deneyin.'}}}
  gozle();
 });
 const ust=$('#ust'),mn=$('#menu');const ac=v=>{mn.classList.toggle('ac',v);document.body.style.overflow=v?'hidden':''};$('#menub').onclick=()=>ac(true);$('#menub2').onclick=()=>ac(true);$('#kapat').onclick=()=>ac(false);mn.querySelectorAll('a').forEach(a=>a.onclick=()=>ac(false));addEventListener('keydown',ev=>{if(ev.key==='Escape')ac(false)});
 const bl=[...document.querySelectorAll('#altbar a')];addEventListener('scroll',()=>{let on=bl[0];for(const a of bl){const h=a.getAttribute('href');if(h.startsWith('#')){const t=document.querySelector(h);if(t&&t.getBoundingClientRect().top<innerHeight*.4)on=a}}bl.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
 addEventListener('scroll',()=>ust.classList.toggle('dolu',scrollY>40),{passive:true});
+function kutla(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200';document.body.appendChild(c);const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,g=c.getContext('2d');
+ const R=['#c9a46a','#e6c88f','#127a78','#b5473a','#f3e3c3'];const P=[...Array(140)].map((_,i)=>({x:W*(.2+Math.random()*.6),y:H*.62,vx:(Math.random()-.5)*W*.012,vy:-(Math.random()*.9+.5)*H*.018,r:(4+Math.random()*7)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:R[i%R.length],y8:i%3===0}));
+ const t0=performance.now();const yild=(r)=>{g.beginPath();for(let k=0;k<16;k++){const q=k*Math.PI/8,rr=k%2?r*.45:r;g.lineTo(Math.cos(q)*rr,Math.sin(q)*rr)}g.closePath();g.fill()};
+ (function f(t){const dt=t-t0;g.clearRect(0,0,W,H);for(const p of P){p.vy+=H*.00042;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.globalAlpha=Math.max(0,1-dt/3200);g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;if(p.y8)yild(p.r);else{g.beginPath();g.ellipse(0,0,p.r,p.r*.45,0,0,7);g.fill()}g.restore()}if(dt<3300)requestAnimationFrame(f);else c.remove()})(t0);
+ const m=document.createElement('div');m.textContent='✦ Listedesiniz. Kitap çıktığı gün ilk siz duyacaksınız.';m.style.cssText='position:fixed;left:50%;top:22%;transform:translate(-50%,-10px);z-index:201;background:#fffaf0;color:#241c14;border:1px solid #e0d2b6;border-radius:30px;padding:14px 26px;font-family:"Cormorant Garamond",serif;font-size:22px;box-shadow:0 20px 50px rgba(60,40,20,.2);opacity:0;transition:opacity .5s,transform .5s;text-align:center;max-width:90vw';document.body.appendChild(m);requestAnimationFrame(()=>{m.style.opacity=1;m.style.transform='translate(-50%,0)'});setTimeout(()=>{m.style.opacity=0;setTimeout(()=>m.remove(),600)},3800)}
 function gozle(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('var');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.gor,h2').forEach(n=>{n.classList.add('gor');io.observe(n)})}
 </script>
 </body></html>
