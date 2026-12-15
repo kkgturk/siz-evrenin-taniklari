@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kervan Defteri · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Romanın dünyasından her gün yeni sayfalar: günün cümlesi, kavramlar, tarihten küçük olaylar, sözlükçe, okur soruları ve yazılar.">
+<link rel="canonical" href="https://evrenintaniklari.com/defter/">
+<meta property="og:title" content="Kervan Defteri · Siz Evrenin Tanıkları"><meta property="og:description" content="Romanın dünyasından her gün yeni sayfalar."><meta property="og:image" content="https://evrenintaniklari.com/v/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--kum:#f6efe2;--kart:#fffaf0;--ink:#241c14;--soft:#6b5a46;--tq:#127a78;--altin:#c9a46a;--line:#e0d2b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--kum);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.65}
+a{color:var(--tq)}.ic{max-width:1060px;margin:0 auto;padding:0 22px}
+.ust{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--tq)}
+header{position:sticky;top:0;z-index:5;background:rgba(246,239,226,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(224,210,182,.6)}
+header .ic{display:flex;align-items:center;gap:14px;height:58px}
+header .logo{font-family:Cinzel,serif;letter-spacing:.14em;font-size:14px;color:var(--ink);text-decoration:none;margin-right:auto}
+header a.b{font-size:16px;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:20px}
+header a.b.ana{background:var(--altin);color:#1a140c}
+@media(max-width:560px){header a.b:not(.ana){display:none}}
+.bas{padding:64px 0 20px;text-align:center}
+.bas h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,6vw,72px);line-height:1.05;margin:.2em 0 .2em}
+.bas .alt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.3vw,25px);color:var(--soft);max-width:720px;margin:0 auto}
+nav.sek{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 0}
+nav.sek a{font-size:16px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--kart);padding:6px 15px;border-radius:20px}
+nav.sek a:hover{border-color:var(--altin)}
+.gun{margin:44px auto 0;max-width:820px;background:var(--kart);border:1px solid var(--line);border-radius:22px;padding:38px 40px 30px;position:relative;box-shadow:0 18px 50px rgba(60,40,20,.08);text-align:center}
+.gun:before{content:"✦";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--altin);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.gun blockquote{margin:.4em 0;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.2vw,36px);line-height:1.25;font-style:italic}
+.gun .kim{color:var(--soft);font-size:16px}
+.gun .ok{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.gun button,.d{font:inherit;font-size:16px;padding:7px 16px;border-radius:20px;border:1px solid var(--line);background:var(--kum);color:var(--ink);cursor:pointer;text-decoration:none}
+section{padding:64px 0 10px}
+h2.b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.1;margin:.15em 0 .2em}
+.aciklama{color:var(--soft);margin:0 0 22px;max-width:720px}
+.izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.izgara{grid-template-columns:1fr 1fr}}@media(max-width:540px){.izgara{grid-template-columns:1fr}}
+.kart{background:var(--kart);border:1px solid var(--line);border-radius:18px;padding:20px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.kart:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,40,20,.1)}
+.kart .ust{font-size:12px}
+.kart b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;line-height:1.15;margin:6px 0 8px}
+.kart span{font-size:16.5px;color:var(--soft);line-height:1.45}
+.kart .yeni{align-self:flex-start;font-size:11px;letter-spacing:.15em;background:var(--tq);color:#fff;border-radius:10px;padding:1px 8px;margin-bottom:6px}
+.bos{color:var(--soft);font-style:italic}
+.sozluk-ara{width:100%;max-width:420px;font:inherit;font-size:17px;padding:9px 16px;border-radius:24px;border:1px solid var(--line);background:var(--kart);margin-bottom:18px}
+dl.sz{columns:2;column-gap:40px;margin:0}@media(max-width:700px){dl.sz{columns:1}}
+dl.sz div{break-inside:avoid;margin:0 0 14px}
+dl.sz dt{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.2}
+dl.sz dd{margin:2px 0 0;font-size:17px;color:#3d3123;line-height:1.5}
+details{background:var(--kart);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin-bottom:10px}
+details summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;line-height:1.25}
+details p{margin:.6em 0 .2em;font-size:17.5px}
+.basin{background:var(--kart);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.basin h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 6px;font-weight:600}
+.basin p{white-space:pre-line;font-size:17px;margin:0 0 10px}
+#oku{position:fixed;inset:0;background:rgba(36,28,20,.55);display:none;z-index:10;overflow:auto;padding:30px 14px}
+#oku .sayfa{max-width:720px;margin:0 auto;background:var(--kart);border-radius:20px;padding:40px 44px 34px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+@media(max-width:560px){#oku .sayfa{padding:30px 22px}}
+#oku h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,5vw,48px);line-height:1.1;margin:.2em 0 .4em}
+#oku .kapat{position:absolute;top:14px;right:16px;border:0;background:none;font-size:30px;cursor:pointer;color:var(--soft)}
+#oku .romanda{border-left:2px solid var(--altin);padding:4px 0 4px 16px;margin:22px 0 10px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:#4a3b2a}
+#oku .not{font-size:15px;color:var(--soft);margin-top:20px}
+footer{padding:50px 0 40px;text-align:center;font-size:15px;color:var(--soft)}
+</style></head><body>
+<header><div class="ic"><a class="logo" href="/">EVRENİN TANIKLARI</a><a class="b" href="/">Ana sayfa</a><a class="b" href="/kitap/">Bu kitap nedir?</a><a class="b ana" href="/#bekle">✦ İstek listesi</a></div></header>
+
+<div class="bas ic">
+ <div class="ust">Kervan Defteri</div>
+ <h1>Romanın dünyasından<br>her gün bir sayfa</h1>
+ <p class="alt">Kitapta geçen kavramlar, yolun kıyısında kalmış küçük tarih olayları, sözlükçe ve okurların sorduklarıyla romanın çevresinde büyüyen bir defter.</p>
+ <nav class="sek">
+  <a href="#kavramlar">Kavramlar</a><a href="#olaylar">Tarihten küçük olaylar</a><a href="#yazilar">Yazılar</a><a href="#sozluk">Sözlükçe</a><a href="#sorular">Okur soruları</a><a href="#basin">Basın metinleri</a>
+ </nav>
+ <div class="gun" id="gunun-cumlesi">
+  <div class="ust">Günün cümlesi</div>
+  <blockquote id="gc">…</blockquote>
+  <div class="kim" id="gck"></div>
+  <div class="ok"><button id="gco">‹ Önceki</button><button id="gcp">Paylaş</button><button id="gcs">Sonraki ›</button></div>
+ </div>
+</div>
+
+<main class="ic">
+<section id="kavramlar"><div class="ust">Kavramlar</div><h2 class="b">Romanın taşıdığı kelimeler</h2>
+<p class="aciklama">İsnaddan varraka, romanın yükünü çeken kavramlar; ne demek oldukları ve kitapta nerede karşınıza çıktıkları.</p><div class="izgara" id="kl"></div></section>
+
+<section id="olaylar"><div class="ust">Tarihten küçük olaylar</div><h2 class="b">Yolun kıyısında kalanlar</h2>
+<p class="aciklama">Romanın arka planında duran, büyük tarih kitaplarında bir satırla geçilen olaylar.</p><div class="izgara" id="ol"></div></section>
+
+<section id="yazilar"><div class="ust">Yazılar</div><h2 class="b">Defterden yazılar</h2>
+<p class="aciklama">Romanın yazılışı, dünyası ve okunuşu üzerine kısa yazılar.</p><div class="izgara" id="yl"></div></section>
+
+<section id="sozluk"><div class="ust">Sözlükçe</div><h2 class="b">Kitabın sözlükçesi</h2>
+<p class="aciklama">Romanda geçen eski ve az bilinen kelimeler. Günün kelimesi: <b id="gk"></b></p>
+<input class="sozluk-ara" id="sa" type="search" placeholder="Kelime arayın…"><dl class="sz" id="sl"></dl></section>
+
+<section id="sorular"><div class="ust">Okur soruları</div><h2 class="b">Sık sorulanlar</h2><div id="sq"></div></section>
+
+<section id="basin"><div class="ust">Basın ve paylaşım</div><h2 class="b">Hazır tanıtım metinleri</h2>
+<p class="aciklama">Kitabı tanıtmak isteyen yazarlar, kitap kulüpleri ve sayfalar için serbestçe kullanılabilecek metinler.</p><div id="bl"></div></section>
+</main>
+
+<div id="oku"><div class="sayfa"><button class="kapat" aria-label="Kapat">×</button><div id="okuic"></div></div></div>
+<footer>Siz Evrenin Tanıkları Susarsınız Söze · Merve Özgenç Güler · Kadir Kaan Güler<br><a href="/">evrenintaniklari.com</a></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const al=f=>fetch('/v/akis/'+f+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+const bugun=new Date();const gunNo=Math.floor((bugun-new Date(2026,0,1))/864e5);
+const yeniMi=t=>t&&(bugun-new Date(t))/864e5<8;
+const sirala=a=>a.slice().sort((x,y)=>String(y.tarih||'').localeCompare(String(x.tarih||'')));
+const DATA={};
+function kartlar(el,liste,on,ust){
+ if(!liste.length){el.innerHTML='<p class="bos">Yakında ilk sayfalar burada.</p>';return}
+ el.innerHTML=sirala(liste).map(x=>`<a class="kart" href="#${on}-${esc(x.id)}" style="text-decoration:none;color:inherit">${yeniMi(x.tarih)?'<span class="yeni">YENİ</span>':''}<span class="ust">${esc(ust(x))}</span><b>${esc(x.ad||x.baslik)}</b><span>${esc(x.kisa||x.ozet||'')}</span></a>`).join('');
+}
+function ac(){
+ const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(k|o|y)-(.+)$/);
+ if(!m){$('#oku').style.display='none';document.body.style.overflow='';return}
+ const liste={k:DATA.kavramlar,o:DATA.olaylar,y:DATA.yazilar}[m[1]]||[];const x=liste.find(z=>z.id===m[2]);if(!x)return;
+ const ust={k:'Kavram',o:'Tarihten küçük olaylar'+(x.yil?' · '+x.yil:''),y:'Yazı'}[m[1]];
+ $('#okuic').innerHTML=`<div class="ust">${esc(ust)}</div><h1>${esc(x.ad||x.baslik)}</h1>`+(x.govde||[]).map(p=>`<p>${esc(p)}</p>`).join('')+
+  (x.romanda?`<div class="romanda">${esc(x.romanda)}</div><div class="not">${esc(x.romanda_yer||'')}</div>`:'')+
+  (x.kaynak?`<p class="not">Kaynak: ${esc(x.kaynak)}</p>`:'')+`<p class="not"><a href="#" id="pay">Bu sayfayı paylaş</a></p>`;
+ $('#pay').onclick=e=>{e.preventDefault();paylas(x.ad||x.baslik,location.href)};
+ $('#oku').style.display='block';document.body.style.overflow='hidden';$('#oku').scrollTop=0;
+ document.title=(x.ad||x.baslik)+' · Kervan Defteri';
+}
+function paylas(metin,url){if(navigator.share)navigator.share({title:'Siz Evrenin Tanıkları',text:metin,url}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(metin+' '+url).then(()=>alert('Bağlantı kopyalandı.'))}
+$('#oku').onclick=e=>{if(e.target.id==='oku'||e.target.classList.contains('kapat')){history.pushState('',document.title,location.pathname+location.search);ac();document.title='Kervan Defteri · Siz Evrenin Tanıkları Susarsınız Söze'}};
+addEventListener('hashchange',ac);
+Promise.all(['cumleler','kavramlar','olaylar','yazilar','sozluk','sorular','basin'].map(f=>al(f).then(d=>DATA[f]=d))).then(()=>{
+ const c=DATA.cumleler.slice().sort((a,b)=>String(a.tarih||'').localeCompare(String(b.tarih||'')));let i=c.length?gunNo%c.length:0;
+ const goster=()=>{if(!c.length){$('#gunun-cumlesi').style.display='none';return}const x=c[(i%c.length+c.length)%c.length];$('#gc').textContent='“'+x.metin+'”';$('#gck').textContent=[x.kim,x.bolum].filter(Boolean).join(' · ')};
+ goster();$('#gco').onclick=()=>{i--;goster()};$('#gcs').onclick=()=>{i++;goster()};$('#gcp').onclick=()=>paylas('“'+c[(i%c.length+c.length)%c.length].metin+'” Siz Evrenin Tanıkları Susarsınız Söze','https://evrenintaniklari.com/defter/');
+ kartlar($('#kl'),DATA.kavramlar,'k',x=>'Kavram'+(x.bolum?' · '+x.bolum:''));
+ kartlar($('#ol'),DATA.olaylar,'o',x=>x.yil||'Tarih');
+ kartlar($('#yl'),DATA.yazilar,'y',x=>x.tarih?new Date(x.tarih).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'Yazı');
+ const sz=DATA.sozluk.slice().sort((a,b)=>a.kelime.localeCompare(b.kelime,'tr'));
+ if(sz.length){$('#gk').textContent=sz[gunNo%sz.length].kelime}else $('#gk').parentNode.style.display='none';
+ const szCiz=q=>{q=(q||'').toLocaleLowerCase('tr');$('#sl').innerHTML=sz.filter(x=>!q||(x.kelime+' '+x.anlam).toLocaleLowerCase('tr').includes(q)).map(x=>`<div><dt>${esc(x.kelime)}</dt><dd>${esc(x.anlam)}</dd></div>`).join('')||'<p class="bos">Bulunamadı.</p>'};
+ szCiz();$('#sa').oninput=e=>szCiz(e.target.value);
+ $('#sq').innerHTML=DATA.sorular.length?DATA.sorular.map(x=>`<details><summary>${esc(x.soru)}</summary>${String(x.cevap).split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join(''):'<p class="bos">Yakında.</p>';
+ $('#bl').innerHTML=DATA.basin.length?DATA.basin.map((x,n)=>`<div class="basin"><h3>${esc(x.baslik)}</h3><p id="b${n}">${esc(x.govde)}</p><button class="d" onclick="navigator.clipboard.writeText(document.getElementById('b${n}').textContent);this.textContent='Kopyalandı'">Metni kopyala</button></div>`).join(''):'<p class="bos">Yakında.</p>';
+ ac();
+});
+</script>
+</body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Boyama · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Romanın sahnelerinden karakalem çizimler: ekranda boyayın ya da indirip kâğıtta boyayın.">
+<link rel="canonical" href="https://evrenintaniklari.com/boyama/">
+<meta property="og:title" content="Romanın sahnelerini boyayın · Siz Evrenin Tanıkları"><meta property="og:image" content="https://evrenintaniklari.com/v/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--kum:#f6efe2;--kart:#fffaf0;--ink:#241c14;--soft:#6b5a46;--tq:#127a78;--altin:#c9a46a;--line:#e0d2b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kum);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.6}
+a{color:var(--tq)}.ic{max-width:1100px;margin:0 auto;padding:0 22px}
+.ust{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--tq)}
+header{position:sticky;top:0;z-index:5;background:rgba(246,239,226,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(224,210,182,.6)}
+header .ic{display:flex;align-items:center;gap:14px;height:58px}
+header .logo{font-family:Cinzel,serif;letter-spacing:.14em;font-size:14px;color:var(--ink);text-decoration:none;margin-right:auto}
+header a.b{font-size:16px;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:20px}
+header a.b.ana{background:var(--altin);color:#1a140c}
+@media(max-width:560px){header a.b:not(.ana){display:none}}
+.bas{padding:56px 0 24px;text-align:center}
+.bas h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1.05;margin:.2em 0}
+.bas .alt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.3vw,25px);color:var(--soft);max-width:700px;margin:0 auto}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:20px 0 60px}
+.kart{background:var(--kart);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.kart:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,40,20,.1)}
+.kart .res{aspect-ratio:3/4;background:#fff center/contain no-repeat;border-bottom:1px solid var(--line)}
+.kart div.y{padding:12px 16px 14px}.kart b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;line-height:1.15;display:block}
+.kart span{font-size:15px;color:var(--soft)}
+.bos{color:var(--soft);font-style:italic;text-align:center}
+#atolye{position:fixed;inset:0;background:#2a2119;display:none;z-index:20;flex-direction:column}
+#arac{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--kart);border-bottom:1px solid var(--line)}
+#arac button,#arac a{font:inherit;font-size:15px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--kum);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+#arac button.sec{background:var(--tq);color:#fff;border-color:var(--tq)}
+#arac .ad{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;margin-right:auto}
+#renkler{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--kart);border-bottom:1px solid var(--line);align-items:center}
+#renkler i{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #bba;display:inline-block}
+#renkler i.sec{box-shadow:0 0 0 3px var(--ink)}
+#renkler input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}
+#renkler label{font-size:14px;color:var(--soft);margin-left:8px}
+#sahne{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:14px;touch-action:none}
+#kat{position:relative;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#kat canvas,#kat img{position:absolute;left:0;top:0;width:100%;height:100%}
+#kat img{pointer-events:none}
+</style></head><body>
+<header><div class="ic"><a class="logo" href="/">EVRENİN TANIKLARI</a><a class="b" href="/">Ana sayfa</a><a class="b" href="/defter/">Kervan Defteri</a><a class="b ana" href="/#bekle">✦ İstek listesi</a></div></header>
+<div class="bas ic">
+ <div class="ust">Boyama</div>
+ <h1>Romanın sahnelerini boyayın</h1>
+ <p class="alt">Karakalem çizimlerden birini seçin. Ekranda parmağınızla ya da farenizle boyayabilir, dilerseniz indirip kâğıtta boyayabilirsiniz.</p>
+</div>
+<main class="ic"><div class="izgara" id="liste"><p class="bos">Yükleniyor…</p></div></main>
+
+<div id="atolye">
+ <div id="arac"><span class="ad" id="ad"></span>
+  <button data-a="kova" class="sec">🪣 Doldur</button><button data-a="firca">🖌 Fırça</button><button data-a="silgi">Silgi</button>
+  <button id="geri">↶ Geri</button><button id="temizle">Temizle</button>
+  <button id="kaydet">Boyadığımı indir</button><a id="bosindir" download>Boş çizimi indir</a><a id="pdf" download>Yazdırmak için PDF</a>
+  <button id="kapat">Kapat ✕</button></div>
+ <div id="renkler"></div>
+ <div id="sahne"><div id="kat"><canvas id="boya"></canvas><img id="cizgi" alt=""></div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RENK=['#c9a46a','#e2c48d','#d8b07a','#a8743f','#7a4b2a','#5b3a24','#c46a3a','#e08a4f','#b33c2e','#7d2a26','#e9cf6a','#f3e3b0','#8aa05a','#4f6b3a','#2f4a30','#127a78','#4fa3a0','#9cc7d8','#3f6f9a','#25365a','#7a5c8f','#d9a1a8','#f6efe2','#ffffff','#9a948a','#4a4540','#1d1a17'];
+let renk=RENK[0],arac='kova',W=0,H=0,duvar=null,gecmis=[],aktif=null;
+const cv=$('#boya'),cx=cv.getContext('2d',{willReadFrequently:true});
+$('#renkler').innerHTML=RENK.map((r,i)=>`<i style="background:${r}" data-r="${r}" class="${i?'':'sec'}"></i>`).join('')+'<input type="color" id="ozel" value="#c9a46a" title="Başka bir renk"><label>Fırça <input type="range" id="kalin" min="4" max="60" value="16"></label>';
+$('#renkler').onclick=e=>{if(e.target.dataset.r){renk=e.target.dataset.r;document.querySelectorAll('#renkler i').forEach(x=>x.classList.toggle('sec',x===e.target))}};
+$('#ozel').oninput=e=>{renk=e.target.value;document.querySelectorAll('#renkler i').forEach(x=>x.classList.remove('sec'))};
+document.querySelectorAll('#arac [data-a]').forEach(b=>b.onclick=()=>{arac=b.dataset.a;document.querySelectorAll('#arac [data-a]').forEach(x=>x.classList.toggle('sec',x===b))});
+function boyut(){const s=$('#sahne');const k=Math.min((s.clientWidth-28)/W,(s.clientHeight-28)/H,1.5);$('#kat').style.width=W*k+'px';$('#kat').style.height=H*k+'px'}
+addEventListener('resize',()=>W&&boyut());
+function ac(x){
+ aktif=x;$('#ad').textContent=x.baslik;$('#bosindir').href=x.gorsel;$('#pdf').href=x.pdf||x.gorsel;$('#pdf').style.display=x.pdf?'':'none';
+ const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{
+  W=im.naturalWidth;H=im.naturalHeight;cv.width=W;cv.height=H;cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
+  const t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d');tc.drawImage(im,0,0);const d=tc.getImageData(0,0,W,H).data;
+  const ham=new Uint8Array(W*H);for(let i=0;i<W*H;i++)ham[i]=d[i*4+3]>45?1:0;
+  duvar=new Uint8Array(W*H);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;duvar[i]=ham[i]|ham[i-1]|ham[i+1]|ham[i-W]|ham[i+W]}
+  const kayit=localStorage.getItem('boyama-'+x.id);gecmis=[];
+  if(kayit){const k=new Image();k.onload=()=>cx.drawImage(k,0,0);k.src=kayit}
+  $('#cizgi').src=x.gorsel;boyut();
+ };im.src=x.gorsel;
+ $('#atolye').style.display='flex';document.body.style.overflow='hidden';
+}
+function sakla(){try{localStorage.setItem('boyama-'+aktif.id,cv.toDataURL('image/jpeg',.8))}catch(e){}}
+function anlik(){gecmis.push(cx.getImageData(0,0,W,H));if(gecmis.length>15)gecmis.shift()}
+function hex(r){const n=parseInt(r.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function doldur(x0,y0){
+ if(duvar[y0*W+x0])return;anlik();const img=cx.getImageData(0,0,W,H),d=img.data,[r,g,b]=hex(renk);
+ const gor=new Uint8Array(W*H);const yig=[x0,y0];
+ while(yig.length){let y=yig.pop(),x=yig.pop();let i=y*W+x;while(x>0&&!duvar[i-1]&&!gor[i-1]){x--;i--}
+  let ust=false,alt=false;
+  while(x<W&&!duvar[i]&&!gor[i]){gor[i]=1;d[i*4]=r;d[i*4+1]=g;d[i*4+2]=b;d[i*4+3]=255;
+   if(y>0){const j=i-W;if(!duvar[j]&&!gor[j]){if(!ust){yig.push(x,y-1);ust=true}}else ust=false}
+   if(y<H-1){const j=i+W;if(!duvar[j]&&!gor[j]){if(!alt){yig.push(x,y+1);alt=true}}else alt=false}
+   x++;i++}}
+ // çizgi kenarındaki ince beyaz hâleyi de boya
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(duvar[i]&&(gor[i-1]||gor[i+1]||gor[i-W]||gor[i+W])){d[i*4]=r;d[i*4+1]=g;d[i*4+2]=b}}
+ cx.putImageData(img,0,0);sakla();
+}
+function nokta(e){const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*W/r.width),Math.floor((e.clientY-r.top)*H/r.height)]}
+let ciz=false,son=null;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=nokta(e);if(x<0||y<0||x>=W||y>=H)return;
+ if(arac==='kova'){doldur(x,y);return}anlik();ciz=true;son=[x,y];cv.setPointerCapture(e.pointerId);cizgi(x,y)});
+cv.addEventListener('pointermove',e=>{if(!ciz)return;const[x,y]=nokta(e);cizgi(x,y)});
+addEventListener('pointerup',()=>{if(ciz){ciz=false;sakla()}});
+function cizgi(x,y){cx.strokeStyle=arac==='silgi'?'#fff':renk;cx.lineCap=cx.lineJoin='round';cx.lineWidth=$('#kalin').value*W/1200;cx.beginPath();cx.moveTo(son[0],son[1]);cx.lineTo(x,y);cx.stroke();son=[x,y]}
+$('#geri').onclick=()=>{const g=gecmis.pop();if(g){cx.putImageData(g,0,0);sakla()}};
+$('#temizle').onclick=()=>{anlik();cx.fillStyle='#fff';cx.fillRect(0,0,W,H);sakla()};
+$('#kapat').onclick=()=>{$('#atolye').style.display='none';document.body.style.overflow=''};
+$('#kaydet').onclick=()=>{const t=document.createElement('canvas');t.width=W;t.height=H;const c=t.getContext('2d');c.drawImage(cv,0,0);c.globalCompositeOperation='multiply';c.drawImage($('#cizgi'),0,0,W,H);
+ c.globalCompositeOperation='source-over';c.font=`${Math.round(W/55)}px Georgia`;c.fillStyle='rgba(36,28,20,.6)';c.textAlign='right';c.fillText('evrenintaniklari.com',W-W/40,H-W/40);
+ const a=document.createElement('a');a.download=(aktif.id||'boyama')+'-boyadim.png';a.href=t.toDataURL('image/png');a.click()};
+fetch('/v/akis/boyama.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(L=>{
+ L=L.slice().sort((a,b)=>String(b.tarih||'').localeCompare(String(a.tarih||'')));
+ if(!L.length){$('#liste').innerHTML='<p class="bos">İlk çizimler yakında burada.</p>';return}
+ $('#liste').innerHTML=L.map((x,i)=>`<div class="kart" data-i="${i}"><div class="res" style="background-image:url('${esc(x.gorsel)}')"></div><div class="y"><b>${esc(x.baslik)}</b><span>${esc(x.sahne||'')}</span></div></div>`).join('');
+ $('#liste').onclick=e=>{const k=e.target.closest('.kart');if(k)ac(L[k.dataset.i])};
+ const h=location.hash.slice(1);const x=L.find(z=>z.id===h);if(x)ac(x);
+});
+</script>
+</body></html>
