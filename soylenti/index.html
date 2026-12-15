@@ -43,7 +43,7 @@ const z=document.getElementById('z'),sor=document.getElementById('sor');
 function ekle(kim,s,isnad,bozuk){const li=document.createElement('li');li.innerHTML=`<div class="n ${bozuk?'k':''}">${zincir.length+1}</div><div class="s"><div class="kim">${kim}</div>“${s}”${isnad?`<div class="isnad">${isnad}</div>`:''}</div>`;z.append(li);zincir.push({kim,s,isnad,bozuk})}
 function sonraki(){
  if(adim===0){ekle(KISI[0],BAL[0],'Kendi gözüyle gördü.',false);adim=1}
- if(adim<5){sor.innerHTML=`<p><b>${KISI[adim]}</b> bu sözü ${KISI[adim-1].toLocaleLowerCase('tr')}dan duydu. Sıradakine nasıl aktarsın?</p><div class="secim"><button class="ana" id="a">Duyduğu gibi, kimden duyduğunu söyleyerek</button><button id="b">Ballandırarak, “herkes konuşuyor” diye</button></div>`;
+ if(adim<5){sor.innerHTML=`<p><b>${KISI[adim]}</b> bu sözü ${SAHIT[adim].replace(/ duydu.*$/,'')} duydu. Sıradakine nasıl aktarsın?</p><div class="secim"><button class="ana" id="a">Duyduğu gibi, kimden duyduğunu söyleyerek</button><button id="b">Ballandırarak, “herkes konuşuyor” diye</button></div>`;
   document.getElementById('a').onclick=()=>{const once=zincir[zincir.length-1];const saglam=zincir.every(x=>!x.bozuk);ekle(KISI[adim],once.s,saglam?('Senet: '+[KISI[adim],...zincir.map(x=>x.kim).reverse()].join(' ← ')):'Kendisine geldiği gibi aktardı, ama sözün nereden çıktığı artık belli değil.',false);adim++;sonraki()};
   document.getElementById('b').onclick=()=>{ekle(KISI[adim],BAL[adim],'“Herkes konuşuyor.”',true);adim++;sonraki()};
   return}
