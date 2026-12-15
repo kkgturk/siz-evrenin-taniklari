@@ -347,7 +347,7 @@ host.addEventListener('click',e=>{const p=e.target.dataset.play,st=e.target.data
  if(st){ss.cancel();clear();return}
  if(!p)return;ss.cancel();clear();const s=SAHNE.find(x=>x.id===p);const ps=document.querySelectorAll('#s-'+p+' .txt p');
  s.p.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(voice)u.voice=voice;u.rate=.95;u.onstart=()=>{clear();ps[i].classList.add('now')};if(i===s.p.length-1)u.onend=clear;ss.speak(u)})});
-if(location.hash.startsWith('#dinle-')){}})();
+show();addEventListener('load',()=>setTimeout(show,50));})();
 /* paylaş */
 (()=>{let qi=0,ii='01';const IM=['01','02','03','04','05','06','07','08','09','10','11'];
 const ql=document.getElementById('qlist'),pk=document.getElementById('pick'),cv=document.getElementById('card'),cx=cv.getContext('2d');
