@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Babasının harfleri · Siz Evrenin Tanıkları Susarsınız Söze</title>
 <meta name="description" content="Bekir bin Abdullah et-Türkî babasının dilini bilmiyordu. Adınızı Göktürk harfleriyle yazın, taşa kazınmış gibi görün.">
-<link rel="canonical" href="https://kkgturk.github.io/siz-evrenin-taniklari/turk/">
-<meta property="og:title" content="Adınızı Göktürk harfleriyle yazın"><meta property="og:image" content="https://kkgturk.github.io/siz-evrenin-taniklari/turk/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://evrenintaniklari.com/turk/">
+<meta property="og:title" content="Adınızı Göktürk harfleriyle yazın"><meta property="og:image" content="https://evrenintaniklari.com/turk/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ortak/sayfa.css">
@@ -49,6 +50,6 @@ document.getElementById('indir').onclick=async()=>{await document.fonts.load('80
  const t=document.getElementById('tas').textContent;let fs=150;g.font=fs+'px "Noto Sans Old Turkic"';while(g.measureText(t).width>W-140&&fs>40){fs-=6;g.font=fs+'px "Noto Sans Old Turkic"'}
  g.textAlign='center';g.direction='rtl';g.fillStyle='rgba(255,255,255,.35)';g.fillText(t,W/2+2,300+2);g.fillStyle='rgba(0,0,0,.4)';g.fillText(t,W/2-2,300-2);g.fillStyle='#2e271e';g.fillText(t,W/2,300);
  g.direction='ltr';g.font='italic 38px "Cormorant Garamond"';g.fillStyle='#231c14';g.fillText(document.getElementById('ad').value.trim(),W/2,430);
- g.font='22px "EB Garamond"';g.fillText('Siz Evrenin Tanıkları Susarsınız Söze · kkgturk.github.io/siz-evrenin-taniklari',W/2,560);
+ g.font='22px "EB Garamond"';g.fillText('Siz Evrenin Tanıkları Susarsınız Söze · evrenintaniklari.com',W/2,560);
  const a=document.createElement('a');a.download='gokturk-adim.png';a.href=c.toDataURL('image/png');a.click()};
 </script></body></html>

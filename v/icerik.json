@@ -1,0 +1,278 @@
+{
+ "baslik": "Siz Evrenin Tanıkları Susarsınız Söze",
+ "yazarlar": "Merve Özgenç Güler · Kadir Kaan Güler",
+ "slogan": "Okunan, dinlenen, zincirine katılınan bir roman.",
+ "kapak": "/v/kapak.webp",
+ "hero_gorsel": "/v/hero.webp",
+ "ozet": [
+  "Hicretin ilk gecelerinde bir genç, sevdiği kızın mehri olacak devesiyle Yesrib yoluna düşer. Yüz yıla yakın bir zaman sonra Şam’da bir talebe, hocasının izinde aynı sözlerin peşine düşer. Medine’de yaşlı bir tanık, mescidin odaları yıkılırken hatırladıklarını son kez anlatır.",
+  "Üç tanık, üç çağ, tek bir zincir: Bir söz ağızdan ağıza geçerken neyi korur, neyi yitirir? Siz Evrenin Tanıkları Susarsınız Söze, hadislerin yazıya geçtiği yılları bir yol hikâyesiyle anlatan tarihî bir roman."
+ ],
+ "bolumler": [
+  {
+   "ad": "Birinci Bölüm",
+   "kisi": "Tarık",
+   "yer": "Mekke’den Yesrib’e · 622",
+   "metin": "Hicret yolunda bir genç, bir deve, bir söz."
+  },
+  {
+   "ad": "İkinci Bölüm",
+   "kisi": "Bekir",
+   "yer": "Şam’dan Medine’ye · 707",
+   "metin": "İbn Şihab’ın kervanında bir talebe; söylentiler, mizaçlar, bir Süryanice parşömen."
+  },
+  {
+   "ad": "Üçüncü Bölüm",
+   "kisi": "Mahmud",
+   "yer": "Medine · 707",
+   "metin": "Mescidin odaları yıkılırken son tanığın hatırladıkları."
+  }
+ ],
+ "satin": {
+  "durum": "Kitapyurdu Doğrudan Yayıncılık’tan çok yakında",
+  "baglanti": "",
+  "dugme": "Haber ver"
+ },
+ "sosyal": {
+  "youtube": "https://www.youtube.com/channel/UCilLx9SgiKnsQQeqpxZJO_w",
+  "instagram": "",
+  "x": "",
+  "facebook": ""
+ },
+ "duyurular": [
+  {
+   "tarih": "Aralık 2026",
+   "metin": "Kitabın etkileşimli dünyası açıldı: sayfalardan çıkan gökler, yürüyüşler ve oyunlar."
+  }
+ ],
+ "deneyimler": [
+  {
+   "ad": "Sadece Tarık kalmıştı",
+   "sayfa": "s. 191",
+   "metin": "708 yılının o şafağının gerçek göğü. Yıldızlar söner, Zühre kalır.",
+   "gorsel": "/v/dn/gok.webp",
+   "adres": "/gok/#tarik",
+   "acik": true
+  },
+  {
+   "ad": "Kesik baş bulundu",
+   "sayfa": "s. 113",
+   "metin": "Bir söylenti elden ele geçerken nasıl büyür? Zincirin halkası sizsiniz.",
+   "gorsel": "/v/dn/soylenti.webp",
+   "adres": "/soylenti/",
+   "acik": true
+  },
+  {
+   "ad": "Şam’da Ahmet’le",
+   "sayfa": "s. 55–81",
+   "metin": "Bekir’in gözünden Şam pazarı, Jüpiter kemeri, avlu ve yatsı vedası.",
+   "gorsel": "/v/dn/sam.webp",
+   "adres": "/sam/",
+   "acik": false
+  },
+  {
+   "ad": "Kervanla Medine’ye",
+   "sayfa": "s. 123–192",
+   "metin": "Gece yürüyüşünden Uhud’a, deve sırtından Medine’ye.",
+   "gorsel": "/v/dn/yol.webp",
+   "adres": "/yol/",
+   "acik": false
+  },
+  {
+   "ad": "Devenin sırtında",
+   "sayfa": "s. 111",
+   "metin": "Telefonunuzu çevirin: çöl, kervan ve devenin başı önünüzde.",
+   "gorsel": "/v/dn/deve.webp",
+   "adres": "/deve/",
+   "acik": false
+  },
+  {
+   "ad": "Bir avlunun üç çağı",
+   "sayfa": "s. 84",
+   "metin": "Jüpiter tapınağından kiliseye, kiliseden Emevî camiine.",
+   "gorsel": "/v/dn/zaman.webp",
+   "adres": "/zaman/#emevi",
+   "acik": false
+  },
+  {
+   "ad": "Babasının harfleri",
+   "sayfa": "s. 98",
+   "metin": "Adınızı Göktürk harfleriyle yazın.",
+   "gorsel": "/v/dn/turk.webp",
+   "adres": "/turk/",
+   "acik": false
+  },
+  {
+   "ad": "Tüccarın sözü",
+   "sayfa": "s. 137",
+   "metin": "Deveye binişinizden mizacınızı okusun.",
+   "gorsel": "/v/dn/mizac.webp",
+   "adres": "/mizac/",
+   "acik": false
+  },
+  {
+   "ad": "Dizbağı",
+   "sayfa": "s. 156–158",
+   "metin": "Devenizi bağlar mısınız, bırakır mısınız?",
+   "gorsel": "/v/dn/dizbagi.webp",
+   "adres": "/dizbagi/",
+   "acik": false
+  },
+  {
+   "ad": "Eğri ay",
+   "sayfa": "s. 180",
+   "metin": "Aralık 707 şafağında hilal ve Zühre.",
+   "gorsel": "/v/dn/gokay.webp",
+   "adres": "/gok/#ay",
+   "acik": false
+  },
+  {
+   "ad": "Süryanice parşömen",
+   "sayfa": "s. 187",
+   "metin": "Mum ışığında okunmayan satırlar.",
+   "gorsel": "/v/dn/parsomen.webp",
+   "adres": "/parsomen/",
+   "acik": false
+  },
+  {
+   "ad": "Tarık’ın devesi",
+   "sayfa": "Çocuklar için",
+   "metin": "Romandan çocuklara sesli, renkli hikâyeler.",
+   "gorsel": "/v/dn/cocuk.webp",
+   "adres": "/cocuk/",
+   "acik": false
+  }
+ ],
+ "fragman": {
+  "baslik": "Fragman",
+  "video": "/v/video/fragman.mp4",
+  "kapak": "/v/video/fragman.jpg"
+ },
+ "videolar": [
+  {
+   "baslik": "Etkileşimli bir roman",
+   "video": "/v/video/reels-29-etkilesimli-kitap.mp4",
+   "kapak": "/v/video/reels-29-etkilesimli-kitap.jpg"
+  },
+  {
+   "baslik": "Bir avlunun üç çağı",
+   "video": "/v/video/reels-11-emevi.mp4",
+   "kapak": "/v/video/reels-11-emevi.jpg"
+  },
+  {
+   "baslik": "Kimsenin okuyamadığı kitap",
+   "video": "/v/video/reels-17-parsomen.mp4",
+   "kapak": "/v/video/reels-17-parsomen.jpg"
+  },
+  {
+   "baslik": "Kervanda sabah ezanı",
+   "video": "/v/video/reels-22-kervan-ezan.mp4",
+   "kapak": "/v/video/reels-22-kervan-ezan.jpg"
+  },
+  {
+   "baslik": "Mescid-i Nebevî",
+   "video": "/v/video/reels-12-mescid.mp4",
+   "kapak": "/v/video/reels-12-mescid.jpg"
+  },
+  {
+   "baslik": "Otuz gün",
+   "video": "/v/video/reels-21-otuzgun.mp4",
+   "kapak": "/v/video/reels-21-otuzgun.jpg"
+  },
+  {
+   "baslik": "Develer gülmez",
+   "video": "/v/video/reels-05-deve.mp4",
+   "kapak": "/v/video/reels-05-deve.jpg"
+  },
+  {
+   "baslik": "Söz kalacak",
+   "video": "/v/video/reels-03-soz-kalacak.mp4",
+   "kapak": "/v/video/reels-03-soz-kalacak.jpg"
+  }
+ ],
+ "alintilar": [
+  {
+   "gorsel": "/v/kart/k01.webp"
+  },
+  {
+   "gorsel": "/v/kart/k02.webp"
+  },
+  {
+   "gorsel": "/v/kart/k03.webp"
+  },
+  {
+   "gorsel": "/v/kart/k04.webp"
+  },
+  {
+   "gorsel": "/v/kart/k05.webp"
+  },
+  {
+   "gorsel": "/v/kart/k06.webp"
+  },
+  {
+   "gorsel": "/v/kart/k07.webp"
+  },
+  {
+   "gorsel": "/v/kart/k08.webp"
+  },
+  {
+   "gorsel": "/v/kart/k09.webp"
+  },
+  {
+   "gorsel": "/v/kart/k10.webp"
+  },
+  {
+   "gorsel": "/v/kart/k11.webp"
+  },
+  {
+   "gorsel": "/v/kart/k12.webp"
+  },
+  {
+   "gorsel": "/v/kart/k13.webp"
+  },
+  {
+   "gorsel": "/v/kart/k14.webp"
+  },
+  {
+   "gorsel": "/v/kart/k15.webp"
+  },
+  {
+   "gorsel": "/v/kart/k16.webp"
+  },
+  {
+   "gorsel": "/v/kart/k17.webp"
+  },
+  {
+   "gorsel": "/v/kart/k18.webp"
+  },
+  {
+   "gorsel": "/v/kart/k19.webp"
+  },
+  {
+   "gorsel": "/v/kart/k20.webp"
+  }
+ ],
+ "basin": [
+  {
+   "ad": "Tanıtım bülteni (A4)",
+   "dosya": "/v/basin/tanitim-bulteni-A4.pdf"
+  },
+  {
+   "ad": "Broşür (üç kırım, A4)",
+   "dosya": "/v/basin/brosur-A4-uc-kirim.pdf"
+  },
+  {
+   "ad": "Afiş (A3)",
+   "dosya": "/v/basin/afis-A3.pdf"
+  },
+  {
+   "ad": "Kitap ayracı",
+   "dosya": "/v/basin/kitap-ayraci.pdf"
+  },
+  {
+   "ad": "Kapak görseli",
+   "dosya": "/v/kapak.webp"
+  }
+ ],
+ "kunye": "Roman · 13 × 19,5 cm · 246 sayfa · Kitapyurdu Doğrudan Yayıncılık"
+}

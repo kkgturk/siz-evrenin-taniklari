@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kkgturk.github.io/siz-evrenin-taniklari/sitemap.xml
+Sitemap: https://evrenintaniklari.com/sitemap.xml

@@ -1,0 +1,39 @@
+// Okur kilidi: kitaptaki karekodlar ?k= anahtarını taşır; karekodsuz gelene bir sayfanın ilk kelimesi sorulur.
+(()=>{
+const KH='a2c031ae3e121e03485b7f30f9a7a472d6ff10fe1a21ec7927e27be84ae7d6bb',S=[[14, "9c6f452abae143cd"], [16, "59516bf462d5949a"], [18, "49169e3ad8040c74"], [19, "149fb435ecde7ee6"], [20, "2b95c2b94ca27abf"], [22, "4ff69341586c676c"], [25, "1ae6b261834a11fc"], [26, "9cc4129d5bd4b253"], [27, "f93194e5e6fcfd84"], [28, "7a57e4de43ccd917"], [29, "7abef5dfd8ab7b44"], [30, "5c214ae1cea857a3"], [32, "611b9a1a23a1e7d9"], [33, "f1a20d1e38d456f3"], [34, "ceb534e6b144ba0a"], [35, "f5cd06c090485fdc"], [36, "c7dcd55975a5c6a3"], [37, "dcf6d4b0dbfbf9c4"], [38, "208b02a0e3ce08a2"], [40, "0fa48b1332c7d64b"], [41, "9329f521b407872b"], [43, "c2fa0297818f903c"], [44, "6c45bae09bd60667"], [46, "422ff00139565afa"], [47, "07bfb3e9c7fbea85"], [48, "de02f4012aed3097"], [49, "cc231a88077078ad"], [55, "9a798bc4b5789815"], [56, "b2daa94503e8b84d"], [57, "744dbfb93a12c33d"], [58, "0502a11149d3d1a9"], [59, "2804a83df7d41c0c"], [60, "d826be2fac1e40c0"], [61, "e2447368b577025b"], [63, "2aabe7b85d20aceb"], [65, "676f96bf8873e354"], [66, "ac1a32900fe36cd3"], [67, "fa406351914bac78"], [68, "a25503de86c59526"], [69, "8c4b8fac5dea9dd6"], [71, "e3e8b68d74716a23"], [72, "494919f3d651c157"], [73, "05e7e3857d533dc2"], [75, "3e066a6b3a831565"], [76, "faac7be22c8487bd"], [78, "3728286a3d127561"], [79, "6fde3008454b5413"], [80, "54b2ce50abb5fe5c"], [83, "2f34938853e46ab4"], [84, "9eea7b6ae8c8abbd"], [85, "d07196fe20dad200"], [86, "7e1fedb3b6503eb4"], [87, "bd07a71132e37523"], [89, "f7e60a2d325eb965"], [90, "67f14566dfe5be06"], [91, "77fef9f58602b5b2"], [92, "3d59a776e07a808a"], [94, "25d1dd52fd8dec99"], [95, "04ca6f66097213da"], [96, "e061b21ac7e98277"], [97, "ed7fedaa7a10dad4"], [98, "1b5488ae615d3148"], [99, "b466f641c6cd00ca"], [100, "266843b953b4b350"], [102, "da5f28d3daaebfa0"], [104, "a31de979a67563f0"], [105, "8b9a6911ca4ba634"], [106, "5a869fbec89c255b"], [108, "513c1681b062f548"], [109, "4064125a34177e2b"], [111, "a1d692ccb1909e6c"], [112, "e42fdfd00cd735ee"], [113, "3a9b78728df918b1"], [115, "2dd1e801149195a3"], [116, "ce9d0d12e2fdbec0"], [117, "259ac4ee1b9b7564"], [118, "b8b2b814525241c2"], [119, "ac401a0e0d7260a3"], [120, "9d222929dcdf288f"], [122, "f2413ad2b075d736"], [123, "31b17b9cc00f63f0"], [125, "0a58d9ada51d5b0b"], [126, "440e328fbf928026"], [127, "1c1190707c2eb705"], [129, "203dccb7176aa32c"], [130, "14ce9696c1295fd1"], [131, "a4b8a92489e24adf"], [133, "a38af091de19cf2c"], [134, "8e77ef3959acad48"], [135, "8203d60cb000efba"], [136, "723650e50d8f8388"], [137, "07a7a2bbedb26ca8"], [138, "a209f0e411a737a6"], [139, "90c49fc44f8cfb1e"], [140, "48475f81e081faa2"], [142, "30f22a3f928dfb02"], [143, "dad47c1fe026c7e9"], [145, "1242bd0c1b350e66"], [147, "dec8d08ed1854d4f"], [148, "17f045b99a7fcb98"], [149, "142b5af2a3816b24"], [150, "cad31c09564755aa"], [151, "a7c9d161bb7ed1e0"], [153, "8c405164130b9739"], [154, "787f2adaabf61dcd"], [155, "3cb4becb3f69c963"], [156, "7122ae21e9faf259"], [157, "9ed2a67081a83f5a"], [158, "d48d7bcc35c9a588"], [159, "dbcc2475641ea8a4"], [160, "7603a0b970cb2466"], [161, "4102d08a6b9c1bf3"], [163, "44c744b8c7e68053"], [164, "1bd289a8e955bf3e"], [165, "8b7c1ec692c75843"], [167, "1a3702b348f12f3f"], [168, "68b53a6cc555d0eb"], [169, "51d4d9ee7ed58973"], [171, "a4310609519e1037"], [173, "fc6a9fa3e8ce2325"], [175, "5e883c57aa44ec12"], [176, "12abee9f13ea061a"], [177, "9eb0f2a893a98b87"], [179, "60586b95712bfedd"], [180, "95597da27a075502"], [183, "787f1de48b2af2f7"], [184, "40a6dc71a5e2f3c2"], [185, "303e8d9237c6cbf8"], [187, "f8d144b4a1869777"], [188, "56d4ab5b886c7095"], [189, "8d543692a158eff7"], [198, "b98a144cbe7dc8f6"], [199, "dcfaa3b79c18fd5c"], [200, "b3a8429d9bfd95ef"], [201, "f65e05b05fa7930f"], [202, "878d152a981dfbec"], [203, "0a6c1a2da63c0d0f"], [204, "347737d8b301be35"], [206, "0a37ba62f87efeaf"], [208, "8f92162d2d3cadf7"], [209, "e6d0301a3903eaf9"], [210, "368388de5f5c3a2f"], [211, "ac6fdc188b5b60e0"], [213, "e12da18ac1910152"], [214, "0d0e50694f867f72"], [217, "444b7ecc10dba4ba"], [220, "9236ad83317edbfe"], [221, "ada48478b7db3ac6"], [223, "e73f81dfca7c2253"], [224, "53128334921c8f7d"], [226, "05bf9c1617f05914"], [228, "8a15b80aba3e5ed9"], [229, "5087ec3bd732377d"], [230, "b5c6c235a7c8f62e"], [232, "dd1b25658df31a48"], [233, "55cd1c3158d75a33"], [234, "91fbd331f19e0a96"]],LS='et-okur';
+const d=document,H=d.documentElement,u=new URL(location.href),k=u.searchParams.get('k');
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const temizle=()=>{if(k!==null){u.searchParams.delete('k');history.replaceState(null,'',u.pathname+u.search+u.hash)}};
+const acik=()=>localStorage.getItem(LS)===KH;
+if(acik()&&k===null)return;
+const st=d.createElement('style');st.textContent=`html.kilitli body>*:not(#kilit){visibility:hidden!important}
+#kilit{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#f8f1e3,#e9dcc3);color:#241c14;font-family:"EB Garamond",Georgia,serif}
+#kilit .k{max-width:440px;width:100%;text-align:center}
+#kilit .y{font-size:34px;line-height:1;color:#127a78}
+#kilit h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;margin:.3em 0 .2em}
+#kilit p{font-size:17px;line-height:1.5;margin:.5em 0}
+#kilit input{font:inherit;font-size:22px;width:100%;padding:10px 14px;border:1px solid #cdb995;border-radius:10px;background:#fffaf0;color:#241c14;text-align:center;margin:8px 0}
+#kilit button{font:inherit;font-size:17px;border-radius:24px;padding:9px 20px;border:1px solid #127a78;background:#127a78;color:#fff;cursor:pointer}
+#kilit .ik{background:transparent;color:#127a78;border-color:#cdb995;margin-left:6px}
+#kilit .h{color:#a33;min-height:1.4em;font-size:15px}
+#kilit .a{font-size:14px;color:#6b5a46;margin-top:18px}#kilit .a a{color:#127a78}`;
+d.head.appendChild(st);H.classList.add('kilitli');
+function ac(){localStorage.setItem(LS,KH);temizle();H.classList.remove('kilitli');const g=d.getElementById('kilit');if(g)g.remove();window.dispatchEvent(new Event('resize'))}
+function kapi(){temizle();const kur=()=>{if(d.getElementById('kilit'))return;const g=d.createElement('div');g.id='kilit';
+ let s=S[Math.floor(Math.random()*S.length)];
+ g.innerHTML=`<div class="k"><div class="y">✦</div><h2>Bu sayfa kitabın okurlarına açık</h2>
+ <p>Kitaptaki karekodu okuttuysanız bu sayfa kendiliğinden açılır. Kitabınız yanınızdaysa şu soruyla da girebilirsiniz:</p>
+ <p><b>Kitabın <span id="ks">${s[0]}</span>. sayfasındaki ilk kelime nedir?</b></p>
+ <input id="kc" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="İlk kelime">
+ <div class="h" id="kh"></div>
+ <button id="kb">Gir</button><button class="ik" id="kd">Başka sayfa sor</button>
+ <p class="a">Kitabı henüz edinmediniz mi? <a href="/">Romanı ve deneyimleri tanıyın</a>.</p></div>`;
+ d.body.appendChild(g);const inp=g.querySelector('#kc');
+ const dene=async()=>{const n=inp.value.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zı]/g,'');
+  if(!n)return;const h=(await sha('s'+s[0]+':'+n)).slice(0,16);if(h===s[1])ac();else{g.querySelector('#kh').textContent='Olmadı. Sayfanın ilk satırındaki ilk kelimeyi yazın (başlık hariç).'}};
+ g.querySelector('#kb').onclick=dene;inp.onkeydown=e=>{if(e.key==='Enter')dene()};
+ g.querySelector('#kd').onclick=()=>{s=S[Math.floor(Math.random()*S.length)];g.querySelector('#ks').textContent=s[0];inp.value='';g.querySelector('#kh').textContent='';inp.focus()};
+ };
+ if(d.body)kur();else d.addEventListener('DOMContentLoaded',kur)}
+if(k!==null)sha(k).then(h=>{if(h===KH)ac();else if(acik())temizle(),H.classList.remove('kilitli');else kapi()});else kapi();
+})();

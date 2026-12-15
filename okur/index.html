@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script src="/ortak/kilit.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Merve Özgenç Güler ve Kadir Kaan Güler’in tarihî romanı Siz Evrenin Tanıkları Susarsınız Söze’nin eş sitesi: hicretten Emevî Medine’sine bir tanıklık zinciri, haritalar, fon müzikleri, Yunus Emre ilahileri ve okuma kiti.">
+<link rel="canonical" href="https://evrenintaniklari.com/okur/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Siz Evrenin Tanıkları Susarsınız Söze">
+<meta property="og:description" content="Hicretten Emevî Medine’sine, sözün ağızdan ağıza geçtiği bir tanıklık zinciri. Romanın eş sitesi.">
+<meta property="og:url" content="https://evrenintaniklari.com/okur/">
+<meta property="og:image" content="https://evrenintaniklari.com/img/kapak.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="claude:search" content="Bir romanın eş sitesi: kitaptaki karekodlarla açılan bölüm sayfaları ve karakterleri halka halka gösteren etkileşimli bir tanıklık zinciri. Her bölümde Yunus Emre şiiri, renkli ve çizim halindeki görseller, yolculuk haritası bulunur. Gece mavisi, kum ve taş tonlarında, Selçuklu geçme desenli sakin bir kitap sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#141821);--ink:light-dark(#241c14,#ece3d2);--soft:light-dark(#6b5a46,#b8ab95);--night:#1b2233;--sand:#e9dcc3;--tq:light-dark(#127a78,#4fc2bd);--line:light-dark(#d8c9ad,#2c3446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--tq)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--night);color:var(--sand)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;color:var(--sand);text-decoration:none;padding:10px 14px;border-radius:6px;font-size:16px}
+nav a[aria-current]{background:#2d3854;color:#fff}
+.hero{background:var(--night);color:var(--sand)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:36px 44px}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.hero p{max-width:34em}
+.hero .by{color:#cdbf9f;margin:10px 0 18px}
+.hero img{border-radius:4px;box-shadow:0 20px 50px #0008}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.go a{background:#2d3854;color:#fff;text-decoration:none;padding:12px 16px;border-radius:6px}
+.go a:first-child{background:var(--tq);color:#06201f}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section.part{display:none}section.part.on{display:block}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+.kicker{color:var(--tq);font-size:16px;margin:0 0 6px}
+.head h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
+.poem{font-style:italic;column-width:16em;column-gap:28px;margin:18px 0 0;white-space:pre-line;font-size:16.5px;line-height:1.55}
+.poem b{display:block;font-style:normal;font-weight:400;color:var(--soft);margin-top:8px}
+.fig{position:relative}
+.toggle{display:flex;gap:6px;margin:10px 0 0}
+.toggle button{font:inherit;font-size:15px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;margin-top:40px}
+.grid h3{font-size:26px;margin-bottom:10px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:0 0 min(80%,420px);scroll-snap-align:start;margin:0}
+figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.note{color:var(--soft);font-size:15px}
+.lock{background:var(--night);color:var(--sand);border-radius:8px;padding:28px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lock input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid #3a4560;background:#0f1420;color:#fff;min-height:44px}
+.lock button{font:inherit;padding:10px 16px;border-radius:6px;border:0;background:var(--tq);color:#06201f;min-height:44px;cursor:pointer}
+.secret{display:none;margin-top:20px}.secret.on{display:block}
+.secret p{max-width:38em}
+.chron{display:grid;gap:4px;margin-top:10px}
+.chron div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid #2c3446}
+
+.chainwrap{background:var(--night);color:var(--sand);padding:44px 0}
+.chainwrap h2{color:#fff;font-size:clamp(32px,4.4vw,48px)}
+.chain{display:flex;align-items:center;margin:26px 0 8px;overflow-x:auto;padding-bottom:6px}
+.node{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--sand);padding:6px 4px;min-width:92px;cursor:pointer;font:inherit;font-size:15px}
+.node svg{width:64px;height:64px;transition:transform .25s}
+.node[aria-pressed=true] svg{transform:scale(1.12)}
+.node[aria-pressed=true] .ring{stroke:#4fc2bd;stroke-width:2.4}
+.node[aria-pressed=true] span{color:#fff}
+.link{flex:1 0 24px;height:2px;background:repeating-linear-gradient(90deg,#8d806a 0 6px,transparent 6px 10px)}
+.zd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:center}
+.zd img{border-radius:6px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.zd h3{font-family:"Cormorant Garamond",serif;font-size:30px;color:#fff;margin:0}
+.zd .role{color:#4fc2bd;margin:2px 0 12px}
+.zd blockquote{margin:0 0 14px;font-style:italic;font-size:19px;border-left:2px solid #4fc2bd;padding-left:14px}
+.zd a{color:#4fc2bd}
+.zbtn{display:flex;gap:8px;margin-top:14px}
+.zbtn button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid #3a4560;background:transparent;color:var(--sand);cursor:pointer}
+@media(max-width:760px){.zd{grid-template-columns:minmax(0,1fr)}}
+
+.tool{padding:44px 0}
+.tool h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;margin-top:22px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.qlist{display:grid;gap:8px}
+.qlist button{font:inherit;text-align:left;font-style:italic;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.qlist button[aria-pressed=true]{border-color:var(--tq);box-shadow:inset 3px 0 0 var(--tq)}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pick button{padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;width:72px}
+.pick button[aria-pressed=true]{border-color:var(--tq)}
+.pick img{border-radius:4px;aspect-ratio:3/2;object-fit:cover}
+canvas.card{width:100%;max-width:440px;border-radius:6px;box-shadow:0 14px 40px #0005;display:block}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts button,.acts a{font:inherit;font-size:16px;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.acts .pri{background:var(--tq);color:#06201f;border-color:var(--tq)}
+.mapbox{position:relative;max-width:480px}
+.mapbox img{width:100%}
+.stop{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--tq);background:color-mix(in srgb,var(--bg) 70%,transparent);cursor:pointer;padding:0}
+.stop[aria-pressed=true]{background:var(--tq)}
+.stop::after{content:'';position:absolute;inset:-10px}.stop span{position:absolute;left:40px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;color:var(--ink);background:var(--bg);padding:0 4px;border-radius:3px}
+.stopcard h3{font-size:30px}
+.stopcard blockquote{margin:12px 0;font-style:italic;font-size:19px;border-left:2px solid var(--tq);padding-left:14px}
+.scene{border-top:1px solid var(--line);padding:18px 0}
+.scene h3{font-size:26px}
+.scene .txt{max-width:40em;margin-top:10px}
+.scene .txt p{margin:0 0 .7em}
+.scene .txt p.now{background:color-mix(in srgb,var(--tq) 18%,transparent)}
+ol.club{max-width:44em;padding-left:1.3em}
+ol.club li{margin:0 0 12px}
+.sign{margin-top:26px;background:#232c42;border-radius:8px;padding:20px}
+.sign form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sign input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid #3a4560;background:#0f1420;color:#fff;min-height:44px;flex:1 1 220px}
+.sign button{font:inherit;padding:10px 16px;border-radius:6px;border:0;background:#4fc2bd;color:#06201f;min-height:44px;cursor:pointer}
+.names{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-style:italic;color:#e9dcc3}
+.names span::before{content:"·  ";color:#8d806a}
+footer{background:var(--night);color:#a99d86;font-size:15px;padding:28px 0}
+@media(max-width:760px){.hero .wrap,.head,.grid{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.ilahi{margin-top:18px;max-width:34em}
+.ilahi .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;padding:0}
+.ilahi .yt span{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px;text-align:left}
+.ilahi .yt i{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(200,40,30,.9)}
+.ilahi .yt i:after{content:"";position:absolute;left:26px;top:13px;border-left:16px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ilahi iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.fonlist{list-style:none;padding:0;margin:18px 0 0;max-width:46em}
+.fonlist li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 6px;scroll-margin-top:90px}
+.fonlist li.on{background:rgba(255,255,255,.06);border-radius:8px}
+.fonlist button{grid-row:span 2;min-width:46px;height:46px;border-radius:50%;padding:0;font-size:18px}
+.fonlist .s{font-size:13px;color:var(--soft)}
+.fonlist .d{grid-column:2;font-size:14.5px;color:var(--soft)}
+.fonlist h4{margin:0;font-weight:500;font-size:17px}
+.fonbar{position:fixed;left:0;right:0;bottom:0;z-index:50;color:#f3ead8;display:none;align-items:center;gap:12px;padding:10px 16px;background:rgba(14,16,30,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.fonbar.on{display:flex}.fonbar b{font-weight:500;flex:1;font-size:15px}.fonbar small{color:#cbbfa8;display:block;font-size:12.5px}
+.fonbar button{padding:8px 12px}
+.nerede{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:start;margin:22px 0 6px;max-width:46em}
+.nerede .mapb{position:relative}.nerede .mapb img{width:100%;display:block;border-radius:6px}
+.nerede .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#c0392b;box-shadow:0 0 0 0 rgba(192,57,43,.6);animation:nab 1.8s infinite;transition:left .6s,top .6s}
+@keyframes nab{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}70%{box-shadow:0 0 0 16px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.nerede .bar{height:6px;border-radius:3px;background:var(--line);margin:10px 0 6px;overflow:hidden}.nerede .bar i{display:block;height:100%;background:var(--tq);transition:width .6s}
+@media(max-width:640px){.nerede{grid-template-columns:1fr}}
+.belge{margin:14px 0}.belge #bimg{width:100%;max-width:420px;display:block;margin:14px 0 10px;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav">
+<a href="#giris">Giriş</a><a href="#birinci">Birinci Bölüm</a><a href="#ikinci">İkinci Bölüm</a><a href="#ucuncu">Üçüncü Bölüm</a><a href="#zincir">Tanıklık zinciri</a><a href="#yol">Bekir’in yolu</a><a href="#dinle">Dinle</a><a href="#fon">Fon müziği</a><a href="#paylas">Paylaş</a><a href="#kulup">Kitap kulübü</a><a href="../parsomen/">Parşömen</a><a href="../sam/">Şam’da Ahmet’le</a><a href="../yol/">Kervanla Medine’ye</a><a href="../deve/">Devenin sırtında</a><a href="../gok/">O gecenin göğü</a><a href="../zaman/">Çağlar arasında</a><a href="../deneyim/">Tüm deneyimler</a><a href="../cocuk/">Çocuklar için</a><a href="#son">Son sayfa</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Siz Evrenin Tanıkları Susarsınız Söze</h1>
+<p class="by">Merve Özgenç Güler · Kadir Kaan Güler</p>
+<p>Hicret yolundan Şam'ın parşömen dükkânlarına, oradan genişleyen Mescid-i Nebevî'nin duvarlarına uzanan bir tanıklık zinciri. Bu sayfa kitabın eşidir. Kitaptaki karekodlar sizi buraya, okuduğunuz bölüme getirir.</p>
+<div class="go"><a href="#zincir">Tanıklık zincirini aç</a><a href="#birinci">Birinci Bölüm: Yol</a><a href="#ikinci">İkinci Bölüm: Mürekkep</a><a href="#ucuncu">Üçüncü Bölüm: Duvar</a></div>
+</div>
+<img src="../img/kapak.webp" alt="Taş kabartma Selçuklu yıldızının ortasında bir parşömen rulosu ve kamış kalem" width="900" height="1350">
+</div></header>
+
+<main id="parts"></main>
+<section class="part chainwrap" id="zincir"><div class="wrap">
+<p class="kicker" style="color:#4fc2bd">Romanın omurgası</p>
+<h2>Tanıklık zinciri</h2>
+<p style="max-width:40em">Bir söz, işitenden işitene geçerek bugüne ulaşır. Romanın her bölümü bu zincirin bir halkasını anlatır. Halkalara dokunun; kişiler yüzle değil, Selçuklu yıldızıyla gösterilir.</p>
+<div class="chain" id="chain" role="group" aria-label="Tanıklar"></div>
+<div class="zd"><div><img id="zimg" src="../img/01-renkli.webp" alt="" width="1200" height="800"><div class="zbtn"><button id="zprev">← Önceki halka</button><button id="znext">Sonraki halka →</button></div></div>
+<div><h3 id="zt"></h3><p class="role" id="zr"></p><blockquote id="zq"></blockquote><p id="zd"></p><p><a id="zl" href="#birinci">Bölüme git</a></p></div></div>
+<div class="sign" id="halka"><h3 style="color:#fff;font-size:26px">Zincire siz de katılın</h3>
+<p style="max-width:40em">Kitabı bitirdiyseniz adınızı Bekir’den sonraki halkaya yazın. Sizden sonra okuyan, adınızı burada görür; kitap elden ele geçtikçe kendi isnadı oluşur.</p>
+<form id="signf"><label for="signn" class="note" style="width:100%;color:#cdbf9f">Adınız ya da imzanız</label><input id="signn" maxlength="40" autocomplete="nickname" required><button>Halkaya ekle</button></form>
+<p id="signmsg" class="note" style="color:#cdbf9f" aria-live="polite"></p>
+<div class="belge" id="belge" hidden><button class="pri" id="bmk">Tanıklık belgemi hazırla</button><div id="bout" hidden><img id="bimg" alt="Tanıklık belgeniz"><div class="acts"><button class="pri" id="bsh">Paylaş</button><button id="bdl">İndir</button></div></div></div>
+<div class="names" id="names"></div></div>
+</div></section>
+
+<section class="part tool" id="yol"><div class="wrap">
+<p class="kicker">İkinci Bölüm</p><h2>Bekir’in yolu: Şam’dan Medine’ye</h2>
+<p style="max-width:40em">Kervanın durakları romandaki sırayla. Bir durağa dokunun; o yerin romandaki cümlesi açılır.</p>
+<div class="two"><div class="mapbox" id="mapbox"><img src="../img/harita-sam-medine.webp" alt="Şam’dan Medine’ye kervan yolu haritası" width="736" height="1104"></div>
+<div class="stopcard" aria-live="polite"><p class="kicker" id="sn"></p><h3 id="st"></h3><blockquote id="sq"></blockquote><p id="sd"></p><div class="acts"><button id="sp">← Önceki durak</button><button id="sx" class="pri">Sonraki durak →</button></div></div></div>
+</div></section>
+
+<section class="part tool" id="dinle"><div class="wrap">
+<p class="kicker">Sesli sahneler</p><h2>Dinle</h2>
+<p style="max-width:40em" class="note">Seçilen sahneler, cihazınızın Türkçe sesiyle okunur. Okunan paragraf işaretlenir. Yazarların kendi seslendirmesi eklendiğinde burada yer alacak.</p>
+<div id="scenes"></div>
+</div></section>
+
+<section class="part tool" id="fon"><div class="wrap">
+<p class="kicker">Okurken dinleyin</p><h2>Fon müziği</h2>
+<p style="max-width:40em">Kitap yirmi iki okuma bölümüne ayrıldı. Her bölümün başındaki karekod, o sayfaların havasına göre yazılmış bir ney, kanun ve def ezgisini açar. Müzik kesintisiz döner; siz okumayı sürdürürken arka planda çalar. Bir sonraki karekoda geldiğinizde ezgi de değişir.</p>
+<p class="note" style="max-width:40em">Ezgiler bu kitap için bilgisayarda üretildi, makamları sahnelere göre seçildi. Telefonunuzun sesini kısık tutmanız önerilir.</p>
+<div class="fonbar" id="fonbar" role="region" aria-label="Fon müziği çalar"><button id="fonpp" class="pri" aria-label="Duraklat">❚❚</button><b id="fonad"></b><button id="fonnext">Sonraki bölüm →</button><button id="fonx" aria-label="Kapat">✕</button></div>
+<audio id="fonaudio" loop preload="none"></audio>
+<div class="nerede" id="nerede" hidden><div class="mapb"><img id="nmap" alt="Okurun yolculuktaki yeri"><span class="pin" id="npin"></span></div><div><p class="kicker">Yolda neredesiniz</p><h3 id="nyer"></h3><div class="bar"><i id="nbar"></i></div><p class="note" id="nnot"></p></div></div>
+<ol class="fonlist" id="fonlist"><li id="f-1"><button data-fon="1" aria-label="Veda ve şehadet çal">▶</button><div><span class="s">s. 13–23</span><h4>Veda ve şehadet</h4></div><p class="d">Mekke’de son gün: babanın vedası, yola çıkış, kelime-i şehadet.</p></li><li id="f-2"><button data-fon="2" aria-label="Putların dağları çal">▶</button><div><span class="s">s. 24–31</span><h4>Putların dağları</h4></div><p class="d">Çöl yolu, dağlar ve deve: gergin, ağır adımlı bir yürüyüş.</p></li><li id="f-3"><button data-fon="3" aria-label="Tabircinin mezarı çal">▶</button><div><span class="s">s. 32–42</span><h4>Tabircinin mezarı</h4></div><p class="d">Rüya, ölü tabirci ve çölde gömme: karanlık, sorgulayan.</p></li><li id="f-4"><button data-fon="4" aria-label="Kavuşma çal">▶</button><div><span class="s">s. 43–50</span><h4>Kavuşma</h4></div><p class="d">Yesrib’e varış, defler ve Resulullah’ın gelişi: sevinç.</p></li><li id="f-5"><button data-fon="5" aria-label="Parşömen kokusu çal">▶</button><div><span class="s">s. 55–64</span><h4>Parşömen kokusu</h4></div><p class="d">Şam’da kitapçılar çarşısı, varrakın odası: merak.</p></li><li id="f-6"><button data-fon="6" aria-label="Şam çarşısı çal">▶</button><div><span class="s">s. 65–74</span><h4>Şam çarşısı</h4></div><p class="d">Terzi, Vehb, mescidin ışığı: hafif, gündelik.</p></li><li id="f-7"><button data-fon="7" aria-label="Halka ve hatıra çal">▶</button><div><span class="s">s. 75–81</span><h4>Halka ve hatıra</h4></div><p class="d">İbn Şihab’ın halkası, Cebele Usta’nın hac anısı, Şam’la veda.</p></li><li id="f-8"><button data-fon="8" aria-label="Harezmî’nin hikâyesi çal">▶</button><div><span class="s">s. 82–93</span><h4>Harezmî’nin hikâyesi</h4></div><p class="d">Harezm’den gelen ihtiyar, Emevî camiinin ustaları: hayranlık.</p></li><li id="f-9"><button data-fon="9" aria-label="Okunmayan dil çal">▶</button><div><span class="s">s. 94–103</span><h4>Okunmayan dil</h4></div><p class="d">Süryanice parşömen, Yuhanna Amca, sütun dibindeki Harezmî: sır.</p></li><li id="f-10"><button data-fon="10" aria-label="Kesik baş çal">▶</button><div><span class="s">s. 104–114</span><h4>Kesik baş</h4></div><p class="d">Harezmî’nin soruları, deve alımı ve “Kesik baş bulundu”: gerilim.</p></li><li id="f-11"><button data-fon="11" aria-label="Annenin sofrası çal">▶</button><div><span class="s">s. 115–121</span><h4>Annenin sofrası</h4></div><p class="d">Kervana yazılma, son akşam yemeği, vedalaşma: hasret.</p></li><li id="f-12"><button data-fon="12" aria-label="Kervan yürüdü çal">▶</button><div><span class="s">s. 122–132</span><h4>Kervan yürüdü</h4></div><p class="d">Gece yürüyüşü, abdest, hüzün ve yol ağrıları.</p></li><li id="f-13"><button data-fon="13" aria-label="Çöl gecesi çal">▶</button><div><span class="s">s. 133–141</span><h4>Çöl gecesi</h4></div><p class="d">Mizaç ustası, halifeye dair fısıltılar: tedirgin bir gece.</p></li><li id="f-14"><button data-fon="14" aria-label="Eski savaş çal">▶</button><div><span class="s">s. 142–152</span><h4>Eski savaş</h4></div><p class="d">Rivayetler ve Rum’la savaşın hatırası: yiğit ve sert.</p></li><li id="f-15"><button data-fon="15" aria-label="Seyreden göz çal">▶</button><div><span class="s">s. 153–162</span><h4>Seyreden göz</h4></div><p class="d">Çocukluk hatırası, ceza, Tebük ziyafetinin çağrısı.</p></li><li id="f-16"><button data-fon="16" aria-label="Geride kalan çal">▶</button><div><span class="s">s. 163–172</span><h4>Geride kalan</h4></div><p class="d">Hasta Zekvan ve babayı bekleyen çocuk: özlem.</p></li><li id="f-17"><button data-fon="17" aria-label="Şahit misin? çal">▶</button><div><span class="s">s. 173–182</span><h4>Şahit misin?</h4></div><p class="d">“Hakikat güzel sözden doğar”; ak yüzlü adamın sorusu: en yoğun an.</p></li><li id="f-18"><button data-fon="18" aria-label="Medine görünür çal">▶</button><div><span class="s">s. 183–191</span><h4>Medine görünür</h4></div><p class="d">Ecel üzerine bir söz, Uhud ve tepedeki taş evler: varış.</p></li><li id="f-19"><button data-fon="19" aria-label="Kapıdaki kılıçlar çal">▶</button><div><span class="s">s. 197–205</span><h4>Kapıdaki kılıçlar</h4></div><p class="d">Medine’de kargaşa: muhafızlar, kılıçlar, hücreler için itiraz.</p></li><li id="f-20"><button data-fon="20" aria-label="Uhud’un gölgesi çal">▶</button><div><span class="s">s. 206–215</span><h4>Uhud’un gölgesi</h4></div><p class="d">Halid, vali ve Mahmud; Uhud şehitlerinin halkası: ağıt.</p></li><li id="f-21"><button data-fon="21" aria-label="Odaların yıkılışı çal">▶</button><div><span class="s">s. 216–227</span><h4>Odaların yıkılışı</h4></div><p class="d">Hücreler yıkılırken Halid ağlıyor: kitabın en ağır sayfaları.</p></li><li id="f-22"><button data-fon="22" aria-label="Son halka çal">▶</button><div><span class="s">s. 228–238</span><h4>Son halka</h4></div><p class="d">İbn Şihab’ın halkası, Ahmet’in gidişi, Mahmud’un son günleri: dinginlik.</p></li></ol>
+</div></section>
+
+<section class="part tool" id="paylas"><div class="wrap">
+<p class="kicker">Okurdan okura</p><h2>Bir cümle seçin, paylaşın</h2>
+<p style="max-width:40em">Kitaptan bir cümle ve bir görsel seçin. Hikâye ve gönderi boyutunda bir kart hazırlanır; telefonunuzdan doğrudan paylaşabilir ya da indirebilirsiniz.</p>
+<div class="two"><div><div class="qlist" id="qlist" role="group" aria-label="Alıntılar"></div><p class="note" style="margin-top:14px">Görsel</p><div class="pick" id="pick" role="group" aria-label="Görseller"></div></div>
+<div><canvas class="card" id="card" width="1080" height="1350" role="img" aria-label="Paylaşım kartı önizlemesi"></canvas>
+<div class="acts"><button class="pri" id="share">Paylaş</button><button id="dl">İndir</button><button id="cp">Metni kopyala</button></div><p class="note" id="pmsg" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="part tool" id="kulup"><div class="wrap">
+<p class="kicker">Okuma grupları için</p><h2>Kitap kulübü: on soru</h2>
+<p style="max-width:40em"><a class="kitlink" href="../kit/okuma-kiti.pdf" download>Okuma ve tartışma kitini indirin (PDF, 9 sayfa)</a>: yirmi iki okuma bölümü için kırk dört soru, kronoloji ve sözlükçe. Yazdırıp gruba dağıtabilirsiniz.</p>
+<p style="max-width:40em" class="note">Okul, cami ya da arkadaş kulüpleri için. Sorular kitabın sonunda da var.</p>
+<ol class="club"><li>Roman üç bölümü üç ayrı tanığın etrafında kuruyor: Tarık, Bekir ve Mahmud. Sizce bu üç kişiyi birbirine bağlayan şey nedir?</li><li>Birinci Bölüm’ü Mahmud anlatıyor ve anlatım bir menkıbe tonunda ilerliyor. Bu ses, olayları nasıl okumanıza yol açtı?</li><li>Mahmud, Bekir’e “Bunlar hadis değil, bunu unutma” der. Bir hatıra ile bir rivayet arasındaki fark sizce nerede başlıyor?</li><li>Bekir Süryanice parşömeni okumamayı seçiyor. Bu kararı nasıl anladınız? Siz olsanız okur muydunuz?</li><li>Tabircinin çölde gömüldüğü sahne kitapta önemli bir yer tutuyor. Bir tanığın, kendisini doğrulayacak dışarıdan bir tanığa ihtiyacı var mıdır? Bu sahne size ne düşündürdü?</li><li>Mescid-i Nebevî genişletilirken hücreler yıkılıyor. Romandaki farklı tepkilerden hangisi size daha yakın geldi, neden?</li><li>Kervan yolculuğunda tanıştığımız kişilerin çoğu (Reyhan Hatun gibi) bir daha görünmüyor. Bu yol hikâyesinin yapısına ne katıyor?</li><li>Bekir’in babası azat edilmiş bir Türk. Kervandaki Türk muhafızlar da dahil, romanda kimlik ve aidiyet nasıl görünüyor?</li><li>Her bölüm bir Yunus Emre şiiriyle açılıyor. Hangi şiir bölümüyle en güçlü bağı kuruyor?</li><li>Kitap “Siz evrenin tanıkları, susarsınız söze” diye bitiyor. Okur olarak bu zincirin neresinde durduğunuzu düşünüyorsunuz?</li></ol>
+</div></section>
+
+<footer><div class="wrap">
+Görseller kitapla birlikte hazırlanmıştır.
+</div></footer>
+
+<script>window.RENKLI=["01","02","03","04","05","06","07","08","09","10","11"];</script>
+<script>
+{
+const P=[
+ {id:'birinci',n:'Birinci Bölüm',tema:'Yol',title:'Canlar Canını Buldum',
+  intro:'Mekke, 622. Tarık bin Sabit, Abdurrahman bin Avf ve Sa’d ile birlikte Yesrib’e doğru yola çıkar. Küllerin yağdığı bir rüya, ölü bir tabirci ve okunamayan parşömenler yolculuğun ilk tanıklarıdır.',
+  img:'01',map:'harita-hicret',mapcap:'Hicret yolu: Mekke’den Yesrib’e, 622.',
+  ara:[['05','Tabircinin tepesi'],['04','Yesrib’e varış']],
+  poem:`Canlar canını buldum bu canım yağma olsun
+Assı ziyandan geçdim dükkânım yağma olsun
+Ben benliğimden geçdim gözüm hicabın açdım
+Dost vaslına ulaşdım gümanım yağma olsun
+Benden benliğim gitdi hep mülkümü dost tutdu
+La-mekân kavmi oldum mekânım yağma olsun
+İkilikden usandım aşk donunu donandım
+Derdi hanına kandım dermanım yağma olsun
+Varlık çün sefer kıldı ondan dost bize geldi
+Viran gönül nur doldu cihanım yağma olsun
+Geçdim bitmez sağınçdan usandım yaz-u kışdan
+Bostanlar başın buldum bostanım yağma olsun
+Taalluktan üzüştüm ol dostdan yana uçtum
+Aşk divanına düştüm divanım yağma olsun
+Yunus ne hoş demişsin bal u şeker yemişsin
+Ballar balını buldum kovanım yağma olsun`},
+ {id:'ikinci',n:'İkinci Bölüm',tema:'Mürekkep',title:'Bir Ben Vardır Bende',
+  intro:'Şam, hicrî 88 civarı. Parşömen kokusunu demir kokusundan önce öğrenmiş genç Bekir, İbn Şihab ez-Zührî’nin kervanıyla Medine’ye doğru yola çıkar. Gece yürüyüşleri, kuyu başındaki tartışmalar ve mühürlü sandıklar.',
+  img:'02',map:'harita-sam-medine',mapcap:'Şam’dan Medine’ye: İbn Şihab’ın kervanı.',
+  ara:[['06','Şam’da sabah: Bekir’in avlusu'],['07','Kervanın gece yürüyüşü'],['08','Kuyu başı ve mühürlü sandıklar']],
+  poem:`Severim ben Seni candan içeru
+Yolum vardır bu erkandan içeru
+Şeriat, tarikat yoldur varana
+Hakikat meyvası andan içeru
+Dinin terk edenin küfürdür işi
+Ol ne küfürdür, imandan içeru
+Beni bende demen, ben de değilim
+Bir ben vardır bende, benden içeru
+Beni benden alana ermez elim
+Kim kadem basa Sultandan içeru
+Süleyman kuş dilin bilir dediler
+Süleyman var, Süleyman’dan içeru
+Tecelliden nasip erdi kimine
+Kiminin maksudu bundan içeru
+Senin aşkın beni benden alıptır
+Ne şirin dert bu, dermandan içeru
+Miskin Yunus, gözü tuş oldu Sana
+Kapıda bir kuldur, Sultandan içeru`},
+ {id:'ucuncu',n:'Üçüncü Bölüm',tema:'Duvar',title:'Göçtü Kervan Kaldık Dağlar Başında',
+  intro:'Medine, mescidin genişletildiği yıllar. Hücreler yıkılır, kerpiç duvarların yerini taş alır. Seksenini aşmış Mahmud bin Rebi, mağarasıyla mescit arasında son tanıklığını Bekir’e bırakır.',
+  img:'03',map:'harita-medine',mapcap:'Medine, hicrî 88 civarı (şematik).',
+  ara:[['09','Mağarada çocuklar'],['10','Bekir avluyu süpürüyor'],['11','Cuma sabahı']],
+  poem:`Ah nice bir uyursun, uyanmaz mısın?
+Göçtü kervan, kaldık dağlar başında.
+Çağrışır tellallar inanmaz mısın?
+Göçtü kervan, kaldık dağlar başında.
+Emir Hac göçeli hayli zamandır,
+Muhammed cümleye dindir, imandır.
+Delilsiz gidilmez, yollar yamandır,
+Göçtü kervan, kaldık dağlar başında.
+Bülbül olup dost bağında ötegör
+İyi amellerle yükün tutagör
+Efendimin kervanına yetegör
+Göçtü kervan, kaldık dağlar başında.
+Yunus sen bu dünyaya niye geldin?
+Gece gündüz Hakk’ı zikretsin dilin.
+Enbiyaya uğramaz ise yolun,
+Göçtü kervan, kaldık dağlar başında.`}
+];
+const COLOR=new Set(window.RENKLI||[]);
+const src=(k,c)=>c&&COLOR.has(k)?`../img/${k}-renkli.webp`:`../img/${k}-cizim.webp`;
+const fig=(k,cap)=>`<figure><img loading="lazy" src="${src(k,true)}" data-k="${k}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+const ILAHI={birinci:{v:'AXHZLg97hz8',k:'Ahmet Faruk Ayaz',alt:['ShHY8lwGLZk','Tuncay Korkmaz, An’dan İçeri']},
+ ikinci:{v:'fshcm_L2Pag',k:'Halvetica',alt:['zmqe47YBy0o','Yolcular']},
+ ucuncu:{v:'_9r7IwgwYUM',k:'TRT 2, İlahiler Senfonisi',alt:['rqOi77OLxkM','Fatih Koca, TRT Müzik']}};
+const ilahi=id=>{const x=ILAHI[id];if(!x)return'';return `<div class="ilahi"><h3>Bu şiiri dinleyin</h3><button class="yt" data-yt="${x.v}" style="background-image:url(https://i.ytimg.com/vi/${x.v}/hqdefault.jpg)" aria-label="İlahiyi oynat: ${x.k}"><i></i><span>İlahi olarak · ${x.k}</span></button><p class="note">Başka bir yorum: <a href="https://www.youtube.com/watch?v=${x.alt[0]}" target="_blank" rel="noopener">${x.alt[1]}</a>. Kayıtlar YouTube’daki resmi kanallardan açılır.</p></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);const a=document.getElementById('fonaudio');if(a&&!a.paused)a.pause()});
+document.getElementById('parts').innerHTML=P.map(p=>`
+<section class="part" id="${p.id}"><div class="wrap">
+ <div class="head">
+  <div><p class="kicker">${p.n} · ${p.tema}</p><h2>${p.title}</h2><p>${p.intro}</p>
+   <div class="poem">${p.poem}<b>Yunus Emre</b></div>${ilahi(p.id)}</div>
+  <div class="fig"><img src="${src(p.img,true)}" data-k="${p.img}" alt="${p.n} açılış görseli" width="900" height="1350">
+   <div class="toggle" role="group" aria-label="Görsel türü"><button aria-pressed="true" data-v="r">Renkli</button><button aria-pressed="false" data-v="c">Kitaptaki çizim</button></div></div>
+ </div>
+ <div class="grid">
+  <div><h3>Harita</h3><img loading="lazy" src="../img/${p.map}.webp" alt="${p.mapcap}" width="736" height="1104"><p class="note">${p.mapcap}</p></div>
+  <div><h3>Bölümün görselleri</h3><div class="strip">${p.ara.map(a=>fig(a[0],a[1])).join('')}</div>
+   <p class="note">Kaydırarak bakabilirsiniz. Çizim/renkli seçimi bu bölümdeki bütün görsellere uygulanır.</p></div>
+ </div>
+</div></section>`).join('')+`
+<section class="part" id="son"><div class="wrap">
+ <div class="lock">
+  <h2>Son sayfa</h2>
+  <p>Bu sayfa kitabı bitirenler için. Kitabın son sayfasındaki dörtlüğün son kelimesini yazın.</p>
+  <form id="f"><label for="w" class="note" style="flex-basis:100%;color:#cdbf9f">Son kelime</label><input id="w" autocomplete="off" autocapitalize="off"><button>Aç</button></form>
+  <p id="msg" class="note" aria-live="polite"></p>
+  <div class="secret" id="sec">
+   <p>Siz evrenin tanıkları, susarsınız söze. Bu roman, bir sözün ağızdan ağıza, kuşaktan kuşağa nasıl geçtiğini; söyleyenin susup söylenenin kaldığını anlatmayı denedi. Tarık’ın yolu, Bekir’in mürekkebi ve Mahmud’un duvarı aynı zincirin halkalarıdır.</p>
+   <h3 style="font-size:24px;margin-top:20px">Kronoloji</h3>
+   <div class="chron">
+    <div><span>622</span><span>Hicret. Mekke’den Yesrib’e yolculuk.</span></div>
+    <div><span>705</span><span>Velid bin Abdülmelik halife olur.</span></div>
+    <div><span>706–707</span><span>Şam’da Emevî Camii’nin yapımı başlar.</span></div>
+    <div><span>707–709</span><span>Mescid-i Nebevî genişletilir; hücreler mescide katılır.</span></div>
+    <div><span>hicrî 88 civarı</span><span>İbn Şihab ez-Zührî’nin Şam–Medine yolculuğu.</span></div>
+   </div>
+  </div>
+ </div>
+</div></section>`;
+
+
+const Z=[
+ {k:'Tarık',n:'Tarık bin Sabit',r:'Hicret yolcusu · Birinci Bölüm',img:'01',ch:'birinci',q:'“Geldim,” dedi, “senin geldiğin yoldan geldim sana.”',d:'Mekke’den Yesrib’e yürüyen genç. Gördüğü rüya, ölü tabircinin yanında bulduğu okunamayan parşömenler ve yolda dinlediği ayetler zincirin ilk düğümüdür.'},
+ {k:'Mahmud',n:'Mahmud bin Rebî',r:'Son tanıklardan · Üçüncü Bölüm',img:'09',ch:'ucuncu',q:'“Bunlar hadis değil,” dedi, “bunu unutma.”',d:'Çocukken gördüğünü seksenini aşınca anlatan sahabi. Mağarası ile genişleyen mescit arasında, işittiklerini Bekir’e emanet eder.'},
+ {k:'Bekir',n:'Bekir',r:'Yazıya geçiren · İkinci ve Üçüncü Bölüm',img:'02',ch:'ikinci',q:'Bu kokuyu parşömen kokusundan önce öğrenmişti ve biri ötekini hiç silememişti.',d:'Şam’da demirci ocağında büyümüş, parşömene vurulmuş genç. Kervanla Medine’ye gider, mescidi süpürür, duyduğunu yazar.'},
+ {k:'Siz',n:'Okur',r:'Son halka',img:'11',ch:'son',q:'Siz evrenin tanıkları, susarsınız söze.',d:'Kitabı okuyan herkes bu zincire eklenir. Söyleyen susar, söylenen kalır.'}];
+const star='<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ring" cx="20" cy="20" r="18" fill="none" stroke="#8d806a" stroke-width="1.2"/><circle cx="20" cy="20" r="13" fill="#e9dcc3"/><path d="M20 8.5l3.1 7 7.6-1.1-4.8 5.6 4.8 5.6-7.6-1.1L20 31.5l-3.1-7-7.6 1.1 4.8-5.6-4.8-5.6 7.6 1.1z" fill="#241c14"/></svg>';
+const chain=document.getElementById('chain');
+chain.innerHTML=Z.map((z,i)=>(i?'<span class="link" aria-hidden="true"></span>':'')+'<button class="node" data-i="'+i+'" aria-pressed="false">'+star+'<span>'+z.k+'</span></button>').join('');
+let zi=0;
+function zsel(i){zi=(i+Z.length)%Z.length;const z=Z[zi];const im=document.getElementById('zimg');im.src='../img/'+z.img+'-renkli.webp';im.alt=z.n;
+ document.getElementById('zt').textContent=z.n;document.getElementById('zr').textContent=z.r;document.getElementById('zq').textContent=z.q;document.getElementById('zd').textContent=z.d;
+ const l=document.getElementById('zl');l.href='#'+z.ch;l.textContent=z.ch==='son'?'Son sayfaya git':'Bölüme git';
+ chain.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.i==zi));}
+chain.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)zsel(+n.dataset.i)});
+document.getElementById('zprev').addEventListener('click',()=>zsel(zi-1));
+document.getElementById('znext').addEventListener('click',()=>zsel(zi+1));
+zsel(0);
+const nav=[...document.querySelectorAll('#nav a')];
+function show(){
+ const h=(location.hash||'#giris').slice(1);
+ const sub={halka:'zincir'};const sec=sub[h]||(h.startsWith('dinle-')?'dinle':h.startsWith('fon-')?'fon':h);
+ document.querySelectorAll('section.part').forEach(s=>s.classList.toggle('on',s.id===sec));
+ nav.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+sec));
+ const t=document.getElementById(h.startsWith('dinle-')?'s-'+h.slice(6):h.startsWith('fon-')?'nerede':h);
+ if(t&&h!=='giris')t.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.toggle button');if(!b)return;
+ const sec=b.closest('section');const c=b.dataset.v==='r';
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ sec.querySelectorAll('img[data-k]').forEach(i=>i.src=src(i.dataset.k,c));
+});
+
+const norm=s=>s.trim().toLocaleLowerCase('tr').replace(/[.,!?’']/g,'');
+let open=false;try{open=localStorage.getItem('son')==='1'}catch(e){}
+const sec=document.getElementById('sec');if(open)sec.classList.add('on');
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ok=norm(document.getElementById('w').value)==='söze';
+ document.getElementById('msg').textContent=ok?'':'Bu kelime değil. Kitabın en son dörtlüğüne bir daha bakın.';
+ if(ok){sec.classList.add('on');try{localStorage.setItem('son','1')}catch(e){}}
+});
+}
+</script>
+
+<script>
+const SAHNE=[{"id": "veda", "t": "Babanın vedası", "b": "Birinci Bölüm", "img": "01", "p": ["Tarık’ın çaresiz ama inatçı tavırlarını bir süre izledikten sonra, “Develerden biri senindir, Mekke’nin çıkışına kadar sizi ben geçireceğim.” dedi. Kılıcı kuşandı, Tarık’a da bir kılıç verdi. Tarık, avlunun köşesinde öylece büzülmüş, gözü yaşlı annesinin elini öptü. Babasının atikliği, Tarık’ın kararsızlığını dağıtmıştı. İşin ehemmiyetini bir kez daha kavradı, artık geri dönüş olamazdı.", "Babası çoktan sandaletlerini giymişti, “Çok oyalama oğlanı.” diyerek Tarık’ı beklediğini ima etti. Tarık vedayı kısa tuttu.", "Ahşap kapıyı açtıklarında çölün o ikindi serinliğinin Mekke sokaklarına yavaş yavaş süzüldüğünü hissettiler. Babası, evin hemen bitişiğindeki küçük ağılda kalan kölesine seslendi.", "“Büyük deveyi hazır et!” dedi. Sonra Tarık’a döndü, ellerini arkasında bağladı, meşakkatli bir yola çıkacağını sezdiği oğluna “Yanına cariyeyi mi istersin, köleyi mi?” diye sordu. Tarık için bu kadarı fazlaydı.", "“İstemem baba, sağ olasın.”", "Babası omuzlarını silkti, “Bunlardan bana bir hayır yok, sana bari olsun.” dedi.", "Tarık, “Deve yeterlidir, fazlası zarardır. Yoldur bu, başımıza ne geleceği belli olmaz.” dedi. Babası oğlunun yüzündeki kararlılığı gördü, daha fazla üstelemedi.", "Dört ev ötedeki sokak başından Abdurrahman’ın geldiğini gördüler. Yanında biri daha vardı. Babası, “Sa’d bin Ebî Vakkas mı o?” diye sordu. Sorusu bittiğinde kısa boşluğu yine küçük bir kahkahayla doldurmuştu. Tarık, babasının her sözünü havada asılı kalan küçük bir kahkaha süzgecinden geçirip öyle söylemesine hep mesafeli olmuştu. Şimdiki durumunda ise en çok ihtiyaç duyduğu şey buydu. Hayatının dönüm noktalarından birinde, gerginliğini ancak bu küçük kahkahalar azaltabilirdi. Belki de babası da adıyla çağrıldığı en büyük oğlundan ayrılışını bu kahkahalarla hafifletiyordu. Tarık, Sa’d bin Ebî Vakkas’ın geleceğini beklemiyordu, onu görünce babasının sorusuna “Evet.” diye yanıt verdi.", "Babası bu sefer daha gerçekçi bir gülümsemeyle, “Yakında herkes Muhammed’den yana olacak.” dedi. Her ikisinin de bellerine bağladıkları kuşaktan başka bir şeyleri yoktu. Hâlbuki ikisi de Tarık’tan daha varlıklıydı. Sa’d ve Abdurrahman, Tarık’ın yanında babasını kılıç kuşanmış halde görünce bir şeylerin ters gittiğini zannettiler. Ciddiyetlerini kuşanarak ağır adımlarla geldiler."]}, {"id": "tef", "t": "Defler ve Kuba yolu", "b": "Birinci Bölüm", "img": "04", "p": ["Çalan defler, çocuk sesleri, neşeli bağrışmalarla uyandı Tarık. Önce ne olduğunu anlayamadı, henüz derin bir uykuya dahi dalmadan uyanmıştı. Başında bir ağırlık, vücudunda sıcaklık hissetti. Toparlanmaya çalıştı, yanındaki arkadaşları da kendilerine geliyordu yavaş yavaş. Çığlıklar, belirsiz şarkılara; el şakırtıları, teflere karışıyordu. O tefin tartımını Tarık yıllar sonra da parmaklarıyla dizine vururdu. Arada birisinin “Resulullah geliyor.” diye sesini duydular. Hızlıca kalktılar yerlerinden bu sesten sonra. Birbirlerine sıcak bir gülücük attılar. “Haydi, çabuk olun, karşılayalım!” diyerek dışarı fırladılar. Abdurrahman, çadırın etrafında bağırarak geçen ilk çocuğa sordu, “Nerede o?” diye; çocuk, “Bilmiyorum.” diye yanıt verdi. Kalabalığın peşine takılıp gitmek en mantıklısıydı. Tarık, sandaletlerini tam giyemeden neredeyse sürüklenir vaziyette gidiyordu. Sonra bir anda geri döndü.", "Sa’d, “Nereye Tarık?” diye sordu, Tarık yanıt vermeden devesine hareket etti.", "Abdurrahman, “Bırak şimdi deveyi Tarık, koş.” dedi. Tarık yine de devesini çözdü, peşine aldı. İnsan seli Yesrib’in dışına doğru akmaktaydı. Herkes en güzel kıyafetlerini giyinmiş ve kuşanmıştı. Develerini dahi süslemişlerdi. Yolun tozu üzerlerine bulaştıkça birbirlerinin kıyafetlerini silkeliyorlardı. Bunca gürültü arasında sonunda Resulullah’ın Kuba köyünden yola çıktığını, Yesrib’e yaklaştığını haber aldılar."]}, {"id": "son", "t": "Mahmud’un son günü", "b": "Üçüncü Bölüm", "img": "11", "p": ["Bir gün, ölümden hemen önceki bir gün, dayanamamıştı Mahmud, “Sana,” demişti, “Ümmü Kays’ın Muhacirini anlatayım mı?” Anlatmıştı o perşembe günü ikindiden akşama değin. Hayranlıkla dinlemişti Bekir: Mekke’yi, Tarık’ı, devesini ve diğer sahabileri.", "Mahmud düz anlatmıyordu, bir yerden başlıyor, durup geri dönüyordu: “Hayır,” diyordu, “öyle değildi. Abdurrahman yalnız gelmemişti, yanında Sa’d vardı.” Bir cümleyi söylüyor, sonra yanına bir şey daha koyuyor, bazen de söylediğini tamamen geri alıyordu: “Bunu Tarık bana anlatmadı, ben uydurdum herhalde. Sil onu.” Bekir silecek bir şey yazmamıştı ki; yine de başını sallıyordu. Kimi yerlerde Mahmud’un sesi Tarık’ın sesine dönüyor, kimi yerlerde Tarık’tan kendisine geçiyordu, Bekir hangisinin konuştuğunu bazen ayırt edemiyordu. Bir ara Mahmud uzun süre sustu, Bekir uyudu sandı. Sonra Mahmud gözlerini açmadan, “Deve,” dedi, “devesi gülerdi. Develer gülmez bilirim ama o gülerdi.” Sonra kaldığı yerden devam etti.", "Akşam ezanı okunduğunda Mahmud hâlâ Mekke’deydi. Bekir kalkıp kandili yaktı, döndüğünde Mahmud berrak gözlerle ona bakıyordu. “Sana bunları niye anlatıyorum biliyor musun?” dedi. Bekir bilmiyordu, Mahmud da söylemedi; yalnız, “Bunlar hadis değil,” dedi, “bunu unutma.”", "Cuma sabahı uyandığında “Sana Ümmü Kays’ın Muhacirini anlatayım,” demişti yine Mahmud, ama bu kez: “Yaz bunları, yaz, ‘Hurma Ağacının Muhaciri bana dedi ki…’ diye.”", "Yazmıştı Bekir hepsini; cuma namazı için abdest aldıracaktı Mahmud’a. Su leğenini getirmişti ama Mahmud artık bu dünyada değildi. Başı Mescid-i Nebevi’ye dönüktü, hayranlıkla bakar gibi kalmıştı gözleri. Önce ruhani yüzlü bir adam görmüştü, selam almıştı ondan, selamına yanıt vermişti. Sonra avucunda bir suyla Resulullah’ı görmüştü, arkasında Tarık bin Sabit’i ve öz babasını… Dünyaya bakmak hiç aklına gelmemişti Mahmud’un."]}];const QUOTES=["“Geldim,” dedi, “senin geldiğin yoldan geldim sana.”", "Bu topraklarda hakikat, güzel sözün üzerinden doğardı.", "Onun için Resulullah’tan geriye kalan şey, dilinde sıralanmış cümleler değildi, gözünde tükenmeyen bir hâldi.", "Selam mıydı, ahit miydi, teşekkür müydü, bilinmedi.", "İkisi de büsbütün haksız değildi, tek başına hakikatin tamamı da değildi.", "Ahmet, “Bu harre taşları Medine’nin habercisidir,” dedi.", "Boğazını yokladı, bedenini yokladı, niyetini yokladı: Sapasağlamdı.", "“Bunlar hadis değil,” dedi, “bunu unutma.”", "Siz evrenin tanıkları, susarsınız söze."];const STOPS=[{"k": "Şam", "x": 36.54, "y": 4.85, "q": "Kervandaki yerlerine geri geldiklerinde Ahmet’in de ulaştığını gördüler.", "d": "Yolculuk Şam’da, vedalarla başlar. Bekir, babasıyla mahalleyi dolaşıp kervandaki yerini alır."}, {"k": "Tebük", "x": 39.93, "y": 55.64, "q": "Vehb oradan atıldı: “Bekir efendim, Tebük’e geldik, Tebük’e! Resulullah’ın kokusunu alıyor musun?”", "d": "Uzun çöl yolunun ardından yeşillik görünür. Tebük halkı kervanı hurmalarla, su kırbalarıyla karşılar. Hummalı hastaların bir kısmı burada kalır."}, {"k": "Hicr", "x": 56.67, "y": 71.39, "q": "İbn Şihab sesini oldukça sakinleştirerek devam etti, “Önümüzdeki yol, bereketi kesilmiş bir yoldur.”", "d": "Semud kavminin diyarı. Kervan burada oyalanmaz, sulardan içilmez, hızla geçilir."}, {"k": "Vâdi’l-Kurâ", "x": 59.1, "y": 76.24, "q": "Hicr’den bu yana kaç gece yürüdüklerini, Vâdi’l-Kurâ’nın hurmalıklarında kaç gün dinlendiklerini dahi sayamıyordu.", "d": "Hurmalıklarda birkaç günlük dinlenme. Bekir için zaman artık sayılmaz olmuştur."}, {"k": "Harre", "x": 73.05, "y": 87.13, "q": "Ahmet, “Bu harre taşları Medine’nin habercisidir,” dedi.", "d": "Kapkara volkanik taşlar. Mübarek beldeye helak olmuş bir kavmin topraklarından ve kara dağlardan geçilerek varılır."}, {"k": "Medine", "x": 76.81, "y": 94.36, "q": "Boğazını yokladı, bedenini yokladı, niyetini yokladı: Sapasağlamdı.", "d": "Kervanın başı hilal gibi döner. Yolculuk biter; Bekir’in Medine günleri başlar."}];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* yol */
+(()=>{const box=document.getElementById('mapbox');let si=0;
+const px=s=>[(30+s.x*6.76)/736*100,(134+s.y*1.4*6.76)/1104*100];
+STOPS.forEach((s,i)=>{const b=document.createElement('button');b.className='stop';const[x,y]=px(s);b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',s.k);b.onclick=()=>sel(i);box.appendChild(b)});
+function sel(i){si=(i+STOPS.length)%STOPS.length;const s=STOPS[si];document.getElementById('sn').textContent='Durak '+(si+1)+' / '+STOPS.length;document.getElementById('st').textContent=s.k;document.getElementById('sq').textContent=s.q;document.getElementById('sd').textContent=s.d;box.querySelectorAll('.stop').forEach((b,j)=>b.setAttribute('aria-pressed',j===si))}
+document.getElementById('sp').onclick=()=>sel(si-1);document.getElementById('sx').onclick=()=>sel(si+1);sel(0)})();
+/* dinle */
+(()=>{const host=document.getElementById('scenes');const ss=window.speechSynthesis;
+host.innerHTML=SAHNE.map(s=>'<div class="scene" id="s-'+s.id+'"><p class="kicker">'+esc(s.b)+'</p><h3>'+esc(s.t)+'</h3><div class="acts"><button class="pri" data-play="'+s.id+'">Dinle</button><button data-stop="'+s.id+'">Durdur</button></div><div class="txt">'+s.p.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div>').join('');
+if(!ss){host.querySelectorAll('[data-play],[data-stop]').forEach(b=>b.hidden=true);return}
+let voice=null;const pickV=()=>{voice=ss.getVoices().find(v=>/^tr/i.test(v.lang))||null};pickV();ss.onvoiceschanged=pickV;
+function clear(){host.querySelectorAll('p.now').forEach(p=>p.classList.remove('now'))}
+host.addEventListener('click',e=>{const p=e.target.dataset.play,st=e.target.dataset.stop;
+ if(st){ss.cancel();clear();return}
+ if(!p)return;ss.cancel();clear();const s=SAHNE.find(x=>x.id===p);const ps=document.querySelectorAll('#s-'+p+' .txt p');
+ s.p.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(voice)u.voice=voice;u.rate=.95;u.onstart=()=>{clear();ps[i].classList.add('now')};if(i===s.p.length-1)u.onend=clear;ss.speak(u)})});
+show();addEventListener('load',()=>setTimeout(show,50));})();
+
+/* tanıklık belgesi */
+(()=>{const box=document.getElementById('belge'),inp=document.getElementById('signn');
+const ad=()=>{try{return JSON.parse(localStorage.getItem('halka')||'null')}catch(e){return null}};
+const upd=()=>{box.hidden=!ad()};upd();document.getElementById('signf').addEventListener('submit',()=>setTimeout(upd,50));
+const W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+const INK='#3a2a1a',TQ='#22706c',PAP='#f3e9d4';
+function star(x,y,r,fill){c.save();c.translate(x,y);for(const a of[0,Math.PI/4]){c.save();c.rotate(a);c.beginPath();c.rect(-r*.7,-r*.7,r*1.4,r*1.4);if(fill){c.fillStyle=fill;c.fill()}c.stroke();c.restore()}c.restore()}
+function band(x0,y0,x1,y1,n){const dx=(x1-x0)/n,dy=(y1-y0)/n;for(let i=0;i<=n;i++){star(x0+dx*i,y0+dy*i,13,i%2?null:'rgba(34,112,108,.18)')}}
+function wrap(t,x,y,mw,lh){const w=t.split(' ');let l='';for(const k of w){const z=l?l+' '+k:k;if(c.measureText(z).width>mw&&l){c.fillText(l,x,y);l=k;y+=lh}else l=z}c.fillText(l,x,y);return y}
+async function draw(name){await document.fonts.ready;
+ c.fillStyle=PAP;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W/2,H/2,200,W/2,H/2,1100);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(120,80,30,.22)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle=INK;c.lineWidth=3;c.strokeRect(50,50,W-100,H-100);c.lineWidth=1.2;c.strokeRect(66,66,W-132,H-132);c.strokeRect(118,118,W-236,H-236);
+ c.strokeStyle=TQ;c.lineWidth=1.6;const m=92,nx=26,ny=37;band(m,m,W-m,m,nx);band(m,H-m,W-m,H-m,nx);band(m,m,m,H-m,ny);band(W-m,m,W-m,H-m,ny);
+ c.textAlign='center';c.fillStyle=INK;
+ c.font='600 34px "Cormorant Garamond"';c.letterSpacing='12px';c.fillText('TANIKLIK BELGESİ',W/2,250);c.letterSpacing='0px';
+ c.strokeStyle=TQ;c.lineWidth=2;star(W/2,320,26,'rgba(34,112,108,.25)');
+ c.font='italic 500 40px "Cormorant Garamond"';c.fillText('Siz Evrenin Tanıkları Susarsınız Söze',W/2,420);
+ c.font='500 27px "EB Garamond"';c.fillStyle='#6b5a44';c.fillText('Merve Özgenç Güler · Kadir Kaan Güler',W/2,465);
+ const L=[['Tarık bin Sabit','hicret yolcusu, Mekke’den Yesrib’e'],['Mahmud b. Rebî','Medine’de dinleyen, anlatan'],['Bekir','Şam’dan gelen talebe, yazan'],[name,'okur, bu zincirin son halkası']];
+ let y=590;L.forEach((r,i)=>{const last=i===L.length-1;c.fillStyle=last?TQ:INK;c.font=(last?'600 60px':'600 42px')+' "Cormorant Garamond"';c.fillText(r[0],W/2,y);c.fillStyle='#6b5a44';c.font='italic 26px "EB Garamond"';c.fillText(r[1],W/2,y+(last?44:36));
+  if(!last){c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.moveTo(W/2,y+62);c.lineTo(W/2,y+108);c.stroke();star(W/2,y+85,8,PAP)}y+=last?0:150});
+ c.fillStyle=INK;c.font='30px "EB Garamond"';let yy=wrap('Bu kitabı son sözüne kadar okuyarak, sözün ağızdan ağıza, kuşaktan kuşağa geçen zincirine bir halka olarak eklenmiştir.',W/2,1240,820,46);
+ c.font='italic 34px "Cormorant Garamond"';c.fillText('“Siz evrenin tanıkları, susarsınız söze.”',W/2,yy+100);
+ c.font='26px "EB Garamond"';c.fillStyle='#6b5a44';c.fillText(new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),W/2,yy+175);
+ c.font='22px "EB Garamond"';c.fillText('evrenintaniklari.com',W/2,H-150);
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+let last=null;
+document.getElementById('bmk').onclick=async()=>{const n=ad();if(!n)return;last=await draw(n);const im=document.getElementById('bimg');im.src=URL.createObjectURL(last);document.getElementById('bout').hidden=false};
+const fn='tanıklık-belgesi.png';
+document.getElementById('bdl').onclick=async()=>{if(!last)return;try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:fn,data:last});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(last);a.download=fn;a.click()};
+document.getElementById('bsh').onclick=async()=>{if(!last)return;const f=new File([last],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Tanıklık belgem',text:'Siz Evrenin Tanıkları Susarsınız Söze: zincire bir halka da ben ekledim. https://evrenintaniklari.com/okur/#halka'})}catch(e){}}else document.getElementById('bdl').click()};
+})();
+/* fon müziği */
+(()=>{const FON=[["Veda ve şehadet", 13, 23], ["Putların dağları", 24, 31], ["Tabircinin mezarı", 32, 42], ["Kavuşma", 43, 50], ["Parşömen kokusu", 55, 64], ["Şam çarşısı", 65, 74], ["Halka ve hatıra", 75, 81], ["Harezmî’nin hikâyesi", 82, 93], ["Okunmayan dil", 94, 103], ["Kesik baş", 104, 114], ["Annenin sofrası", 115, 121], ["Kervan yürüdü", 122, 132], ["Çöl gecesi", 133, 141], ["Eski savaş", 142, 152], ["Seyreden göz", 153, 162], ["Geride kalan", 163, 172], ["Şahit misin?", 173, 182], ["Medine görünür", 183, 191], ["Kapıdaki kılıçlar", 197, 205], ["Uhud’un gölgesi", 206, 215], ["Odaların yıkılışı", 216, 227], ["Son halka", 228, 238]];const au=document.getElementById('fonaudio'),bar=document.getElementById('fonbar'),pp=document.getElementById('fonpp'),ad=document.getElementById('fonad');let cur=0;document.body.append(bar,au);
+const mark=()=>{document.querySelectorAll('#fonlist li').forEach((li,i)=>{li.classList.toggle('on',i+1===cur);li.querySelector('button').textContent=(i+1===cur&&!au.paused)?'❚❚':'▶'});pp.textContent=au.paused?'▶':'❚❚';pp.setAttribute('aria-label',au.paused?'Çal':'Duraklat')};
+const YER=[["harita-hicret", 67.1, 87.7, "Mekke"], ["harita-hicret", 53.3, 76.6, "Usfân yakınları, dağlar arasında"], ["harita-hicret", 48.9, 54.3, "Kızıldeniz kıyısına paralel çöl yolu"], ["harita-hicret", 60.3, 21.4, "Kuba ve Yesrib"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 37.6, 16.3, "Şam"], ["harita-sam-medine", 38.4, 27.2, "Şam’ın güneyi, çöl başlıyor"], ["harita-sam-medine", 39.5, 42.4, "Tebük yolunda"], ["harita-sam-medine", 40.4, 55.5, "Tebük’e yaklaşırken"], ["harita-sam-medine", 40.8, 59.8, "Tebük"], ["harita-sam-medine", 56.1, 73.3, "Hicr, Semud diyarı"], ["harita-sam-medine", 64.8, 82.2, "Vâdi’l-Kurâ ve harre"], ["harita-sam-medine", 74.6, 93.0, "Medine kapısı"], ["harita-medine", 50.5, 57.8, "Medine, Mescid-i Nebevî"], ["harita-medine", 50.5, 57.8, "Medine, Mescid-i Nebevî"], ["harita-medine", 50.5, 57.8, "Medine, Mescid-i Nebevî"], ["harita-medine", 50.5, 57.8, "Medine, Mescid-i Nebevî"]];function nerede(n){const y=YER[n-1],f=FON[n-1],box=document.getElementById('nerede');box.hidden=false;const im=document.getElementById('nmap');if(!im.src.endsWith(y[0]+'.webp'))im.src='../img/'+y[0]+'.webp';const p=document.getElementById('npin');p.style.left=y[1]+'%';p.style.top=y[2]+'%';document.getElementById('nyer').textContent=y[3];const pct=Math.round((f[1]-13)/(238-13)*100);document.getElementById('nbar').style.width=pct+'%';const bol=n<=4?'Birinci Bölüm':n<=18?'İkinci Bölüm':'Üçüncü Bölüm';document.getElementById('nnot').textContent=bol+' · okuma bölümü '+n+' / 22 · geride kalan: yüzde '+pct+'. Sayfa '+f[1]+'–'+f[2]+'.'}
+function sel(n,play){n=Math.max(1,Math.min(FON.length,n));if(n!==cur){cur=n;au.src='../fon/fon-'+String(n).padStart(2,'0')+'.mp3';const f=FON[n-1];ad.innerHTML=f[0]+'<small>s. '+f[1]+'–'+f[2]+' · döngüde çalıyor</small>';if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:f[0],artist:'Siz Evrenin Tanıkları Susarsınız Söze',album:'Okurken dinleyin'})}nerede(n);bar.classList.add('on');if(play)au.play().catch(()=>{});mark()}
+au.addEventListener('play',mark);au.addEventListener('pause',mark);
+document.getElementById('fonlist').addEventListener('click',e=>{const b=e.target.closest('[data-fon]');if(!b)return;const n=+b.dataset.fon;if(n===cur&&!au.paused){au.pause();return}sel(n,true)});
+pp.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+document.getElementById('fonnext').onclick=()=>sel(cur+1,true);
+document.getElementById('fonx').onclick=()=>{au.pause();bar.classList.remove('on')};
+const fromHash=()=>{const m=location.hash.match(/^#fon-(\d+)$/);if(m)sel(+m[1],true)};addEventListener('hashchange',fromHash);fromHash();})();
+
+/* paylaş */
+(()=>{let qi=0,ii='01';const IM=['01','02','03','04','05','06','07','08','09','10','11'];
+const ql=document.getElementById('qlist'),pk=document.getElementById('pick'),cv=document.getElementById('card'),cx=cv.getContext('2d');
+ql.innerHTML=QUOTES.map((q,i)=>'<button aria-pressed="'+(i===0)+'" data-q="'+i+'">'+esc(q)+'</button>').join('');
+pk.innerHTML=IM.map(k=>'<button aria-pressed="'+(k==='01')+'" data-i="'+k+'" aria-label="Görsel '+k+'"><img src="../img/'+k+'-renkli.webp" alt=""></button>').join('');
+ql.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;qi=+b.dataset.q;ql.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+pk.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;ii=b.dataset.i;pk.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+function wrap(t,maxw){const w=t.split(' ');const L=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(cx.measureText(tt).width>maxw&&l){L.push(l);l=x}else l=tt}L.push(l);return L}
+function draw(){const img=new Image();img.onload=()=>{const W=1080,H=1350;cx.fillStyle='#1b2233';cx.fillRect(0,0,W,H);
+ const ih=720;const r=Math.max(W/img.width,ih/img.height);const dw=img.width*r,dh=img.height*r;cx.save();cx.beginPath();cx.rect(0,0,W,ih);cx.clip();cx.drawImage(img,(W-dw)/2,(ih-dh)/2,dw,dh);cx.restore();
+ const g=cx.createLinearGradient(0,ih-220,0,ih);g.addColorStop(0,'rgba(27,34,51,0)');g.addColorStop(1,'#1b2233');cx.fillStyle=g;cx.fillRect(0,ih-220,W,220);
+ cx.fillStyle='#4fc2bd';cx.fillRect(90,ih+40,4,1);
+ let fs=54;cx.font='italic 500 '+fs+'px "Cormorant Garamond", Georgia, serif';let L=wrap(QUOTES[qi],900);
+ while(L.length*fs*1.25>380&&fs>34){fs-=4;cx.font='italic 500 '+fs+'px "Cormorant Garamond", Georgia, serif';L=wrap(QUOTES[qi],900)}
+ cx.fillStyle='#f6efe2';let y=ih+60+fs;L.forEach(l=>{cx.fillText(l,90,y);y+=fs*1.25});
+ cx.fillStyle='#4fc2bd';cx.fillRect(90,ih+40,4,y-ih-40-fs*.6);
+ cx.fillStyle='#cdbf9f';cx.font='30px "EB Garamond", Georgia, serif';cx.fillText('Siz Evrenin Tanıkları Susarsınız Söze',90,H-110);
+ cx.font='24px "EB Garamond", Georgia, serif';cx.fillStyle='#a99d86';cx.fillText('Merve Özgenç Güler · Kadir Kaan Güler',90,H-70)};img.src='../img/'+ii+'-renkli.webp'}
+document.fonts.ready.then(draw);draw();
+const msg=t=>document.getElementById('pmsg').textContent=t;
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+document.getElementById('share').onclick=async()=>{const b=await blob();const f=new File([b],'siz-evrenin-tanıkları.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:QUOTES[qi]+' — Siz Evrenin Tanıkları Susarsınız Söze'})}catch(e){}}else{msg('Bu cihaz doğrudan paylaşmayı desteklemiyor; kartı indirip paylaşabilirsiniz.')}};
+document.getElementById('dl').onclick=async()=>{const b=await blob();try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:'siz-evrenin-tanıkları.png',data:b});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='siz-evrenin-tanıkları.png';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(QUOTES[qi]+' — Siz Evrenin Tanıkları Susarsınız Söze, Merve Özgenç Güler · Kadir Kaan Güler');msg('Cümle kopyalandı.')}catch(e){msg('Kopyalanamadı.')}};
+})();
+/* okur zinciri */
+(()=>{const f=document.getElementById('signf'),inp=document.getElementById('signn'),m=document.getElementById('signmsg'),nm=document.getElementById('names');
+let db=null,uid=null;
+function show(list){nm.innerHTML='';list.forEach(n=>{const s=document.createElement('span');s.textContent=n;nm.appendChild(s)})}
+const local=()=>JSON.parse(localStorage.getItem('halka')||'null');
+if(local())m.textContent='Bu cihazdan zincire “'+local()+'” adıyla katıldınız.';
+(async()=>{try{if(!window.claude?.use)return;db=await claude.use('db');const u=await claude.use('user');if(!db)return;uid=u?await u.id():null;
+ db.collection('halkalar').orderBy('t','desc').limit(60).onSnapshot(q=>show(q.docs.map(d=>d.data().ad).filter(Boolean)),()=>{})}catch(e){}})();
+f.onsubmit=async e=>{e.preventDefault();const ad=inp.value.trim().slice(0,40);if(!ad)return;localStorage.setItem('halka',JSON.stringify(ad));
+ if(db&&uid){try{await db.doc('halkalar/'+uid).set({ad,t:Date.now()});m.textContent='Adınız zincire eklendi. Siz artık bu zincirin bir halkasısınız.';return}catch(err){}}
+ m.textContent='Adınız bu cihazda zincire eklendi. Paylaş sayfasından kendi halka kartınızı da hazırlayabilirsiniz.';show([ad])};
+})();
+</script>
+</body>
+</html>
