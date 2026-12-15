@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eski haritalar · Siz Evrenin Tanıkları</title>
+<meta name="description" content="Romanın dört haritası, eski tomarlar gibi: dokunun, açılsın. Hicret yolu, Şam’dan Medine’ye kervan yolu, Medine ve İki Yol.">
+<link rel="canonical" href="https://evrenintaniklari.com/haritalar/">
+<meta property="og:title" content="Eski haritalar · Siz Evrenin Tanıkları"><meta property="og:image" content="https://evrenintaniklari.com/haritalar/img/genel.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--kum:#f6efe2;--ink:#241c14;--soft:#6b5a46;--tq:#127a78;--altin:#c9a46a;--line:#e0d2b6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fbf5e8,#efe3cb 70%);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.6;min-height:100vh}
+a{color:var(--tq)}
+header{position:sticky;top:0;z-index:5;background:rgba(246,239,226,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(224,210,182,.6)}
+header .ic{display:flex;align-items:center;gap:14px;height:58px;max-width:1100px;margin:0 auto;padding:0 22px}
+header .logo{font-family:Cinzel,serif;letter-spacing:.14em;font-size:14px;color:var(--ink);text-decoration:none;margin-right:auto}
+header a.b{font-size:16px;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:20px}
+.bas{text-align:center;padding:56px 22px 20px}
+.ust{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--tq)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,6vw,66px);line-height:1.05;margin:.2em 0 .2em}
+.bas p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.3vw,25px);color:var(--soft);max-width:680px;margin:0 auto}
+.raf{max-width:1100px;margin:0 auto;padding:30px 22px 90px;display:grid;grid-template-columns:repeat(2,1fr);gap:50px 40px}
+@media(max-width:760px){.raf{grid-template-columns:1fr;gap:36px}header a.b:last-child{display:none}}
+.tomar{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.tomar .etiket{text-align:center;margin-bottom:12px}
+.tomar .etiket b{display:block;font-family:Cinzel,serif;font-weight:500;letter-spacing:.2em;font-size:15px}
+.tomar .etiket i{color:var(--soft);font-size:16px}
+/* kapalı tomar */
+.sarili{position:relative;height:120px;margin:0 8%;transition:opacity .4s}
+.sarili .gov{position:absolute;inset:14px 18px;border-radius:52px;background:
+ linear-gradient(180deg,#b8945e 0%,#ead6aa 18%,#f6e8c6 34%,#e2c995 55%,#c3a06a 75%,#8f6c3f 100%);
+ box-shadow:0 16px 26px -10px rgba(60,35,10,.45),inset 0 -6px 12px rgba(90,55,20,.35)}
+.sarili .gov:before{content:"";position:absolute;inset:0;border-radius:52px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(110,70,30,.12) 46px 48px)}
+.sarili .uc{position:absolute;top:0;bottom:0;width:46px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#e9d4a6 0 12%,#c9a66d 13% 26%,#e6cfa0 27% 38%,#b48c55 39% 52%,#dcc194 53% 64%,#9c7442 65% 100%);box-shadow:inset -4px -4px 10px rgba(60,35,10,.4)}
+.sarili .uc.s{left:0}.sarili .uc.d{right:0}
+.sarili .kurdele{position:absolute;left:50%;top:6px;bottom:6px;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#7a1f1b,#a8322b 50%,#7a1f1b);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sarili .muhur{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#c4473b,#8c241d 60%,#5e1612);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 5px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#f3d9b0;font-size:24px;transition:transform .5s}
+.tomar:hover .muhur{transform:translate(-50%,-50%) rotate(-12deg) scale(1.05)}
+.ipucu{text-align:center;font-size:14px;color:var(--soft);margin-top:8px;letter-spacing:.04em}
+/* açılan kâğıt */
+.kagit{position:relative;margin:0 4%;overflow:hidden;max-height:0;transition:max-height 1.5s cubic-bezier(.45,.05,.25,1)}
+.kagit img{display:block;width:100%;height:auto;box-shadow:0 10px 30px rgba(60,35,10,.25)}
+.cubuk{position:relative;height:30px;margin:0 2%;border-radius:15px;background:linear-gradient(180deg,#5d3a1a,#a87a45 30%,#d9b07a 45%,#8a5d2c 70%,#3e250f);box-shadow:0 6px 12px rgba(40,20,5,.35);display:none;z-index:2}
+.cubuk:before,.cubuk:after{content:"";position:absolute;top:-6px;width:22px;height:42px;border-radius:11px;background:radial-gradient(circle at 40% 35%,#e2bf85,#8a5d2c 60%,#3e250f)}
+.cubuk:before{left:-10px}.cubuk:after{right:-10px}
+.tomar.acik .sarili{display:none}
+.tomar.acik .cubuk{display:block}
+.tomar.acik .ipucu{display:none}
+.tomar .alt-cubuk{margin-top:-4px}
+.tomar .ust-cubuk{margin-bottom:-4px}
+.not{max-width:720px;margin:-50px auto 70px;padding:0 22px;text-align:center;color:var(--soft);font-size:16px}
+.not a{white-space:nowrap}
+/* büyük görünüm */
+#buyut{position:fixed;inset:0;z-index:20;background:rgba(30,20,10,.88);display:none;align-items:center;justify-content:center;padding:18px}
+#buyut.ac{display:flex}
+#buyut img{max-width:100%;max-height:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#buyut button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#f6efe2;font-size:22px;cursor:pointer}
+.buyutd{display:none;margin:12px auto 0;font:inherit;font-size:16px;background:#fffaf0;border:1px solid var(--line);border-radius:22px;padding:7px 16px;cursor:pointer;color:var(--ink)}
+.tomar.acik .buyutd{display:block}
+</style></head><body>
+<header><div class="ic"><a class="logo" href="/">EVRENİN TANIKLARI</a><a class="b" href="/deneyim/">Deneyimler</a><a class="b" href="/kitap/">Bu kitap nedir?</a></div></header>
+<div class="bas"><div class="ust">Romanın haritaları</div><h1>Dört eski tomar</h1><p>Kervanın, hicretin ve Medine’nin haritaları. Mührüne dokunun, tomar açılsın.</p></div>
+<div class="raf" id="raf"></div>
+<p class="not">Haritalar kitaptakilerle aynıdır; yer adları romandaki yazımla verildi. Kitapta her bölümün açılışından sonra yer alır. Yolları sahne sahne yürümek için <a href="/yol/">devenin sırtında</a> ya da <a href="/gok/">yolun göğü</a>.</p>
+<div id="buyut"><button aria-label="Kapat">✕</button><img alt=""></div>
+<script>
+const H=[
+ ['genel','İki Yol','Tarık’ın hicreti ve Bekir’in kervanı','✦'],
+ ['hicret','Hicret Yolu','Mekke’den Yesrib’e, 622 · Birinci Bölüm','☾'],
+ ['sam-medine','Şam’dan Medine’ye','İbn Şihab’ın kervanı, hicrî 88 civarı · İkinci Bölüm','✧'],
+ ['medine','Medine','Hicrî 88 civarı, şematik · Üçüncü Bölüm','۞']];
+const raf=document.getElementById('raf');
+H.forEach(([id,b,a,s])=>{const d=document.createElement('div');d.className='tomar';d.tabIndex=0;d.id=id;d.setAttribute('role','button');d.setAttribute('aria-label',b+' haritasını aç');
+ d.innerHTML=`<div class="etiket"><b>${b.toLocaleUpperCase('tr')}</b><i>${a}</i></div>
+ <div class="sarili"><div class="gov"></div><div class="uc s"></div><div class="uc d"></div><div class="kurdele"></div><div class="muhur">${s}</div></div>
+ <div class="ipucu">Açmak için dokunun</div>
+ <div class="cubuk ust-cubuk"></div><div class="kagit"><img loading="lazy" src="img/${id}.webp" alt="${b} haritası" width="1403" height="2183"></div><div class="cubuk alt-cubuk"></div>
+ <button class="buyutd">Büyüt</button>`;
+ const k=d.querySelector('.kagit');
+ const ac=()=>{if(d.classList.contains('acik')){k.style.maxHeight='0px';setTimeout(()=>d.classList.remove('acik'),1400);return}
+  d.classList.add('acik');ses();requestAnimationFrame(()=>{k.style.maxHeight=(k.scrollWidth*2183/1403+10)+'px'})};
+ d.addEventListener('click',e=>{if(e.target.closest('.buyutd')){buyut(id);return}if(e.target.closest('.kagit')){buyut(id);return}ac()});
+ d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ac()}});
+ raf.appendChild(d)});
+const bu=document.getElementById('buyut');function buyut(id){bu.querySelector('img').src='img/'+id+'.webp';bu.classList.add('ac')}
+bu.onclick=()=>bu.classList.remove('ac');addEventListener('keydown',e=>{if(e.key==='Escape')bu.classList.remove('ac')});
+// kâğıt hışırtısı (kodla)
+let A;function ses(){try{A=A||new AudioContext();const n=A.sampleRate*1.4,b=A.createBuffer(1,n,A.sampleRate),c=b.getChannelData(0);
+ for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),.6)*(.35+.65*Math.abs(Math.sin(t*37+Math.sin(t*11)*3)))*.5}
+ const s=A.createBufferSource();s.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;const g=A.createGain();g.gain.value=.35;s.connect(f).connect(g).connect(A.destination);s.start()}catch(e){}}
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});t.click()},300)}
+</script></body></html>
