@@ -37,7 +37,7 @@
   "youtube": "https://www.youtube.com/channel/UCilLx9SgiKnsQQeqpxZJO_w",
   "instagram": "",
   "x": "https://x.com/EvreninTaniklar",
-  "facebook": ""
+  "facebook": "https://www.facebook.com/profile.php?id=61597408601296"
  },
  "duyurular": [
   {
@@ -421,6 +421,11 @@
    "yayin": "2026-12-17T10:00:00+03:00"
   },
   {
+   "baslik": "Yedinci yüzyıla dron uçurduk",
+   "id": "pFpWOFTS3cY",
+   "yayin": "2026-12-18T15:00:00+03:00"
+  },
+  {
    "baslik": "Yesrib'den Medine'ye",
    "id": "VuWmbTlquNE",
    "yayin": "2026-12-18T19:00:00+03:00"
@@ -429,6 +434,11 @@
    "baslik": "Türk kölenin hayatı",
    "id": "CM_oF91jeMY",
    "yayin": "2026-12-19T10:00:00+03:00"
+  },
+  {
+   "baslik": "Bozkıra dron uçurduk",
+   "id": "XJFDEgBFmSU",
+   "yayin": "2026-12-20T15:00:00+03:00"
   },
   {
    "baslik": "Size kavuştum ya Resulullah",
@@ -441,6 +451,11 @@
    "yayin": "2026-12-21T10:00:00+03:00"
   },
   {
+   "baslik": "Bir kervana navigasyon taktık",
+   "id": "0jU3GfgBHkw",
+   "yayin": "2026-12-22T15:00:00+03:00"
+  },
+  {
    "baslik": "Söz kalacak",
    "id": "9MZ8flxkRJo",
    "yayin": "2026-12-22T19:00:00+03:00"
@@ -449,6 +464,11 @@
    "baslik": "Bu kadar küçük müydü?",
    "id": "nP5AIHLHi2A",
    "yayin": "2026-12-23T10:00:00+03:00"
+  },
+  {
+   "baslik": "Yedinci yüzyıl hava durumu",
+   "id": "vw4vloiRzXY",
+   "yayin": "2026-12-24T15:00:00+03:00"
   },
   {
    "baslik": "Develer gülmez",
@@ -461,6 +481,11 @@
    "yayin": "2026-12-25T10:00:00+03:00"
   },
   {
+   "baslik": "Handa güvenlik kamerası",
+   "id": "DiGhpwCjXhg",
+   "yayin": "2026-12-26T15:00:00+03:00"
+  },
+  {
    "baslik": "Tef",
    "id": "b-TGhv1U2LA",
    "yayin": "2026-12-26T19:00:00+03:00"
@@ -469,6 +494,11 @@
    "baslik": "Kül rüyası",
    "id": "YTLJRzRUMxQ",
    "yayin": "2026-12-27T10:00:00+03:00"
+  },
+  {
+   "baslik": "Yedinci yüzyıl mekân yorumları",
+   "id": "cIdOkHktD40",
+   "yayin": "2026-12-28T15:00:00+03:00"
   },
   {
    "baslik": "Evrenin yetim tanıkları",
