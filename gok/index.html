@@ -115,4 +115,5 @@ tr.oninput=()=>{tval=+tr.value;ciz()};
 let oyna=false;document.getElementById('oynat').onclick=e=>{oyna=!oyna;e.target.textContent=oyna?'❚❚ Durdur':'▶ Zamanı akıt';if(oyna)(function f(){if(!oyna)return;tval=(tval+1.2)%1000;tr.value=tval;ciz();requestAnimationFrame(f)})()};
 document.getElementById('bcizgi').onclick=e=>{cizgi=!cizgi;e.target.classList.toggle('on',cizgi);ciz()};
 addEventListener('resize',ciz);
-</script></body></html>
+</script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "144d869ca12d4742aac785ed397fc990"}'></script>
+</body></html>

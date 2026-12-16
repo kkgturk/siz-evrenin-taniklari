@@ -55,4 +55,5 @@ let anim=null;function git(h){cancelAnimationFrame(anim);const b=+r.value,t0=per
 // sahnede yatay sürükleme de zamanı kaydırır
 let dx=null;sahne.addEventListener('pointerdown',e=>{dx=e.clientX;sahne.setPointerCapture(e.pointerId)});sahne.addEventListener('pointermove',e=>{if(dx==null)return;r.value=Math.max(0,Math.min(1000,+r.value+(e.clientX-dx)*2.2));dx=e.clientX;goster(+r.value)});sahne.addEventListener('pointerup',()=>dx=null);
 goster(0);setTimeout(()=>git(1000),1500);
-</script></body></html>
+</script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "144d869ca12d4742aac785ed397fc990"}'></script>
+</body></html>
