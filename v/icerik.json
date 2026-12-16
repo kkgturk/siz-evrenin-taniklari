@@ -169,10 +169,20 @@
  ],
  "fragman": {
   "baslik": "Fragman",
-  "video": "/v/video/fragman.mp4",
+  "video": "/v/video/fragman-t2.mp4",
   "kapak": "/v/video/fragman.jpg"
  },
  "videolar": [
+  {
+   "baslik": "Sayfaların arasında kapılar var",
+   "video": "/v/video/reels-38-kapilar.mp4",
+   "kapak": "/v/video/reels-38-kapilar.jpg"
+  },
+  {
+   "baslik": "Harezmî’nin sorgusu",
+   "video": "/v/video/reels-39-harezmi-sorgu.mp4",
+   "kapak": "/v/video/reels-39-harezmi-sorgu.jpg"
+  },
   {
    "baslik": "Kafede bir sayfa (temsilî okur)",
    "video": "/v/video/reels-34-okur-kafe-2.mp4",
@@ -235,7 +245,7 @@
   },
   {
    "baslik": "Mescid-i Nebevî",
-   "video": "/v/video/reels-12-mescid.mp4",
+   "video": "/v/video/reels-12-mescid-t2.mp4",
    "kapak": "/v/video/reels-12-mescid.jpg"
   },
   {
@@ -245,17 +255,17 @@
   },
   {
    "baslik": "Develer gülmez",
-   "video": "/v/video/reels-05-deve.mp4",
+   "video": "/v/video/reels-05-deve-t2.mp4",
    "kapak": "/v/video/reels-05-deve.jpg"
   },
   {
    "baslik": "Söz kalacak",
-   "video": "/v/video/reels-03-soz-kalacak.mp4",
+   "video": "/v/video/reels-03-soz-kalacak-t2.mp4",
    "kapak": "/v/video/reels-03-soz-kalacak.jpg"
   },
   {
    "baslik": "Şam’ın üç çağı",
-   "video": "/v/video/reels-13-sam.mp4",
+   "video": "/v/video/reels-13-sam-t2.mp4",
    "kapak": "/v/video/reels-13-sam.jpg"
   },
   {
