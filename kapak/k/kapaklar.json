@@ -1,0 +1,106 @@
+[
+ {
+  "id": "t2-yildiz-gece",
+  "ad": "Gece yıldızı",
+  "not": "Kitabın asıl kapağı",
+  "on": "t2-yildiz-gece.webp",
+  "ceket": "t2-yildiz-gece-ceket.png",
+  "pdf": "t2-yildiz-gece-ceket-A3.pdf"
+ },
+ {
+  "id": "t1-yildiz-turkuaz",
+  "ad": "Turkuaz yıldız",
+  "not": "",
+  "on": "t1-yildiz-turkuaz.webp",
+  "ceket": "t1-yildiz-turkuaz-ceket.png",
+  "pdf": "t1-yildiz-turkuaz-ceket-A3.pdf"
+ },
+ {
+  "id": "t3-yildiz-sade",
+  "ad": "Sade yıldız",
+  "not": "",
+  "on": "t3-yildiz-sade.webp",
+  "ceket": "t3-yildiz-sade-ceket.png",
+  "pdf": "t3-yildiz-sade-ceket-A3.pdf"
+ },
+ {
+  "id": "k0-mevcut-kapak",
+  "ad": "Taş geçme",
+  "not": "",
+  "on": "k0-mevcut-kapak.webp",
+  "ceket": "k0-mevcut-kapak-ceket.png",
+  "pdf": "k0-mevcut-kapak-ceket-A3.pdf"
+ },
+ {
+  "id": "k1-cini-yildiz",
+  "ad": "Çini yıldız",
+  "not": "",
+  "on": "k1-cini-yildiz.webp",
+  "ceket": "k1-cini-yildiz-ceket.png",
+  "pdf": "k1-cini-yildiz-ceket-A3.pdf"
+ },
+ {
+  "id": "k2-gokturk-tasi",
+  "ad": "Göktürk taşı",
+  "not": "",
+  "on": "k2-gokturk-tasi.webp",
+  "ceket": "k2-gokturk-tasi-ceket.png",
+  "pdf": "k2-gokturk-tasi-ceket-A3.pdf"
+ },
+ {
+  "id": "k3-tezhip-cerceve",
+  "ad": "Tezhip",
+  "not": "",
+  "on": "k3-tezhip-cerceve.webp",
+  "ceket": "k3-tezhip-cerceve-ceket.png",
+  "pdf": "k3-tezhip-cerceve-ceket-A3.pdf"
+ },
+ {
+  "id": "k4-pencere",
+  "ad": "Pencere",
+  "not": "",
+  "on": "k4-pencere.webp",
+  "ceket": "k4-pencere-ceket.png",
+  "pdf": "k4-pencere-ceket-A3.pdf"
+ },
+ {
+  "id": "k5-kervansaray",
+  "ad": "Kervansaray",
+  "not": "",
+  "on": "k5-kervansaray.webp",
+  "ceket": "k5-kervansaray-ceket.png",
+  "pdf": "k5-kervansaray-ceket-A3.pdf"
+ },
+ {
+  "id": "k6-kilim",
+  "ad": "Kilim",
+  "not": "",
+  "on": "k6-kilim.webp",
+  "ceket": "k6-kilim-ceket.png",
+  "pdf": "k6-kilim-ceket-A3.pdf"
+ },
+ {
+  "id": "k7-kubbe",
+  "ad": "Kubbe",
+  "not": "",
+  "on": "k7-kubbe.webp",
+  "ceket": "k7-kubbe-ceket.png",
+  "pdf": "k7-kubbe-ceket-A3.pdf"
+ },
+ {
+  "id": "k8-zuhre",
+  "ad": "Zühre",
+  "not": "",
+  "on": "k8-zuhre.webp",
+  "ceket": "k8-zuhre-ceket.png",
+  "pdf": "k8-zuhre-ceket-A3.pdf"
+ },
+ {
+  "id": "k9-mihrap",
+  "ad": "Mihrap",
+  "not": "",
+  "on": "k9-mihrap.webp",
+  "ceket": "k9-mihrap-ceket.png",
+  "pdf": "k9-mihrap-ceket-A3.pdf"
+ }
+]
