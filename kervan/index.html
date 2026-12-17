@@ -92,7 +92,7 @@ footer a{color:var(--tq)}
 <h1>Okur kervanı</h1>
 <figure class="gercek"><img src="../yol/img/y1-gece.jpg" alt="Gece çölünde ilerleyen bir kervan, ufukta hilal" draggable="false"></figure>
 <p class="alt dar">Bekir Şam’dan Medine’ye bir kervanla yürüdü. Bu sayfada kitabı okuyanlar aynı yolu birlikte yürüyor: okudukça adınız ilerler, kitaptaki kişilere mektup yazarsınız, altını çizdiğiniz cümleleri birbirinize gösterirsiniz.</p>
-<nav class="sekme" aria-label="Bölümler"><a href="#kervan">Kervana katıl</a><a href="#mektup">Mektuplar</a><a href="#cizgi">Altını çizdikleriniz</a><a href="#tanik">Senin tanığın kim?</a><a href="#esya">Susan eşya söze gelsin</a></nav>
+<nav class="sekme" aria-label="Bölümler"><a href="#kervan">Kervana katıl</a><a href="#is">Kervanda işin</a><a href="#mektup">Mektuplar</a><a href="#cizgi">Altını çizdikleriniz</a><a href="#tanik">Senin tanığın kim?</a><a href="#esya">Susan eşya söze gelsin</a></nav>
 <div class="kapali" id="kapali">Okur kervanı birkaç gün içinde yola çıkıyor. Bu arada sayfayı gezebilirsiniz; gönderdikleriniz henüz kaydedilmiyor.</div>
 
 <!-- 1. KERVAN -->
@@ -113,6 +113,26 @@ footer a{color:var(--tq)}
   <div class="durum" id="kdurum" role="status"></div>
   <div class="konaklist" id="konaklist"></div>
   <div class="yolcular" id="yolcular"></div>
+ </div>
+</div>
+</section>
+
+<!-- 1b. İŞ -->
+<section id="is">
+<h2>Kervanda senin işin<span class="yz">yapay zekâ</span></h2>
+<p class="alt">707 yılında Şam’dan Medine’ye yürüyen bir kervana katıldığınızı düşünün. Ne iş bilirsiniz, yanınıza ne alırdınız? Söyleyin; kervanda size bir iş verilsin, Bekir de akşam defterine sizi yazsın. Yazdıklarınız kaydedilmez.</p>
+<div class="tanik">
+ <div>
+  <label for="iad">Adınız <span class="not">(isteğe bağlı, kartta görünür)</span></label><input type="text" id="iad" maxlength="32">
+  <label for="ibeceri">Ne iş bilirsiniz?</label><input type="text" id="ibeceri" maxlength="160" placeholder="Örneğin: Öğretmenim, bir de iyi yemek yaparım">
+  <label for="iesya">Yola yanınıza ne alırdınız?</label><input type="text" id="iesya" maxlength="120" placeholder="Örneğin: Babamdan kalma çakı, bir de defter">
+  <div class="dugmeler"><button class="ana" id="iyaz">Kervana katıl</button></div>
+  <div class="durum" id="idurum" role="status"></div>
+ </div>
+ <div>
+  <canvas class="tkc" id="ikart" width="1080" height="1350" aria-label="Kervandaki işiniz kartı"></canvas>
+  <div class="dugmeler"><button id="iindir">Kartı indir</button><button id="ipaylas">Paylaş</button></div>
+  <p class="not">Bekir hangi konakta olduğunuzu kervan haritasındaki sayfanıza göre yazar; sonrasını anlatmaz. Yapay zekâ yanılabilir.</p>
  </div>
 </div>
 </section>
