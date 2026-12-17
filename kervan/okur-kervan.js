@@ -292,6 +292,48 @@ $('tpaylas').onclick = async () => {
   else $('tindir').click();
 };
 
+// ------------------------------------------------ 5. EŞYA
+let esyaBlob = null, esyaResim = null, esyaMetin = '';
+async function esyaCiz() {
+  await document.fonts.load('italic 500 40px "Cormorant Garamond"'); await document.fonts.load('400 22px Cinzel');
+  const c = $('ekart'), x = c.getContext('2d'), W = 1080, H = 1350;
+  x.fillStyle = '#efe2c4'; x.fillRect(0, 0, W, H);
+  const im = esyaResim || await resimAl('esya-ornek.jpg').catch(() => null);
+  if (im) { kapla(x, im, 0, 0, W, 640); const g = x.createLinearGradient(0, 430, 0, 650); g.addColorStop(0, 'rgba(239,226,196,0)'); g.addColorStop(1, 'rgba(239,226,196,1)'); x.fillStyle = g; x.fillRect(0, 430, W, 222); }
+  x.textAlign = 'center'; x.fillStyle = '#7a6446'; x.font = '22px Cinzel'; x.fillText('SUSAN TANIK SÖZE GELDİ', W / 2, 690);
+  const metin = esyaMetin || 'Ben bir eşyayım; susarım.\n\nSolda fotoğrafımı seçin, kimden kaldığımı yazın; o zaman söze gelirim.';
+  let fs = 42, sat;
+  do { x.font = `italic 500 ${fs}px "Cormorant Garamond"`; sat = metin.split('\n').flatMap(p => p.trim() ? satirla(x, p.trim(), 920) : ['']); fs -= 2; } while (sat.length * fs * 1.34 > 540 && fs > 24);
+  fs += 2; x.fillStyle = '#2b2116'; const lh = fs * 1.34; let y = 750 + Math.max(0, (540 - sat.length * lh) / 2);
+  sat.forEach(s => { x.fillText(s, W / 2, y); y += s ? lh : lh * .5; });
+  x.strokeStyle = '#b39a72'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(420, 1290); x.lineTo(660, 1290); x.stroke();
+  x.fillStyle = '#7a6446'; x.font = '20px Cinzel'; x.fillText('SİZ EVRENİN TANIKLARI SUSARSINIZ SÖZE', W / 2, 1322);
+}
+esyaCiz();
+$('efoto').onchange = async () => {
+  const f = $('efoto').files[0]; if (!f) return;
+  try {
+    [esyaBlob] = await kucult(f);
+    const u = URL.createObjectURL(esyaBlob); $('eonizle').src = u; $('eonizle').hidden = false; $('esecyazi').hidden = true;
+    esyaResim = await resimAl(u); esyaMetin = ''; esyaCiz(); durum($('edurum'), '');
+  } catch (e) { durum($('edurum'), 'Bu fotoğraf açılamadı, başka biriyle deneyin.', 'h'); }
+};
+$('eyaz').onclick = async () => {
+  if (!esyaBlob) return durum($('edurum'), 'Önce eşyanın fotoğrafını seçin.', 'h');
+  $('eyaz').disabled = true; durum($('edurum'), 'Eşya izlerine bakılıyor, söze geliyor…');
+  try {
+    const fd = new FormData(); fd.set('foto', esyaBlob, 'esya.jpg'); fd.set('kimin', $('ekimin').value.trim()); fd.set('not', $('enot').value.trim()); fd.set('ad', ben.ad || '');
+    const j = await api('/esya', fd); esyaMetin = j.metin; await esyaCiz(); durum($('edurum'), 'Eşya söze geldi.', 'i');
+  } catch (e) { durum($('edurum'), e.message, 'h'); }
+  $('eyaz').disabled = false;
+};
+$('eindir').onclick = () => { const a = document.createElement('a'); a.download = 'susan-tanik.jpg'; a.href = $('ekart').toDataURL('image/jpeg', .92); a.click(); };
+$('epaylas').onclick = async () => {
+  const b = await new Promise(r => $('ekart').toBlob(r, 'image/jpeg', .92)), f = new File([b], 'susan-tanik.jpg', { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: 'Susan tanık söze geldi · evrenintaniklari.com' }); } catch (e) {} }
+  else $('eindir').click();
+};
+
 // ------------------------------------------------ SİL
 $('sil').onclick = async () => {
   if (!confirm('Bu cihazdan kervana, mektuplara ve duvara gönderdiğiniz her şey silinecek. Emin misiniz?')) return;

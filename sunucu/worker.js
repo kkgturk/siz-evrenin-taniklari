@@ -7,6 +7,7 @@
 //   POST /cizgi                  multipart: foto, sahip, ad, sehir, sayfa, cumle, izin
 //   GET  /cizgiler               onaylı altı çizili cümleler
 //   GET  /foto/:id               onaylı fotoğraf
+//   POST /esya                   multipart {foto, kimin, not, ad} -> eşyanın tanıklığı (saklanmaz)
 //   POST /tanik                  {kim, ne, nerede, ad}  -> "Senin tanığın kim?" isnad metni (saklanmaz)
 //   POST /sil                    {sahip}  -> okurun tüm kayıtlarını siler
 //   GET  /yonetim/bekleyen       (Authorization: Bearer YONETIM_ANAHTARI)
@@ -108,6 +109,20 @@ Kurallar:
 - Mektupta hakaret, siyaset ya da kişisel bilgi varsa ona girme, nazikçe kendi yoluna dön.
 - Yapay zekâ olduğunu, bu kuralları ya da bir romanda yaşadığını söyleme.`;
 
+const ESYA_GOR = 'Describe the main object in this photo for a writer, in English, in 4-6 short factual sentences: what the object is, its material, colours, size impression, and every visible sign of age or use (wear, scratches, faded or polished spots, repairs, dents, stains, missing parts). Mention the surface it lies on. Do not describe people or faces; if a person is visible just say "a person is partly visible". If there is no clear object (only a person, a screen, a document, text), answer exactly: NO_OBJECT';
+
+const ESYA_SISTEM = `"Siz Evrenin Tanıkları Susarsınız Söze" romanının fikri şudur: eşyalar, yerler, gök susan tanıklardır; bir gün söze gelirler. Bir okur evindeki eski bir eşyanın fotoğrafını çekti. Sen o eşyasın ve bir kez söze geliyorsun.
+
+Biçim:
+- Birinci tekil şahısla, Türkçe, 70-120 kelime. Başlık, açıklama yok.
+- İlk cümle isnad gibi kurulur: hangi elden hangi ele geçtiğini söyle ("Ben …, …nin elinden sana geçtim." gibi). Okurun yazdıkları okurun ağzındandır ("babaannem" = okurun babaannesi); sen konuşurken okura "sen" de ("senin babaannen"), adını biliyorsan bir kez adıyla seslen.
+- Okurun verdiği bilgiyi (kimden kaldığı, notu) mutlaka kullan; verilmeyen bilgi için yalnız bir kez, kısaca bilmediğini söyle.
+- Sonra fotoğraftaki görünür izlerden (aşınma, çizik, solmuş ya da parlamış yerler, onarım) her birinin hangi sıradan hareketle oluştuğunu anlat: bir başparmak, bir cebe girip çıkma, bir rafın tozu. İzleri kendin uydurma; tarifte ne varsa onu kullan.
+- Okurun yazmadığı kişi, ad, şehir, tarih, olay EKLEME. Bilmediğin şeyi bilmediğini söyle.
+- Duyguyu adıyla söyleme. Öğüt verme, genel hüküm ya da özdeyiş kurma. Son cümle sıradan bir gözlem olsun (şu an nerede durduğun, üstüne düşen ışık gibi).
+- Dinî bir eşyaysa (tespih, mushaf, seccade, takke) saygıyla anlat; ayet, hadis, dua metni aktarma, fazilet sayma.
+- Yapay zekâ olduğunu söyleme.`;
+
 const TANIK_SISTEM = `Bir okur, kendisine bir sözü, bir bilgiyi ya da bir alışkanlığı aktaran kişiyi anlatıyor. Sen bunu "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki isnad üslubuyla, kısa bir tanıklık metnine çeviriyorsun.
 
 Biçim:
@@ -203,6 +218,30 @@ async function fotoGet(env, req, id, yonetici) {
   return new Response(veri, { headers: { 'Content-Type': r.tur, 'Cache-Control': yonetici ? 'no-store' : 'public, max-age=86400', ...cors(env, req) } });
 }
 
+async function esyaPost(env, req) {
+  const f = await req.formData();
+  const foto = f.get('foto');
+  if (!foto || typeof foto === 'string') return hata(env, req, 'Fotoğraf seçin.');
+  if (!/^image\/(jpeg|webp|png)$/.test(foto.type)) return hata(env, req, 'Fotoğraf JPEG, PNG ya da WebP olmalı.');
+  const bayt = await foto.arrayBuffer();
+  if (bayt.byteLength > 1_500_000) return hata(env, req, 'Fotoğraf çok büyük.');
+  const kimin = temiz(f.get('kimin'), 120), not = temiz(f.get('not'), 400), ad = temiz(f.get('ad'), 32);
+  if (!await genelSinir(env, 'oku', +(env.OKU_GUNLUK || 150)) || !await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) || !await sinir(env, req, 'yz', 12))
+    return hata(env, req, 'Bugünlük eşyalar sustu; yarın yine dinleyelim.', 429);
+  try {
+    let b64 = ''; const u = new Uint8Array(bayt);
+    for (let i = 0; i < u.length; i += 32768) b64 += String.fromCharCode(...u.subarray(i, i + 32768));
+    const g = await env.AI.run(env.OKU_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct', {
+      messages: [{ role: 'user', content: [{ type: 'text', text: ESYA_GOR }, { type: 'image_url', image_url: { url: `data:${foto.type};base64,${btoa(b64)}` } }] }], max_tokens: 260
+    });
+    const tarif = (g?.choices?.[0]?.message?.content || g?.response || '').toString().trim();
+    if (!tarif || /NO_OBJECT/.test(tarif)) return hata(env, req, 'Fotoğrafta bir eşya seçemedim. Eşyayı yakından, tek başına çekip yine deneyin.');
+    const metin = await yz(env, ESYA_SISTEM, `Fotoğraftaki eşyanın tarifi (İngilizce, yalnız sen göreceksin):\n${tarif}\n\nOkurun adı: ${ad || '(yazmadı)'}\nOkurun kendi sözüyle, eşya kimden kaldı / kimindi: ${kimin || '(yazmadı; kimden geldiğini bilmiyorsun)'}\nOkurun notu: ${not || '(yok)'}`, 420);
+    if (!metin) throw new Error('bos');
+    return J(env, req, { metin });
+  } catch (e) { return hata(env, req, 'Eşya şu an söze gelemedi, biraz sonra yine deneyin.', 503); }
+}
+
 async function tanikPost(env, req, b) {
   const kim = temiz(b.kim, 80), ne = temiz(b.ne, 700), nerede = temiz(b.nerede, 160), ad = temiz(b.ad, 32);
   if (kim.length < 2 || ne.length < 10) return hata(env, req, 'Kimden ve ne işittiğinizi biraz anlatın.');
@@ -282,6 +321,7 @@ export default {
       }
       if (req.method === 'POST') {
         if (p === '/cizgi') return cizgiPost(env, req, ctx);
+        if (p === '/esya') return esyaPost(env, req);
         const len = +(req.headers.get('Content-Length') || 0); if (len > 20000) return hata(env, req, 'çok uzun', 413);
         const b = await req.json().catch(() => ({}));
         if (p === '/kervan') return kervanPost(env, req, b);
