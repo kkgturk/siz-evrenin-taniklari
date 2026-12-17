@@ -132,7 +132,7 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4
 @media(max-width:600px){#sinema .onc,#sinema .snr{top:auto;bottom:14px;transform:none}#sinema .kap{height:min(80vh,calc(92vw*16/9))}}
 /* alıntılar */
 .kartlar{columns:4 220px;column-gap:16px;margin-top:30px}
-.kartlar img{width:100%;display:block;margin:0 0 16px;border-radius:10px;break-inside:avoid;box-shadow:0 8px 24px rgba(36,28,20,.12);cursor:zoom-in}
+.kartlar img{width:100%;height:auto;aspect-ratio:4/5;display:block;margin:0 0 16px;border-radius:10px;break-inside:avoid;box-shadow:0 8px 24px rgba(36,28,20,.12);cursor:zoom-in}
 #buyut{position:fixed;inset:0;background:rgba(10,13,24,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
 #buyut img{max-width:100%;max-height:100%;border-radius:8px}
 /* basın ve takip */
@@ -150,6 +150,9 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4
 /* edin */
 .edin{text-align:center;background:radial-gradient(ellipse at 50% 0%,#fbe9c9,#f6efe2 70%)}
 .edin h2{margin-bottom:.2em}
+.bekle-ust{padding-top:34px!important;padding-bottom:34px!important}
+.bekle-ust .bekle{margin-top:0}
+.tk-ek{display:none;margin-top:8px;font-size:16px}.tk-ek a{color:#f3d27a;font-weight:600}
 .duyuru{max-width:640px;margin:26px auto 0;font-size:17px;color:var(--soft)}
 /* youtube */
 .yt-b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;margin:30px 0 4px}
@@ -206,12 +209,23 @@ footer a{color:#b8ab95}
   <div class="yaz" data-k="yazarlar">Merve Özgenç Güler · Kadir Kaan Güler</div>
   <p class="slogan" data-k="slogan">Okunan, dinlenen, zincirine katılınan bir roman.</p>
   <div class="dugmeler"><a class="d ana" href="#bekle">✦ İstek listesine katıl</a><a class="d cizgi" href="#videolar">▶ Fragman</a><a class="d cizgi" href="/kitap/">Bu kitap nedir?</a></div>
-  <div class="tektik-k"><button type="button" id="tektik" data-istek="Bu kitabı istiyorum (tek tık)">✦ Bu kitabı istiyorum</button><span>Tek dokunuş, e-posta yok. Kaç kişinin beklediğini böyle sayıyoruz.</span></div>
+  <div class="tektik-k"><button type="button" id="tektik" data-istek="Bu kitabı istiyorum (tek tık)">✦ Bu kitabı istiyorum</button><span>Tek dokunuş, e-posta yok. Kaç kişinin beklediğini böyle sayıyoruz.</span><div class="tk-ek" id="tkek">Çıkınca e-postayla haber verelim mi? <a href="#bekle">Hemen aşağıda ↓</a></div></div>
  </div>
  <div class="kapak"><img id="kapak" src="/v/kapak-t2.webp" alt="Kitabın kapağı"></div>
 </div>
 <a class="asagi" href="#roman">AŞAĞI ↓</a>
 </section>
+
+<section class="edin bekle-ust" id="haberver"><div class="ic" style="padding-top:0">
+ <form class="bekle" id="bekle" autocomplete="on">
+  <h3 id="bbaslik">Çıkınca ilk siz duyun</h3><p id="bmetin" class="soft"></p>
+  <div class="satir"><input name="ad" placeholder="Adınız (isteğe bağlı)" autocomplete="name"><input name="eposta" type="email" required placeholder="E-posta adresiniz" autocomplete="email"></div>
+  <label class="onay"><input type="checkbox" name="onay" required> <span id="bonay"></span></label>
+  <button class="d ana" type="submit">Listeye yazıl</button><p class="sonuc" id="bsonuc"></p>
+  <p class="soft" style="text-align:center;font-size:15px;margin:16px 0 0">E-posta bırakmak istemiyorsanız yukarıdaki “Bu kitabı istiyorum” düğmesine bir kez dokunmanız yeterli.</p>
+ </form>
+</div></section>
+
 
 <section id="roman"><div class="ic">
  <div class="ust" style="color:var(--tq)">Roman</div>
@@ -275,13 +289,6 @@ footer a{color:#b8ab95}
  <h2>Yakında</h2>
  <p id="satindurum" style="font-size:21px">Kitapyurdu Doğrudan Yayıncılık’tan çok yakında</p>
  <div class="dugmeler" style="justify-content:center;margin-top:20px"><a class="d ana" id="satinbtn" href="#bekle">Haber ver</a><a class="d koyu-c" href="/okur/">Kitabınız elinizde mi? Okur girişi</a></div>
- <form class="bekle" id="bekle" autocomplete="on">
-  <h3 id="bbaslik">Çıkınca ilk siz duyun</h3><p id="bmetin" class="soft"></p>
-  <div class="satir"><input name="ad" placeholder="Adınız (isteğe bağlı)" autocomplete="name"><input name="eposta" type="email" required placeholder="E-posta adresiniz" autocomplete="email"></div>
-  <label class="onay"><input type="checkbox" name="onay" required> <span id="bonay"></span></label>
-  <button class="d ana" type="submit">Listeye yazıl</button><p class="sonuc" id="bsonuc"></p>
-  <p class="soft" style="text-align:center;font-size:15px;margin:16px 0 0">E-posta bırakmak istemiyorsanız sayfanın başındaki “Bu kitabı istiyorum” düğmesine bir kez dokunmanız yeterli.</p>
- </form>
  <div class="duyuru" id="duyurular"></div>
 </div></section>
 
@@ -306,7 +313,7 @@ fetch('/v/icerik.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  if(d.fragman){$('#fbaslik').textContent=d.fragman.baslik||'Fragman';const v=$('#fragman');v.poster=d.fragman.kapak;v.querySelector('source').src=d.fragman.video;v.load()}
  $('#serit').innerHTML=(d.videolar||[]).map(v=>`<div class="reel"><div class="v" style="background-image:url('${e(v.kapak)}')" data-v="${e(v.video)}"></div><p>${e(v.baslik)}</p></div>`).join('');
  document.querySelectorAll('.reel').forEach((r,i)=>r.onclick=()=>sinema('reel',i));
- $('#kartlar').innerHTML=(d.alintilar||[]).map(k=>`<img loading="lazy" src="${e(k.gorsel)}" alt="${e(k.metin||'Romandan alıntı')}">`).join('');
+ $('#kartlar').innerHTML=(d.alintilar||[]).map(k=>`<img loading="lazy" width="1080" height="1350" src="${e(k.gorsel)}" alt="${e(k.metin||'Romandan alıntı')}">`).join('');
  $('#kartlar').onclick=ev=>{if(ev.target.tagName==='IMG'){$('#buyut img').src=ev.target.src;$('#buyut').style.display='flex'}};
  $('#buyut').onclick=()=>$('#buyut').style.display='none';
  $('#kunye').textContent=d.kunye||'';
@@ -326,7 +333,7 @@ fetch('/v/icerik.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
    try{await fetch(bk.form,{method:'POST',mode:'no-cors',body:p});localStorage.setItem('et-liste','1');kutla();$('#bsonuc').textContent='Teşekkürler! Kitap çıktığı gün size haber vereceğiz.';f.reset();b.textContent='Listedesiniz ✓'}catch(x){b.disabled=false;b.textContent='Listeye yazıl';$('#bsonuc').textContent='Gönderilemedi, bir daha deneyin.'}}}
  gozle();
 });
-{const t=document.getElementById('tektik');if(t){if(localStorage.getItem('et-tektik')){t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true}t.addEventListener('click',()=>{localStorage.setItem('et-tektik','1');setTimeout(()=>{t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true},50)})}}
+{const t=document.getElementById('tektik');if(t){if(localStorage.getItem('et-tektik')){t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true}t.addEventListener('click',()=>{localStorage.setItem('et-tektik','1');setTimeout(()=>{t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true;const x=document.getElementById('tkek');if(x)x.style.display='block'},50)})}}
 const ust=$('#ust'),mn=$('#menu');const ac=v=>{mn.classList.toggle('ac',v);document.body.style.overflow=v?'hidden':''};$('#menub').onclick=()=>ac(true);$('#menub2').onclick=()=>ac(true);$('#kapat').onclick=()=>ac(false);mn.querySelectorAll('a').forEach(a=>a.onclick=()=>ac(false));addEventListener('keydown',ev=>{if(ev.key==='Escape')ac(false)});
 const bl=[...document.querySelectorAll('#altbar a')];addEventListener('scroll',()=>{let on=bl[0];for(const a of bl){const h=a.getAttribute('href');if(h.startsWith('#')){const t=document.querySelector(h);if(t&&t.getBoundingClientRect().top<innerHeight*.4)on=a}}bl.forEach(a=>a.classList.toggle('on',a===on))},{passive:true});
 addEventListener('scroll',()=>ust.classList.toggle('dolu',scrollY>40),{passive:true});
