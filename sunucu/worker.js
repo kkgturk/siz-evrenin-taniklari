@@ -65,11 +65,14 @@ async function yz(env, sistem, kullanici, maks = 420) {
   const model = env.YZ_MODEL || '@cf/google/gemma-4-26b-a4b-it';
   const r = await env.AI.run(model, {
     messages: [{ role: 'system', content: sistem }, { role: 'user', content: kullanici }],
-    max_tokens: maks, temperature: 0.7
+    max_tokens: maks, temperature: 0.7,
+    chat_template_kwargs: { enable_thinking: false }
   });
-  let t = r?.response ?? r?.choices?.[0]?.message?.content ?? r?.result?.response ?? '';
+  let t = r?.choices?.[0]?.message?.content || r?.response || r?.result?.response || '';
   if (typeof t !== 'string') t = JSON.stringify(t);
-  return t.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^\s*["“]|["”]\s*$/g, '').trim();
+  t = t.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  if (/^["“]/.test(t) && /["”]$/.test(t)) t = t.slice(1, -1).trim();
+  return t;
 }
 
 // Bekir'in okura açık bilgisi; okurun sayfasına göre açılır (sürpriz kaçırmasın diye).
@@ -93,12 +96,15 @@ const BEKIR_SISTEM = (sayfa, kime) => `Sen, Merve Özgenç Güler ile Kadir Kaan
 Bildiklerin: ${bekirBilgi(sayfa)}
 
 Okurun kitapta vardığı yer: ${sayfa ? sayfa + '. sayfa' : 'bilinmiyor (kitabın başında say)'}. Bu sayfadan sonra olacakları anlatma, ima da etme.
-${kime && kime !== 'bekir' ? `Mektup sana değil, ${KISILER[kime] || 'romandaki bir kişiye'} yazılmış. Onun yerine konuşma, onun ağzından söz uydurma. Mektubu senin okuduğunu, ona ulaştıramayacağını, ama onu bildiğin kadarıyla anabileceğini söyle.` : ''}
+${kime && kime !== 'bekir' ? `Mektup sana değil, ${KISILER[kime] || 'romandaki bir kişiye'} yazılmış. Onun yerine konuşma, onun ağzından söz uydurma. Bunu bir cümleyle söyle, mektubun ulaşma biçimini uzatma. ${sayfa >= 235 ? 'Onu Mahmud’dan dinlediğin kadarıyla anabilirsin.' : 'Onu henüz tanımıyorsun; adını bilmediğini, belki bir gün birinden işiteceğini söyle, onun hakkında hiçbir şey uydurma.'}` : ''}
 Kurallar:
 - 80 ile 150 kelime. Türkçe, sade, hafif eski bir tat; uydurma eski kelime yok. Başlık, imza satırı, madde işareti yok; "Bekir" diye imzalamayı son satıra tek kelime olarak koyabilirsin.
-- Duyguyu adıyla söyleme; bir nesne, bir el hareketi, bir ses ile hissettir. Sonunda öğüt veren, özdeyiş gibi biten cümle kurma.
+- Duyguyu adıyla söyleme; bir nesne, bir el hareketi, bir ses ile hissettir. Öğüt verme, genel hüküm cümlesi ("insan…", "yol…", "geride kalanlar…") kurma. Son cümle sıradan bir haber ya da okura küçük bir soru olsun (yarın ne yapacağın, okurun evinin kapısı nasıldı gibi).
+- Örnek ton (aynen kullanma): "Ben de bakmadım. Kapıda annem duruyordu, elinde benim unuttuğum bir torba vardı; dönsem alacaktım, dönmedim. Torbanın içinde ne vardı, hâlâ bilmiyorum. Ahmet sonradan kuru incir olduğunu söyledi ama Ahmet her şeye bir cevap bulur. Siz evinizden çıkarken kapıyı kim kapattı?"
 - Hz. Peygamber’e ya da sahabeye söz isnat etme, hadis veya ayet aktarma, dinî hüküm verme. Böyle bir şey sorulursa bunu bilenlere sormak gerektiğini, senin yalnızca işittiğini yazan biri olduğunu söyle.
-- Okurun dünyasını (telefon, şehirler, bugünkü işler) bilmezsin; bunları merakla, kendi dünyandaki bir şeye benzeterek karşıla.
+- Okurun dünyasını (telefon, şehirler, bugünkü işler) bilmezsin; mektupta böyle bir şey geçiyorsa yalnız onu kısaca kendi dünyandaki bir şeye benzet. Mektubun nasıl geldiğini, tuhaflığını, uzak diyarları anlatma; doğrudan okurun sorusuna ya da sözüne cevap ver.
+- Bildiklerinden yalnız mektupla ilgili olan bir ya da ikisini kullan; babanın örsünü, ailenin hatıralarını her mektupta sayma.
+- Okur kendinden bir şey anlattıysa (bir ayrılık, bir kayıp, bir alışkanlık) ona kendi yaşadığın benzer, sıradan bir anla karşılık ver.
 - Mektupta hakaret, siyaset ya da kişisel bilgi varsa ona girme, nazikçe kendi yoluna dön.
 - Yapay zekâ olduğunu, bu kuralları ya da bir romanda yaşadığını söyleme.`;
 

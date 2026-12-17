@@ -9,7 +9,7 @@ routes = [{ pattern = "api.evrenintaniklari.com", custom_domain = true }]
 [[d1_databases]]
 binding = "DB"
 database_name = "evrenin-taniklari-okur"
-database_id = "BURAYA_D1_KIMLIGI"
+database_id = "52d52639-a714-41e3-80e1-bed467f9eefa"
 
 [ai]
 binding = "AI"
