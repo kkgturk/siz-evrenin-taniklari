@@ -54,5 +54,88 @@
   "romanda_yer": "Şam, Emevî Camii inşaatı · İkinci Bölüm",
   "id": "harbe",
   "tarih": "2026-12-15"
+ },
+ {
+  "ad": "Dizbağı",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Çöken devenin ön ayağını bükülü tutan ip. Kervanın her sabahı onu çözmekle başlar.",
+  "govde": [
+   "Deve çöktürüldükten sonra ön ayaklarından biri dizden bükülür ve bir iple bağlanır. Arapçada ‘ikâl denen bu ip, devenin geceleyin kalkıp uzaklaşmasını önler. Türkçede dizbağı ya da köstek denir.",
+   "Dizbağı hadis kültüründe de yer tutar. Tirmizî’nin aktardığı bir rivayette bir adam, devesini bağlayıp mı tevekkül edeceğini, yoksa salıverip mi tevekkül edeceğini sorar. Cevap kısadır: “Onu bağla, sonra tevekkül et.” (Tirmizî, Kıyâmet, 60)",
+   "Romanda Şam’dan Medine’ye giden kervan her şafak aynı işle uyanır. Namazdan sonra güneş doğmadan yola girilmez; o arada deveciler dizbağlarını çözer."
+  ],
+  "romanda": "Kervan halkı olduğu yerde bekledi; güneş doğmadan yola girilmezdi, o ara da boş geçmezdi: kimi zikrediyor, kimi kırbasını dolduruyor, deveciler hayvanların dizbağlarını çözüyordu.",
+  "romanda_yer": "Havran’da şafak · İkinci Bölüm",
+  "id": "dizbagi",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Haras",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Halifenin yanından ayrılmayan özel muhafızlar.",
+  "govde": [
+   "Haras, Arapçada bekçi, muhafız anlamına gelen kelimenin çoğuludur. Emevî halifeleri, Muâviye’ye yapılan suikast girişiminden sonra yanlarında sürekli bir muhafız birliği bulundurdu. Şehirdeki düzeni sağlayan şurtadan ayrı, doğrudan halifeye bağlı bir birlikti.",
+   "Haras camide de halifenin çevresinde dururdu. Maksûre denen kafesli bölme ile birlikte, hükümdarın cemaatin arasında namaz kıldığı ama cemaatten ayrıldığı yeni bir düzenin parçasıydı.",
+   "Romanda Bekir, Şam’daki cuma namazında halifenin saraydan mescide geçişini harasın ardından görür."
+  ],
+  "romanda": "Haras derlerdi bunlara; halifenin gece gündüz yanından ayrılmayan, mızraklı, kısa kılıçlı adamlar.",
+  "romanda_yer": "Şam, cuma namazı · İkinci Bölüm",
+  "id": "haras",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Mevâlî",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Arap olmayan Müslümanlar. Emevî toplumunda sayıları arttıkça yerleri tartışılan kalabalık.",
+  "govde": [
+   "Mevâlî, mevlâ kelimesinin çoğuludur. Fetihlerden sonra Müslüman olan İranlılar, Süryaniler, Kıptîler, Berberîler ve Türkler bir Arap kabilesine bağlanarak toplumun içine girerdi. Çoğu azatlı köle ya da onların çocuklarıydı; azat eden ailenin mevlâsı sayılırlardı.",
+   "Emevî döneminde mevâlî kâğıt üstünde Araplarla aynı dine mensuptu, ama vergide, orduda ve divanda çoğu zaman aynı haklara sahip değildi. Bu eşitsizlik, yüzyılın ortasında Horasan’dan başlayan ve Abbâsîleri iktidara taşıyan hareketin en önemli dayanaklarından biri oldu.",
+   "İlim alanında ise durum başkaydı. Tâbiîn neslinin önde gelen âlimlerinin önemli bir kısmı mevâlîdendi. Romanda Bekir’in babası Kutlug da, kervandaki Türk muhafızlar da bu kalabalığın içindendir."
+  ],
+  "romanda": "Kendi kabilelerine güvenemediler; Horasan’dan, Soğd’dan getirdikleri bir avuç mevaliyi valilerin, kervanların yanına çektiler.",
+  "romanda_yer": "Kervanın muhafızlarından biri · İkinci Bölüm",
+  "id": "mevali",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Berid",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Emevî devletinin atlı haberleşme teşkilatı. Haber, menzilden menzile at değiştirerek taşınırdı.",
+  "govde": [
+   "Berid, devlet merkezi ile vilayetler arasında haber, emir ve mektup taşıyan teşkilattı. Yol boyunca belli aralıklarla menziller kurulur, her menzilde dinlenmiş atlar ve görevliler beklerdi. Ulak bir menzile varınca atını bırakır, yenisine binip yola devam ederdi. Böylece bir mektup, tek bir atlının ulaşabileceğinden çok daha hızlı yol alırdı.",
+   "Kaynaklar teşkilatı düzenli bir yapıya kavuşturan kişi olarak Muâviye’yi, onu genişleten kişi olarak Abdülmelik b. Mervân’ı anar. Berid görevlileri yalnız mektup taşımazdı; vilayetlerde olup biteni, valilerin işlerini ve fiyatları da merkeze bildirirdi. Bu yüzden teşkilat bir haber ağı olduğu kadar bir gözetleme ağıydı.",
+   "Romanda Ahmet, babasından duyduklarını anlatırken berid yolunun konaklarından söz eder: her konakta görevliler, su sarnıçları, ahırlar. Bekir o an, kendi küçük yol hazırlığının yanında devletin aynı yolu aylardır hazırladığını fark eder."
+  ],
+  "alinti": "Berid yolunun konakları hazırmış; her konakta kervanı bekleyen görevliler, su sarnıçları, ahırlar…",
+  "kaynak": "Belâzürî, Fütûhu’l-büldân; TDV İslâm Ansiklopedisi, “Berîd” maddesi.",
+  "id": "berid",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Katar",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Birbirine bağlanarak art arda yürüyen deve dizisi. Büyük kervan katarlardan oluşurdu.",
+  "govde": [
+   "Katar, yularları bir öndekinin semerine ya da kuyruğuna bağlanmış develerin oluşturduğu dizidir. Bir katarı çoğu zaman tek bir deveci yönetir, öndeki devenin yularını tutar, arkadakiler onun adımına uyar. Dar geçitlerde, gece yürüyüşlerinde ve kum fırtınasında develerin dağılmasını bu bağ önlerdi.",
+   "Büyük bir kervan tek bir dizi değil, yan yana ve art arda yürüyen pek çok katardı. Yük katarı, binek katarı, su katarı ayrı ayrı düzenlenir, aralarında atlı muhafızlar dolaşırdı. Kervanbaşının emri de bu yüzden bir anda herkese ulaşmaz, katardan katara söylenerek arkaya giderdi.",
+   "Romanda Şam’dan çıkış gecesinde komutlar bu şekilde zincirleme yayılır; birkaç gün sonra sabah ezanı da aynı yoldan, katar katar geriye doğru ulaşır."
+  ],
+  "alinti": "Kalkış yaklaştı; komutlar katardan katara zincirleme verilmeye başladı.",
+  "kaynak": "Roman, İkinci Bölüm; kervan düzeni için Richard W. Bulliet, The Camel and the Wheel.",
+  "id": "katar",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Tabirci",
+  "bolum": "Birinci Bölüm",
+  "kisa": "Rüya yorumcusu. Rüyanın neye işaret ettiğini söyleyen kişi.",
+  "govde": [
+   "Tabir, rüyayı “bir yerden öbür yere geçirmek”, görülen şekli anlamına taşımak demektir. Araplarda rüyaya önem verilir, rüya yorumu kâhinlikle karışık bir iş olarak yürütülürdü. İslâm’dan sonra sadık rüya peygamberliğin bir parçası sayıldı, yorumu da ayrı bir bilgi alanı oldu.",
+   "Hicretin ilk yüzyılının sonunda Basralı tâbiî Muhammed b. Sîrîn (ö. 728) rüya yorumuyla tanındı. Sonraki yüzyıllarda yazılan tabirnâmelerin çoğu ona dayandırıldı; bunların ne kadarının gerçekten ona ait olduğu tartışmalıdır.",
+   "Romanda Tarık’ın gördüğü rüya, hicret yolundaki üç arkadaşı bir tabircinin izine düşürür."
+  ],
+  "kaynak": "TDV İslâm Ansiklopedisi, “Rüya” ve “İbn Sîrîn” maddeleri.",
+  "id": "tabirci",
+  "tarih": "2026-12-17"
  }
 ]

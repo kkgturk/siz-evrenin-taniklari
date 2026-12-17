@@ -34,5 +34,41 @@
   "gorsel": "/v/boyama/pencere-kenari.png",
   "pdf": "/v/boyama/pencere-kenari.pdf",
   "tarih": "2026-12-15"
+ },
+ {
+  "id": "bazilika-ve-avlu",
+  "baslik": "Kilise ve avlu",
+  "sahne": "Emevî Camii’nden önce aynı yerdeki Yahya kilisesi",
+  "bolum": "İkinci Bölüm",
+  "gorsel": "/v/boyama/bazilika-ve-avlu.png",
+  "pdf": "/v/boyama/bazilika-ve-avlu.pdf",
+  "tarih": "2026-12-17"
+ },
+ {
+  "id": "medine-mescidi-650",
+  "baslik": "Taş duvarlı mescid",
+  "sahne": "Hz. Osman’ın genişlettiği Mescid-i Nebevî, yukarıdan",
+  "bolum": "Üçüncü Bölüm",
+  "gorsel": "/v/boyama/medine-mescidi-650.png",
+  "pdf": "/v/boyama/medine-mescidi-650.pdf",
+  "tarih": "2026-12-17"
+ },
+ {
+  "id": "medine-mescidi-velid",
+  "baslik": "Genişleyen mescid",
+  "sahne": "Velîd döneminde yeniden yapılan Mescid-i Nebevî, yukarıdan",
+  "bolum": "Üçüncü Bölüm",
+  "gorsel": "/v/boyama/medine-mescidi-velid.png",
+  "pdf": "/v/boyama/medine-mescidi-velid.pdf",
+  "tarih": "2026-12-17"
+ },
+ {
+  "id": "sam-tapinak-roma",
+  "baslik": "Tapınak avlusu",
+  "sahne": "Şam’daki Roma tapınağı ve avlusu, caminin yapılmasından yüzyıllar önce",
+  "bolum": "İkinci Bölüm",
+  "gorsel": "/v/boyama/sam-tapinak-roma.png",
+  "pdf": "/v/boyama/sam-tapinak-roma.pdf",
+  "tarih": "2026-12-17"
  }
 ]

@@ -13,5 +13,20 @@
   "soru": "Etkileşimli bölümleri kitabı almadan açabilir miyim?",
   "cevap": "Bazı deneyimler herkese açık tadımlık olarak sitede duruyor. Çoğu ise kitabın okurlarına ayrılmıştır ve kitaptaki karekodla açılır. Karekodu olmayan biri, kitabın belli bir sayfasının ilk kelimesini yazarak da girebilir.",
   "tarih": "2026-12-15"
+ },
+ {
+  "soru": "Kitabın sonunda sözlükçe ve kronoloji var mı?",
+  "cevap": "Evet. Romanda geçen eski ve az bilinen kelimeler kitabın sonundaki sözlükçede açıklanır. Kronoloji de ilk vahiyden Yunus Emre’ye kadar olayları sıralar ve romanın hangi bölümünün hangi yıllarda geçtiğini gösterir.\nSözlükçenin maddeleri sitedeki Kervan Defteri’nde de adım adım yayımlanıyor.",
+  "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Romandaki yolları haritada görebilir miyim?",
+  "cevap": "Evet. Kitapta her bölümün açılışında o bölümün haritası, ön kısımda da Mekke, Medine ve Şam arasındaki iki yolu birlikte gösteren genel bir harita var. Sitedeki Haritalar sayfasında aynı yerleri büyütüp sahne sahne gezebilirsiniz.",
+  "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Kitabı okumak için din ya da tarih bilgisi gerekir mi?",
+  "cevap": "Gerekmez. Kitabın başında bir kronoloji ve iki yolu gösteren genel harita, her bölümün açılışında o bölümün haritası, sonunda da 49 maddelik bir sözlükçe var. Geçen terimleri ve kişileri oradan bulabilirsiniz. Sitedeki Kervan Defteri’nde de kavramlar ve küçük tarih notları yer alıyor.",
+  "tarih": "2026-12-17"
  }
 ]
