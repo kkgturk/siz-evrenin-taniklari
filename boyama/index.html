@@ -38,8 +38,31 @@ header a.b.ana{background:var(--altin);color:#1a140c}
 #renkler i.sec{box-shadow:0 0 0 3px var(--ink)}
 #renkler input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}
 #renkler label{font-size:14px;color:var(--soft);margin-left:8px}
-#sahne{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:14px;touch-action:none}
-#kat{position:relative;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#sahne{flex:1;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:14px;touch-action:none;position:relative}
+#kat{position:relative;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);transform-origin:0 0}
+#yakin{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
+#yakin button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--kart);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#ipucu{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;color:#e9dcc3;font-size:15px;pointer-events:none;transition:opacity .6s}
+#daha{display:none}
+#atolye.kova #renkler label{display:none}
+@media(max-width:640px){
+ #arac{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;scrollbar-width:none}
+ #arac::-webkit-scrollbar{display:none}
+ #arac .ad{display:none}
+ #arac button,#arac a{font-size:15px;padding:8px 12px;flex:none}
+ #arac .ek{display:none}
+ #daha{display:inline-block}
+ #kapat{order:-1}
+ #atolye.ekacik #arac{flex-wrap:wrap}
+ #atolye.ekacik #arac .ek{display:contents}
+ #renkler{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;scrollbar-width:none}
+ #renkler::-webkit-scrollbar{display:none}
+ #renkler i{flex:none;width:34px;height:34px}
+ #renkler input[type=color]{flex:none}
+ #renkler label{flex:none}
+ #sahne{padding:8px}
+}
+@media(min-width:641px){#ipucu{display:none}}
 #kat canvas,#kat img{position:absolute;left:0;top:0;width:100%;height:100%}
 #kat img{pointer-events:none}
 </style></head><body>
@@ -54,11 +77,12 @@ header a.b.ana{background:var(--altin);color:#1a140c}
 <div id="atolye">
  <div id="arac"><span class="ad" id="ad"></span>
   <button data-a="kova" class="sec">🪣 Doldur</button><button data-a="firca">🖌 Fırça</button><button data-a="silgi">Silgi</button>
-  <button id="geri">↶ Geri</button><button id="temizle">Temizle</button>
-  <button id="kaydet">Boyadığımı indir</button><a id="bosindir" download>Boş çizimi indir</a><a id="pdf" download>Yazdırmak için PDF</a>
+  <button id="geri">↶ Geri</button><button id="kaydet">Boyadığımı indir</button>
+  <span class="ek"><button id="temizle">Temizle</button><a id="bosindir" download>Boş çizimi indir</a><a id="pdf" download>Yazdırmak için PDF</a></span>
+  <button id="daha" aria-expanded="false" aria-label="Diğer seçenekler">⋯</button>
   <button id="kapat">Kapat ✕</button></div>
  <div id="renkler"></div>
- <div id="sahne"><div id="kat"><canvas id="boya"></canvas><img id="cizgi" alt=""></div></div>
+ <div id="sahne"><div id="kat"><canvas id="boya"></canvas><img id="cizgi" alt=""></div><div id="yakin"><button id="zarti" aria-label="Yakınlaştır">+</button><button id="zeksi" aria-label="Uzaklaştır">−</button><button id="zsig" aria-label="Sığdır">⤢</button></div><p id="ipucu">İki parmakla yakınlaştırıp kaydırın</p></div>
 </div>
 
 <script>
@@ -69,8 +93,30 @@ const cv=$('#boya'),cx=cv.getContext('2d',{willReadFrequently:true});
 $('#renkler').innerHTML=RENK.map((r,i)=>`<i style="background:${r}" data-r="${r}" class="${i?'':'sec'}"></i>`).join('')+'<input type="color" id="ozel" value="#c9a46a" title="Başka bir renk"><label>Fırça <input type="range" id="kalin" min="4" max="60" value="16"></label>';
 $('#renkler').onclick=e=>{if(e.target.dataset.r){renk=e.target.dataset.r;document.querySelectorAll('#renkler i').forEach(x=>x.classList.toggle('sec',x===e.target))}};
 $('#ozel').oninput=e=>{renk=e.target.value;document.querySelectorAll('#renkler i').forEach(x=>x.classList.remove('sec'))};
-document.querySelectorAll('#arac [data-a]').forEach(b=>b.onclick=()=>{arac=b.dataset.a;document.querySelectorAll('#arac [data-a]').forEach(x=>x.classList.toggle('sec',x===b))});
-function boyut(){const s=$('#sahne');const k=Math.min((s.clientWidth-28)/W,(s.clientHeight-28)/H,1.5);$('#kat').style.width=W*k+'px';$('#kat').style.height=H*k+'px'}
+document.querySelectorAll('#arac [data-a]').forEach(b=>b.onclick=()=>{arac=b.dataset.a;$('#atolye').classList.toggle('kova',arac==='kova');document.querySelectorAll('#arac [data-a]').forEach(x=>x.classList.toggle('sec',x===b))});
+$('#atolye').classList.add('kova');
+$('#daha').onclick=()=>{const a=$('#atolye').classList.toggle('ekacik');$('#daha').setAttribute('aria-expanded',a)};
+function boyut(){const s=$('#sahne'),p=innerWidth<=640?16:28;const k=Math.min((s.clientWidth-p)/W,(s.clientHeight-p)/H,1.5);$('#kat').style.width=W*k+'px';$('#kat').style.height=H*k+'px';zSifirla()}
+// Yakınlaştırma: iki parmak, fare tekerleği ya da düğmeler
+let Z=1,TX=0,TY=0;
+function zUygula(){$('#kat').style.transform=`translate(${TX}px,${TY}px) scale(${Z})`}
+function zSifirla(){Z=1;TX=0;TY=0;zUygula()}
+function zAyar(yeni,mx,my){const r=$('#kat').getBoundingClientRect(),Lx=r.left-TX,Ly=r.top-TY;yeni=Math.max(1,Math.min(8,yeni));
+ const cxp=(mx-Lx-TX)/Z,cyp=(my-Ly-TY)/Z;Z=yeni;TX=mx-Lx-cxp*Z;TY=my-Ly-cyp*Z;if(Z===1){TX=0;TY=0}zUygula()}
+function sahneOrta(){const r=$('#sahne').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+$('#zarti').onclick=()=>zAyar(Z*1.5,...sahneOrta());$('#zeksi').onclick=()=>zAyar(Z/1.5,...sahneOrta());$('#zsig').onclick=zSifirla;
+$('#sahne').addEventListener('wheel',e=>{e.preventDefault();zAyar(Z*Math.exp(-e.deltaY/300),e.clientX,e.clientY)},{passive:false});
+const parmak=new Map();let kiskac=null;
+$('#sahne').addEventListener('pointerdown',e=>{if(e.target.closest('#yakin'))return;parmak.set(e.pointerId,[e.clientX,e.clientY]);
+ if(parmak.size===2){if(ciz){ciz=false;const g=gecmis.pop();if(g)cx.putImageData(g,0,0)}bekleyen=null;
+  const[a,b]=[...parmak.values()],r=$('#kat').getBoundingClientRect();
+  kiskac={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],z:Z,tx:TX,ty:TY,L:[r.left-TX,r.top-TY]};$('#ipucu').style.opacity=0}},true);
+addEventListener('pointermove',e=>{if(!parmak.has(e.pointerId))return;parmak.set(e.pointerId,[e.clientX,e.clientY]);
+ if(kiskac&&parmak.size===2){const[a,b]=[...parmak.values()],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=kiskac;
+  const cxp=(k.m[0]-k.L[0]-k.tx)/k.z,cyp=(k.m[1]-k.L[1]-k.ty)/k.z;Z=Math.max(1,Math.min(8,k.z*Math.hypot(a[0]-b[0],a[1]-b[1])/k.d));
+  TX=m[0]-k.L[0]-cxp*Z;TY=m[1]-k.L[1]-cyp*Z;zUygula()}},true);
+const birak=e=>{parmak.delete(e.pointerId);if(parmak.size<2)kiskac=null};
+addEventListener('pointerup',birak,true);addEventListener('pointercancel',birak,true);
 addEventListener('resize',()=>W&&boyut());
 function ac(x){
  aktif=x;$('#ad').textContent=x.baslik;$('#bosindir').href=x.gorsel;$('#pdf').href=x.pdf||x.gorsel;$('#pdf').style.display=x.pdf?'':'none';
@@ -83,7 +129,7 @@ function ac(x){
   if(kayit){const k=new Image();k.onload=()=>cx.drawImage(k,0,0);k.src=kayit}
   $('#cizgi').src=x.gorsel;boyut();
  };im.src=x.gorsel;
- $('#atolye').style.display='flex';document.body.style.overflow='hidden';
+ $('#atolye').style.display='flex';document.body.style.overflow='hidden';$('#ipucu').style.opacity=1;setTimeout(()=>$('#ipucu').style.opacity=0,4000);
 }
 function sakla(){try{localStorage.setItem('boyama-'+aktif.id,cv.toDataURL('image/jpeg',.8))}catch(e){}}
 function anlik(){gecmis.push(cx.getImageData(0,0,W,H));if(gecmis.length>15)gecmis.shift()}
@@ -103,10 +149,12 @@ function doldur(x0,y0){
 }
 function nokta(e){const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*W/r.width),Math.floor((e.clientY-r.top)*H/r.height)]}
 let ciz=false,son=null;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=nokta(e);if(x<0||y<0||x>=W||y>=H)return;
- if(arac==='kova'){doldur(x,y);return}anlik();ciz=true;son=[x,y];cv.setPointerCapture(e.pointerId);cizgi(x,y)});
-cv.addEventListener('pointermove',e=>{if(!ciz)return;const[x,y]=nokta(e);cizgi(x,y)});
-addEventListener('pointerup',()=>{if(ciz){ciz=false;sakla()}});
+let bekleyen=null;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(parmak.size>1)return;const[x,y]=nokta(e);if(x<0||y<0||x>=W||y>=H)return;
+ if(arac==='kova'){bekleyen={x,y,cx:e.clientX,cy:e.clientY,id:e.pointerId};return}anlik();ciz=true;son=[x,y];cv.setPointerCapture(e.pointerId);cizgi(x,y)});
+cv.addEventListener('pointermove',e=>{if(!ciz||parmak.size>1)return;const[x,y]=nokta(e);cizgi(x,y)});
+addEventListener('pointerup',e=>{if(ciz){ciz=false;sakla()}
+ if(bekleyen&&bekleyen.id===e.pointerId){const b=bekleyen;bekleyen=null;if(Math.hypot(e.clientX-b.cx,e.clientY-b.cy)<12)doldur(b.x,b.y)}});
 function cizgi(x,y){cx.strokeStyle=arac==='silgi'?'#fff':renk;cx.lineCap=cx.lineJoin='round';cx.lineWidth=$('#kalin').value*W/1200;cx.beginPath();cx.moveTo(son[0],son[1]);cx.lineTo(x,y);cx.stroke();son=[x,y]}
 $('#geri').onclick=()=>{const g=gecmis.pop();if(g){cx.putImageData(g,0,0);sakla()}};
 $('#temizle').onclick=()=>{anlik();cx.fillStyle='#fff';cx.fillRect(0,0,W,H);sakla()};
