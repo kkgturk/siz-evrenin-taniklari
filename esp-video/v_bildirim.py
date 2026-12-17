@@ -29,7 +29,7 @@ SC = [
 
 def overlay(fr, k, lt, t, s):
     o = s[3]; d = ImageDraw.Draw(fr, 'RGBA')
-    for i in range(40): d.rectangle((0, i * 10, W, i * 10 + 10), fill=(0, 0, 0, int(110 * (1 - i / 40))))
+    for i in range(400): d.line((0, i, W, i), fill=(0, 0, 0, int(110 * (1 - i / 400))))
     # kilit ekranı saati
     ct = o['clock']; f = sf(110)
     d.text((W / 2 - d.textlength(ct, font=f) / 2 + 3, 183), ct, font=f, fill=(0, 0, 0, 90))
