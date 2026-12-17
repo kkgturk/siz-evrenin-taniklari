@@ -189,24 +189,14 @@
    "kapak": "/v/video/reels-34-okur-kafe.jpg"
   },
   {
-   "baslik": "Akşam, torunuyla (temsilî okur)",
-   "video": "/v/video/reels-35-okur-dede.mp4",
-   "kapak": "/v/video/reels-35-okur-dede.jpg"
-  },
-  {
-   "baslik": "Sabah vapuru (temsilî okur)",
-   "video": "/v/video/reels-36-okur-vapur.mp4",
-   "kapak": "/v/video/reels-36-okur-vapur.jpg"
-  },
-  {
-   "baslik": "Evin sesleri (temsilî okur)",
-   "video": "/v/video/reels-37-okur-anne.mp4",
-   "kapak": "/v/video/reels-37-okur-anne.jpg"
-  },
-  {
    "baslik": "Kalemler yarıştı",
    "video": "/v/video/reels-33-kalemler-yaristi-t2.mp4",
    "kapak": "/v/video/reels-33-kalemler-yaristi.jpg"
+  },
+  {
+   "baslik": "Akşam, torunuyla (temsilî okur)",
+   "video": "/v/video/reels-35-okur-dede.mp4",
+   "kapak": "/v/video/reels-35-okur-dede.jpg"
   },
   {
    "baslik": "İki hediye",
@@ -214,9 +204,19 @@
    "kapak": "/v/video/reels-32-iki-hediye.jpg"
   },
   {
+   "baslik": "Sabah vapuru (temsilî okur)",
+   "video": "/v/video/reels-36-okur-vapur.mp4",
+   "kapak": "/v/video/reels-36-okur-vapur.jpg"
+  },
+  {
    "baslik": "İki vuruş dolu, bir vuruş boş",
    "video": "/v/video/reels-30-iki-vurus-t2.mp4",
    "kapak": "/v/video/reels-30-iki-vurus.jpg"
+  },
+  {
+   "baslik": "Evin sesleri (temsilî okur)",
+   "video": "/v/video/reels-37-okur-anne.mp4",
+   "kapak": "/v/video/reels-37-okur-anne.jpg"
   },
   {
    "baslik": "Bunlar hadis değil",
