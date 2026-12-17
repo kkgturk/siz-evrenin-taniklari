@@ -92,7 +92,7 @@ footer a{color:var(--tq)}
 <h1>Okur kervanı</h1>
 <figure class="gercek"><img src="../yol/img/y1-gece.jpg" alt="Gece çölünde ilerleyen bir kervan, ufukta hilal" draggable="false"></figure>
 <p class="alt dar">Bekir Şam’dan Medine’ye bir kervanla yürüdü. Bu sayfada kitabı okuyanlar aynı yolu birlikte yürüyor: okudukça adınız ilerler, kitaptaki kişilere mektup yazarsınız, altını çizdiğiniz cümleleri birbirinize gösterirsiniz.</p>
-<nav class="sekme" aria-label="Bölümler"><a href="#kervan">Kervana katıl</a><a href="#mektup">Mektuplar</a><a href="#cizgi">Altını çizdikleriniz</a><a href="#tanik">Senin tanığın kim?</a></nav>
+<nav class="sekme" aria-label="Bölümler"><a href="#kervan">Kervana katıl</a><a href="#mektup">Mektuplar</a><a href="#cizgi">Altını çizdikleriniz</a><a href="#tanik">Senin tanığın kim?</a><a href="#esya">Susan eşya söze gelsin</a></nav>
 <div class="kapali" id="kapali">Okur kervanı birkaç gün içinde yola çıkıyor. Bu arada sayfayı gezebilirsiniz; gönderdikleriniz henüz kaydedilmiyor.</div>
 
 <!-- 1. KERVAN -->
@@ -185,6 +185,26 @@ footer a{color:var(--tq)}
   <div class="arka" id="tarka" role="group" aria-label="Kartın görseli"></div>
   <div class="dugmeler"><button id="tindir">Kartı indir</button><button id="tpaylas">Paylaş</button></div>
   <p class="not">Metni beğenmezseniz düğmeye yeniden basın; kalem her seferinde biraz farklı yazar. Yapay zekâ yanılabilir; kartı paylaşmadan önce okuyun.</p>
+ </div>
+</div>
+</section>
+
+<!-- 5. EŞYA -->
+<section id="esya">
+<h2>Susan eşya söze gelsin<span class="yz">yapay zekâ</span></h2>
+<p class="alt">Kitabın adındaki fikir şudur: evren tanıktır, susar, bir gün söze gelir. Evinizde de susan tanıklar var: dedenizin tespihi, satılan evin anahtarı, annenizin dikiş makinesi. Birinin fotoğrafını çekin; eşya, üstündeki izlere bakarak elden ele nasıl geçtiğini kendi ağzından anlatsın. Fotoğraf ve yazdıklarınız kaydedilmez, yalnız kart sizin cihazınızda kalır.</p>
+<div class="tanik">
+ <div>
+  <label class="secici" id="esec"><input type="file" id="efoto" accept="image/*" aria-label="Eşyanın fotoğrafı"><span id="esecyazi">Eşyanın fotoğrafını seçin ya da çekin<br><span class="not">Yakından, tek başına, gün ışığında</span></span><img id="eonizle" alt="Seçilen eşya" hidden></label>
+  <label for="ekimin">Kimden kaldı, kimindi?</label><input type="text" id="ekimin" maxlength="120" placeholder="Örneğin: Dedemin tespihi, Erzurum’dan getirmiş">
+  <label for="enot">Eklemek istediğiniz bir şey <span class="not">(isteğe bağlı)</span></label><input type="text" id="enot" maxlength="400" placeholder="Örneğin: Ev satıldı ama anahtarı vermedik.">
+  <div class="dugmeler"><button class="ana" id="eyaz">Söze gelsin</button></div>
+  <div class="durum" id="edurum" role="status"></div>
+ </div>
+ <div>
+  <canvas class="tkc" id="ekart" width="1080" height="1350" aria-label="Eşyanın tanıklık kartı"></canvas>
+  <div class="dugmeler"><button id="eindir">Kartı indir</button><button id="epaylas">Paylaş</button></div>
+  <p class="not">Kalem yalnız fotoğrafta gördüğü izlerden ve sizin yazdıklarınızdan yola çıkar; beğenmezseniz yeniden basın. Yapay zekâ yanılabilir.</p>
  </div>
 </div>
 </section>
