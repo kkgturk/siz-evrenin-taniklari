@@ -1,0 +1,26 @@
+name = "evrenin-taniklari-okur"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Okur sunucusu kendi alt alan adında: api.evrenintaniklari.com
+routes = [{ pattern = "api.evrenintaniklari.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "evrenin-taniklari-okur"
+database_id = "BURAYA_D1_KIMLIGI"
+
+[ai]
+binding = "AI"
+
+[vars]
+IZINLI_KOKEN = "https://evrenintaniklari.com,https://www.evrenintaniklari.com,https://kkgturk.github.io"
+YZ_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+OKU_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
+YZ_GUNLUK = "300"
+OKU_GUNLUK = "150"
+
+[triggers]
+crons = ["17 3 * * *"]
+# Gizli değerler (wrangler secret put): YONETIM_ANAHTARI, TUZ
