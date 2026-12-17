@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Okur onayları · Yönetim</title>
+<link rel="stylesheet" href="../ortak/sayfa.css">
+<style>
+main{max-width:960px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:28px;margin:1.6em 0 .4em}
+.ogeler{display:grid;gap:14px}
+.oge{background:var(--kart);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.oge.cz{grid-template-columns:220px 1fr}@media(max-width:620px){.oge.cz{grid-template-columns:1fr}}
+.oge img{width:100%;border-radius:8px;cursor:zoom-in}
+.ust2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.metin{white-space:pre-line}
+.cevap{white-space:pre-line;background:#efe2c4;color:#2b2116;border-radius:8px;padding:10px 12px;font-size:16px}
+.d{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.d button{font-size:15px;padding:6px 14px}
+.d .on{background:#127a78;border-color:#127a78;color:#fff}.d .red{color:#b3412e}
+input[type=text],input[type=number]{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.say{color:var(--soft)}
+#giris{max-width:460px}
+</style></head><body>
+<nav class="ortbar"><a href="/">✦ <span>EVRENİN TANIKLARI</span></a><a href="/yonetim/">Panel</a><a href="/kervan/">Okur kervanı</a></nav>
+<main>
+<div class="ust">Yönetim</div>
+<h1>Okur onayları</h1>
+<div id="giris"><p>Yönetim anahtarını bir kez girin; bu cihaz hatırlar.</p><input type="text" id="anahtar" autocomplete="off" placeholder="Yönetim anahtarı"><div class="d" style="margin-top:10px"><button class="ana" id="gir">Gir</button></div></div>
+<div id="icerik" hidden>
+ <p class="say" id="say"></p>
+ <div class="d"><button id="yenile">Yenile</button><button id="hepsi">Bekleyenlerin hepsini onayla</button><button id="cik">Bu cihazdan çık</button></div>
+ <h2>Mektuplar</h2><div class="ogeler" id="mk"></div>
+ <h2>Altı çizili sayfalar</h2><div class="ogeler" id="cz"></div>
+ <h2>Kervandaki adlar</h2><div class="ogeler" id="yl"></div>
+</div>
+<p class="durum" id="durum"></p>
+</main>
+<script>
+(()=>{
+const API=new URLSearchParams(location.search).get('api')||'https://api.evrenintaniklari.com';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIM={tarik:'Tarık’a',mahmud:'Mahmud’a',bekir:'Bekir’e',ahmet:'Ahmet’e',ibnsihab:'İbn Şihab’a',yazarlar:'Yazarlara'};
+let A=localStorage.getItem('et-yonetim')||'';
+const tarih=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function api(y,b){const r=await fetch(API+y,{method:b?'POST':'GET',headers:{Authorization:'Bearer '+A,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});if(r.status===401)throw new Error('yetki');if(!r.ok)throw new Error('Sunucu hatası');return r};
+async function karar(tur,id,k,ek={}){await api('/yonetim/karar',{tur,id,karar:k,...ek});document.querySelector(`[data-o="${tur}-${id}"]`)?.remove();}
+let son={};
+async function yukle(){
+ $('durum').textContent='Yükleniyor…';
+ try{
+  const j=await (await api('/yonetim/bekleyen')).json();son=j;
+  $('giris').hidden=true;$('icerik').hidden=false;$('durum').textContent='';
+  $('say').textContent=`Bekleyen: ${j.mektuplar.length} mektup, ${j.cizgiler.length} fotoğraf, ${j.yolcular.length} ad. Yayında: ${j.sayilar.mektup} mektup, ${j.sayilar.cizgi} fotoğraf; kervanda ${j.sayilar.yolcu} yolcu.`;
+  $('mk').innerHTML=j.mektuplar.map(m=>`<div class="oge" data-o="mektup-${m.id}"><div class="ust2">${esc(KIM[m.kime])} · ${esc(m.ad||'adsız')}${m.sehir?', '+esc(m.sehir):''} · ${tarih(m.zaman)}${m.sayfa?' · s. '+m.sayfa:''}</div><div class="metin">${esc(m.metin)}</div>${m.cevap?`<details><summary>Bekir’in cevabı (yapay zekâ)</summary><div class="cevap">${esc(m.cevap)}</div><label class="d" style="margin-top:6px"><input type="checkbox" data-cy> Cevabı da yayımla</label></details>`:''}<div class="d"><button class="on" data-k="onay">Yayımla</button><button class="red" data-k="red">Reddet ve sil</button></div></div>`).join('')||'<p class="say">Bekleyen mektup yok.</p>';
+  $('cz').innerHTML=j.cizgiler.map(c=>`<div class="oge cz" data-o="cizgi-${c.id}"><img data-foto="${c.id}" alt="Okur fotoğrafı"><div style="display:grid;gap:8px"><div class="ust2">${esc(c.ad||'adsız')}${c.sehir?', '+esc(c.sehir):''} · ${tarih(c.zaman)}</div>${c.okunan?`<div class="say">Yapay zekânın okuduğu: “${esc(c.okunan)}”</div>`:''}<label>Cümle<input type="text" data-cumle value="${esc(c.cumle||c.okunan||'')}"></label><label>Sayfa<input type="number" data-sayfa value="${c.sayfa||''}"></label><div class="d"><button class="on" data-k="onay">Yayımla</button><button class="red" data-k="red">Reddet ve sil</button></div></div></div>`).join('')||'<p class="say">Bekleyen fotoğraf yok.</p>';
+  $('yl').innerHTML=j.yolcular.map(y=>`<div class="oge" data-o="yolcu-${esc(y.id)}"><div><b>${esc(y.ad||'')}</b>${y.sehir?' · '+esc(y.sehir):''} <span class="say">· s. ${y.sayfa}</span></div><div class="d"><button class="on" data-k="onay">Adı göster</button><button class="red" data-k="red">Adı kaldır</button></div></div>`).join('')||'<p class="say">Bekleyen ad yok.</p>';
+  for(const im of document.querySelectorAll('[data-foto]')){api('/yonetim/foto/'+im.dataset.foto).then(r=>r.blob()).then(b=>{im.src=URL.createObjectURL(b);im.onclick=()=>window.open(im.src)})}
+ }catch(e){if(e.message==='yetki'){localStorage.removeItem('et-yonetim');A='';$('giris').hidden=false;$('icerik').hidden=true;$('durum').textContent='Anahtar geçersiz.'}else $('durum').textContent=e.message}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-k]');if(!b)return;const o=b.closest('[data-o]');const [tur,...r]=o.dataset.o.split('-');const id=r.join('-');
+ const ek={};
+ if(tur==='cizgi'){ek.duzelt={cumle:o.querySelector('[data-cumle]').value,sayfa:o.querySelector('[data-sayfa]').value||null}}
+ if(tur==='mektup'){const c=o.querySelector('[data-cy]');if(c)ek.cevap_yayinla=c.checked}
+ if(b.dataset.k==='red'&&tur!=='yolcu'&&!confirm('Bu içerik kalıcı olarak silinecek. Emin misiniz?'))return;
+ b.disabled=true;try{await karar(tur,tur==='yolcu'?id:+id,b.dataset.k,ek)}catch(er){$('durum').textContent=er.message;b.disabled=false}
+});
+$('gir').onclick=()=>{A=$('anahtar').value.trim();localStorage.setItem('et-yonetim',A);yukle()};
+$('yenile').onclick=yukle;
+$('cik').onclick=()=>{localStorage.removeItem('et-yonetim');location.reload()};
+$('hepsi').onclick=async()=>{if(!confirm('Bekleyen bütün mektuplar, fotoğraflar ve adlar yayımlanacak. Emin misiniz?'))return;
+ for(const o of [...document.querySelectorAll('[data-o]')]){const btn=o.querySelector('[data-k="onay"]');btn&&btn.click();await new Promise(r=>setTimeout(r,150))}};
+if(A)yukle();
+})();
+</script>
+</body></html>

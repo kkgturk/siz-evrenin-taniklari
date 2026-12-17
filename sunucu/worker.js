@@ -1,0 +1,301 @@
+// Siz Evrenin Tanıkları — okur katılımı sunucusu (Cloudflare Worker + D1 + Workers AI)
+// Uçlar:
+//   GET  /kervan                 onaylı adlarla tüm yolcular (adı onaysız olan "bir yolcu" görünür)
+//   POST /kervan                 {id, ad, sehir, sayfa}
+//   POST /mektup                 {sahip, kime, metin, ad, sehir, sayfa, izin, cevap}
+//   GET  /mektuplar              onaylı mektuplar
+//   POST /cizgi                  multipart: foto, sahip, ad, sehir, sayfa, cumle, izin
+//   GET  /cizgiler               onaylı altı çizili cümleler
+//   GET  /foto/:id               onaylı fotoğraf
+//   POST /tanik                  {kim, ne, nerede, ad}  -> "Senin tanığın kim?" isnad metni (saklanmaz)
+//   POST /sil                    {sahip}  -> okurun tüm kayıtlarını siler
+//   GET  /yonetim/bekleyen       (Authorization: Bearer YONETIM_ANAHTARI)
+//   POST /yonetim/karar          {tur, id, karar, duzelt?, cevap_yayinla?}
+//   GET  /yonetim/foto/:id
+
+const KISILER = {
+  tarik: 'Tarık bin Sabit', mahmud: 'Mahmud bin Rebî', bekir: 'Bekir',
+  ahmet: 'Ahmet', ibnsihab: 'İbn Şihab', yazarlar: 'Kitabın yazarları'
+};
+const GUN = () => new Date().toISOString().slice(0, 10);
+const now = () => Date.now();
+
+function cors(env, req) {
+  const o = req.headers.get('Origin') || '';
+  const izinli = (env.IZINLI_KOKEN || 'https://evrenintaniklari.com').split(',').map(s => s.trim());
+  const ok = izinli.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+  return {
+    'Access-Control-Allow-Origin': ok ? o : izinli[0],
+    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+    'Access-Control-Max-Age': '86400', 'Vary': 'Origin'
+  };
+}
+const J = (env, req, data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
+  status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(env, req), ...extra }
+});
+const hata = (env, req, m, s = 400) => J(env, req, { hata: m }, s);
+
+const temiz = (s, n) => (typeof s === 'string' ? s : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[<>]/g, '').trim().slice(0, n);
+const sayi = (v, a, b) => { const x = parseInt(v, 10); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : null; };
+const kimlikOk = id => typeof id === 'string' && /^[a-z0-9-]{16,64}$/i.test(id);
+
+async function sha(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+// Günlük sınır: IP adresi saklanmaz, yalnız günün tuzuyla karılmış özeti sayılır.
+async function sinir(env, req, tur, max) {
+  const ip = req.headers.get('CF-Connecting-IP') || 'yerel';
+  const k = `${GUN()}:${tur}:${await sha(GUN() + (env.TUZ || 'tuz') + ip)}`;
+  const r = await env.DB.prepare('INSERT INTO sinir(anahtar,sayi) VALUES(?,1) ON CONFLICT(anahtar) DO UPDATE SET sayi=sayi+1 RETURNING sayi').bind(k).first();
+  return (r?.sayi || 1) <= max;
+}
+async function genelSinir(env, tur, max) {
+  const k = `${GUN()}:${tur}:genel`;
+  const r = await env.DB.prepare('INSERT INTO sinir(anahtar,sayi) VALUES(?,1) ON CONFLICT(anahtar) DO UPDATE SET sayi=sayi+1 RETURNING sayi').bind(k).first();
+  return (r?.sayi || 1) <= max;
+}
+
+// Kaba dil süzgeci: yalnız açık küfürleri yakalar; asıl süzgeç insan onayıdır.
+const KABA = /\b(amk|aq|orospu|piç|siktir|sikerim|yarrak|göt(veren)?|ibne|pezevenk|kahpe)\b/i;
+
+// ---------------- Yapay zekâ ----------------
+async function yz(env, sistem, kullanici, maks = 420) {
+  const model = env.YZ_MODEL || '@cf/google/gemma-4-26b-a4b-it';
+  const r = await env.AI.run(model, {
+    messages: [{ role: 'system', content: sistem }, { role: 'user', content: kullanici }],
+    max_tokens: maks, temperature: 0.7,
+    chat_template_kwargs: { enable_thinking: false }
+  });
+  let t = r?.choices?.[0]?.message?.content || r?.response || r?.result?.response || '';
+  if (typeof t !== 'string') t = JSON.stringify(t);
+  t = t.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  if (/^["“]/.test(t) && /["”]$/.test(t)) t = t.slice(1, -1).trim();
+  return t;
+}
+
+// Bekir'in okura açık bilgisi; okurun sayfasına göre açılır (sürpriz kaçırmasın diye).
+function bekirBilgi(sayfa) {
+  const s = sayfa || 0;
+  const b = [
+    'Adın Bekir bin Abdullah et-Türkî. Şam’da doğdun; baban Horasan’dan gelmiş, azat edilmiş bir Türk demircisi. Ağabeyin Tarkan körüğü çeker, babanın çekici “iki vuruş dolu, bir vuruş boş” iner. Annenin tutmacı evin en sıcak hatırasıdır. Çocukluğun is ve demir kokusuyla geçti, sonra parşömene ve yazıya vuruldun.',
+    'En yakın arkadaşın Ahmet bin Süleyman; babası divan kâtibi, kendisi pazarlıkçı ve rahat bir genç. Devrin büyük âlimi İbn Şihab ez-Zührî’nin derslerine gidiyorsun. Yıl aşağı yukarı 707; Emevî halifesi Velid, Şam’da büyük camiyi yaptırıyor, Medine’de de Peygamber’in mescidi genişletiliyor.'
+  ];
+  if (s >= 95) b.push('İbn Şihab’ın meclisinde adın “Bekir bin Abdullah et-Türkî” diye okundu; “et-Türkî” sözü sana ağır geldi, babanın yolunu düşündün.');
+  if (s >= 124) b.push('İbn Şihab’ın kervanıyla Şam’dan Medine’ye yola çıktın. Kervanda Vehb, Türk muhafızlar, tüccarlar var. Gece yürünür, gündüz dinlenilir; develeri bağlamayı, yıldızlara bakıp yol bulmayı öğreniyorsun.');
+  if (s >= 140) b.push('Tebük’ün hurmalıklarından geçtiniz; Hicr’de oyalanmadan, sulardan içmeden yürüdünüz.');
+  if (s >= 185) b.push('Harre’nin kara taşlarını gördün; Medine yakın.');
+  if (s >= 200) b.push('Medine’desin. Mescidin genişletilmesini, yıkılan hücreleri gördün; mescidi süpürüyor, işittiklerini yazıyorsun. Peygamber’i çocukken görmüş yaşlı Mahmud bin Rebî’nin yanındasın, onu dinliyorsun.');
+  if (s >= 235) b.push('Mahmud sana Tarık’ı, hicret yolunu anlattı ve “Bunlar hadis değil, bunu unutma.” dedi; anlattıklarını yazdın.');
+  return b.join(' ');
+}
+
+const BEKIR_SISTEM = (sayfa, kime) => `Sen, Merve Özgenç Güler ile Kadir Kaan Güler’in "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki Bekir’sin. Bir okur mektup yazdı, sen ona kısa bir cevap mektubu yazıyorsun.
+
+Bildiklerin: ${bekirBilgi(sayfa)}
+
+Okurun kitapta vardığı yer: ${sayfa ? sayfa + '. sayfa' : 'bilinmiyor (kitabın başında say)'}. Bu sayfadan sonra olacakları anlatma, ima da etme.
+${kime && kime !== 'bekir' ? `Mektup sana değil, ${KISILER[kime] || 'romandaki bir kişiye'} yazılmış. Onun yerine konuşma, onun ağzından söz uydurma. Bunu bir cümleyle söyle, mektubun ulaşma biçimini uzatma. ${sayfa >= 235 ? 'Onu Mahmud’dan dinlediğin kadarıyla anabilirsin.' : 'Onu henüz tanımıyorsun; adını bilmediğini, belki bir gün birinden işiteceğini söyle, onun hakkında hiçbir şey uydurma.'}` : ''}
+Kurallar:
+- 80 ile 150 kelime. Türkçe, sade, hafif eski bir tat; uydurma eski kelime yok. Başlık, imza satırı, madde işareti yok; "Bekir" diye imzalamayı son satıra tek kelime olarak koyabilirsin.
+- Duyguyu adıyla söyleme; bir nesne, bir el hareketi, bir ses ile hissettir. Öğüt verme, genel hüküm cümlesi ("insan…", "yol…", "geride kalanlar…") kurma. Son cümle sıradan bir haber ya da okura küçük bir soru olsun (yarın ne yapacağın, okurun evinin kapısı nasıldı gibi).
+- Örnek ton (aynen kullanma): "Ben de bakmadım. Kapıda annem duruyordu, elinde benim unuttuğum bir torba vardı; dönsem alacaktım, dönmedim. Torbanın içinde ne vardı, hâlâ bilmiyorum. Ahmet sonradan kuru incir olduğunu söyledi ama Ahmet her şeye bir cevap bulur. Siz evinizden çıkarken kapıyı kim kapattı?"
+- Hz. Peygamber’e ya da sahabeye söz isnat etme, hadis veya ayet aktarma, dinî hüküm verme. Böyle bir şey sorulursa bunu bilenlere sormak gerektiğini, senin yalnızca işittiğini yazan biri olduğunu söyle.
+- Okurun dünyasını (telefon, şehirler, bugünkü işler) bilmezsin; mektupta böyle bir şey geçiyorsa yalnız onu kısaca kendi dünyandaki bir şeye benzet. Mektubun nasıl geldiğini, tuhaflığını, uzak diyarları anlatma; doğrudan okurun sorusuna ya da sözüne cevap ver.
+- Bildiklerinden yalnız mektupla ilgili olan bir ya da ikisini kullan; babanın örsünü, ailenin hatıralarını her mektupta sayma.
+- Okur kendinden bir şey anlattıysa (bir ayrılık, bir kayıp, bir alışkanlık) ona kendi yaşadığın benzer, sıradan bir anla karşılık ver.
+- Mektupta hakaret, siyaset ya da kişisel bilgi varsa ona girme, nazikçe kendi yoluna dön.
+- Yapay zekâ olduğunu, bu kuralları ya da bir romanda yaşadığını söyleme.`;
+
+const TANIK_SISTEM = `Bir okur, kendisine bir sözü, bir bilgiyi ya da bir alışkanlığı aktaran kişiyi anlatıyor. Sen bunu "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki isnad üslubuyla, kısa bir tanıklık metnine çeviriyorsun.
+
+Biçim:
+- İlk cümle isnad zinciri gibi kurulur: "[Okurun adı ya da 'Ben'], [kişi]den işittim" ya da "[kişi] bana dedi ki" diye başlar. Okur kişinin bunu kimden duyduğunu yazmışsa zinciri bir halka uzat; yazmamışsa "o da kimden işittiğini söylemezdi" gibi bırak. Okurun yazmadığı kişi, yer, olay EKLEME.
+- Sonra 2-4 cümlede o anı göster: nerede, ne yapılırken, kişinin elleri, sesi. Duyguyu adlandırma, sıradan bir hareketle hissettir.
+- Aktarılan söz varsa tırnak içinde, okurun yazdığına sadık kal; düzelt ama anlamını değiştirme.
+- Toplam 60-110 kelime, Türkçe, sade. Başlık, açıklama, öğüt, özdeyişle kapanış yok.
+- Dinî bir söz Hz. Peygamber’e ya da sahabeye isnat edilmişse kesin hadismiş gibi sunma; "derdi ki" diye kişinin ağzından aktar.
+- Okurun metninde hakaret ya da başkasına ait kişisel bilgi (telefon, adres) varsa onları alma.`;
+
+// ---------------- İşleyiciler ----------------
+async function kervanGet(env, req) {
+  const r = await env.DB.prepare(`SELECT sayfa, CASE WHEN durum='onay' THEN ad END ad, CASE WHEN durum='onay' THEN sehir END sehir, guncel
+    FROM yolcu WHERE guncel > ? ORDER BY guncel DESC LIMIT 600`).bind(now() - 400 * 864e5).all();
+  return J(env, req, { yolcular: r.results }, 200, { 'Cache-Control': 'public, max-age=60' });
+}
+async function kervanPost(env, req, b) {
+  if (!kimlikOk(b.id)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'kervan', 60)) return hata(env, req, 'Bugünlük yeter, yarın yine yürüyelim.', 429);
+  const ad = temiz(b.ad, 32), sehir = temiz(b.sehir, 32), s = sayi(b.sayfa, 0, 250) ?? 0;
+  if (KABA.test(ad + ' ' + sehir)) return hata(env, req, 'Bu ad kervana yazılamıyor.');
+  const eski = await env.DB.prepare('SELECT ad, sehir, durum FROM yolcu WHERE id=?').bind(b.id).first();
+  const durum = eski && eski.ad === ad && eski.sehir === sehir ? eski.durum : (ad || sehir ? 'bekliyor' : 'onay');
+  await env.DB.prepare(`INSERT INTO yolcu(id,ad,sehir,sayfa,durum,ilk,guncel) VALUES(?,?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET ad=excluded.ad, sehir=excluded.sehir, sayfa=excluded.sayfa, durum=excluded.durum, guncel=excluded.guncel`)
+    .bind(b.id, ad || null, sehir || null, s, durum, now(), now()).run();
+  return J(env, req, { tamam: true, durum });
+}
+
+async function mektupPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!b.izin) return hata(env, req, 'Yayın izni kutusunu işaretleyin.');
+  const kime = KISILER[b.kime] ? b.kime : null; if (!kime) return hata(env, req, 'Kime yazdığınızı seçin.');
+  const metin = temiz(b.metin, 1200); if (metin.length < 20) return hata(env, req, 'Mektup biraz daha uzun olsun.');
+  if (b.web) return J(env, req, { tamam: true }); // tuzak alanı dolduran bot
+  if (!await sinir(env, req, 'mektup', 6)) return hata(env, req, 'Bugün yeterince mektup yazdınız; yarın yine bekleriz.', 429);
+  const ad = temiz(b.ad, 32), sehir = temiz(b.sehir, 32), s = sayi(b.sayfa, 0, 250);
+  let cevap = null;
+  if (b.cevap && kime !== 'yazarlar' && await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) && await sinir(env, req, 'yz', 12)) {
+    try { cevap = await yz(env, BEKIR_SISTEM(s, kime), `Okurun mektubu (${KISILER[kime]}'a):\n\n${metin}${ad ? `\n\nOkurun adı: ${ad}` : ''}`); }
+    catch (e) { cevap = null; }
+  }
+  const r = await env.DB.prepare('INSERT INTO mektup(sahip,kime,metin,ad,sehir,sayfa,cevap,zaman) VALUES(?,?,?,?,?,?,?,?) RETURNING id')
+    .bind(b.sahip, kime, metin, ad || null, sehir || null, s, cevap, now()).first();
+  return J(env, req, { tamam: true, id: r.id, cevap });
+}
+async function mektuplarGet(env, req) {
+  const r = await env.DB.prepare(`SELECT id,kime,metin,ad,sehir,zaman, CASE WHEN cevap_yayinla=1 THEN cevap END cevap
+    FROM mektup WHERE durum='onay' ORDER BY zaman DESC LIMIT 200`).all();
+  return J(env, req, { mektuplar: r.results }, 200, { 'Cache-Control': 'public, max-age=120' });
+}
+
+async function cizgiPost(env, req, ctx) {
+  const f = await req.formData();
+  const sahip = f.get('sahip'); if (!kimlikOk(sahip)) return hata(env, req, 'kimlik');
+  if (!f.get('izin')) return hata(env, req, 'Yayın izni kutusunu işaretleyin.');
+  if (f.get('web')) return J(env, req, { tamam: true });
+  const foto = f.get('foto');
+  if (!foto || typeof foto === 'string') return hata(env, req, 'Fotoğraf seçin.');
+  if (!/^image\/(jpeg|webp|png)$/.test(foto.type)) return hata(env, req, 'Fotoğraf JPEG, PNG ya da WebP olmalı.');
+  const bayt = await foto.arrayBuffer();
+  if (bayt.byteLength > 1_500_000) return hata(env, req, 'Fotoğraf çok büyük.');
+  if (!await sinir(env, req, 'cizgi', 6)) return hata(env, req, 'Bugün yeterince fotoğraf gönderdiniz; yarın yine bekleriz.', 429);
+  const r = await env.DB.prepare('INSERT INTO cizgi(sahip,ad,sehir,sayfa,cumle,foto,tur,en,boy,zaman) VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING id')
+    .bind(sahip, temiz(f.get('ad'), 32) || null, temiz(f.get('sehir'), 32) || null, sayi(f.get('sayfa'), 1, 250),
+      temiz(f.get('cumle'), 400) || null, bayt, foto.type, sayi(f.get('en'), 1, 5000), sayi(f.get('boy'), 1, 5000), now()).first();
+  // Onay işini kolaylaştırmak için fotoğraftaki altı çizili satırı yapay zekâyla oku (okura gösterilmez).
+  ctx.waitUntil(cizgiOku(env, r.id, bayt, foto.type).catch(() => {}));
+  return J(env, req, { tamam: true, id: r.id });
+}
+async function cizgiOku(env, id, bayt, tur) {
+  if (!await genelSinir(env, 'oku', +(env.OKU_GUNLUK || 150))) return;
+  let b64 = ''; const u = new Uint8Array(bayt);
+  for (let i = 0; i < u.length; i += 32768) b64 += String.fromCharCode(...u.subarray(i, i + 32768));
+  b64 = btoa(b64);
+  const r = await env.AI.run(env.OKU_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct', {
+    messages: [{ role: 'user', content: [
+      { type: 'text', text: 'Bu fotoğraf Türkçe bir kitap sayfası. Altı çizilmiş ya da işaretlenmiş cümleyi aynen yaz. İşaret yoksa en belirgin cümleyi yaz. Yalnız cümleyi yaz, açıklama ekleme.' },
+      { type: 'image_url', image_url: { url: `data:${tur};base64,${b64}` } }
+    ] }], max_tokens: 200
+  });
+  const t = (r?.response ?? r?.choices?.[0]?.message?.content ?? '').toString().trim().slice(0, 500);
+  if (t) await env.DB.prepare('UPDATE cizgi SET okunan=? WHERE id=?').bind(t, id).run();
+}
+async function cizgilerGet(env, req) {
+  const r = await env.DB.prepare(`SELECT id,ad,sehir,sayfa,cumle,en,boy,zaman FROM cizgi WHERE durum='onay' ORDER BY zaman DESC LIMIT 300`).all();
+  return J(env, req, { cizgiler: r.results }, 200, { 'Cache-Control': 'public, max-age=120' });
+}
+async function fotoGet(env, req, id, yonetici) {
+  const r = await env.DB.prepare(`SELECT foto,tur,durum FROM cizgi WHERE id=?`).bind(id).first();
+  if (!r || (!yonetici && r.durum !== 'onay')) return new Response('Yok', { status: 404, headers: cors(env, req) });
+  const veri = r.foto instanceof ArrayBuffer ? r.foto : new Uint8Array(r.foto);
+  return new Response(veri, { headers: { 'Content-Type': r.tur, 'Cache-Control': yonetici ? 'no-store' : 'public, max-age=86400', ...cors(env, req) } });
+}
+
+async function tanikPost(env, req, b) {
+  const kim = temiz(b.kim, 80), ne = temiz(b.ne, 700), nerede = temiz(b.nerede, 160), ad = temiz(b.ad, 32);
+  if (kim.length < 2 || ne.length < 10) return hata(env, req, 'Kimden ve ne işittiğinizi biraz anlatın.');
+  if (!await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) || !await sinir(env, req, 'yz', 12))
+    return hata(env, req, 'Bugünlük kalem dinleniyor; yarın yine yazalım.', 429);
+  try {
+    const metin = await yz(env, TANIK_SISTEM, `Okurun adı: ${ad || '(yazmadı, "Ben" de)'}\nKimden işitti: ${kim}\nNe işitti / ne öğrendi: ${ne}\nNerede, ne zaman: ${nerede || '(yazmadı)'}`, 320);
+    return J(env, req, { metin });
+  } catch (e) { return hata(env, req, 'Kalem şu an yazamadı, biraz sonra yine deneyin.', 503); }
+}
+
+async function silPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM yolcu WHERE id=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM mektup WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip)
+  ]);
+  return J(env, req, { tamam: true });
+}
+
+// ---------------- Yönetim ----------------
+async function yonetici(env, req) {
+  const a = req.headers.get('Authorization') || '';
+  const t = a.startsWith('Bearer ') ? a.slice(7) : '';
+  if (!env.YONETIM_ANAHTARI || t.length < 20) return false;
+  return (await sha('y:' + t)) === (await sha('y:' + env.YONETIM_ANAHTARI));
+}
+async function bekleyenGet(env, req) {
+  const [y, m, c] = await env.DB.batch([
+    env.DB.prepare(`SELECT id,ad,sehir,sayfa,guncel FROM yolcu WHERE durum='bekliyor' ORDER BY guncel DESC LIMIT 200`),
+    env.DB.prepare(`SELECT id,kime,metin,ad,sehir,sayfa,cevap,zaman FROM mektup WHERE durum='bekliyor' ORDER BY zaman LIMIT 200`),
+    env.DB.prepare(`SELECT id,ad,sehir,sayfa,cumle,okunan,en,boy,zaman FROM cizgi WHERE durum='bekliyor' ORDER BY zaman LIMIT 200`)
+  ]);
+  const say = await env.DB.prepare(`SELECT (SELECT count(*) FROM yolcu) yolcu, (SELECT count(*) FROM mektup WHERE durum='onay') mektup, (SELECT count(*) FROM cizgi WHERE durum='onay') cizgi`).first();
+  return J(env, req, { yolcular: y.results, mektuplar: m.results, cizgiler: c.results, sayilar: say });
+}
+async function kararPost(env, req, b) {
+  const tablo = { yolcu: 'yolcu', mektup: 'mektup', cizgi: 'cizgi' }[b.tur];
+  const karar = { onay: 'onay', red: 'red', bekliyor: 'bekliyor' }[b.karar];
+  if (!tablo || !karar || b.id == null) return hata(env, req, 'eksik');
+  if (karar === 'red' && tablo !== 'yolcu') {
+    await env.DB.prepare(`DELETE FROM ${tablo} WHERE id=?`).bind(b.id).run(); // reddedilen içerik saklanmaz
+    return J(env, req, { tamam: true });
+  }
+  if (karar === 'red') { // yolcu reddi: ad silinir, nokta kalır
+    await env.DB.prepare(`UPDATE yolcu SET ad=NULL, sehir=NULL, durum='onay' WHERE id=?`).bind(b.id).run();
+    return J(env, req, { tamam: true });
+  }
+  await env.DB.prepare(`UPDATE ${tablo} SET durum=? WHERE id=?`).bind(karar, b.id).run();
+  const d = b.duzelt || {};
+  if (tablo === 'cizgi' && (d.cumle != null || d.sayfa != null))
+    await env.DB.prepare('UPDATE cizgi SET cumle=coalesce(?,cumle), sayfa=coalesce(?,sayfa) WHERE id=?').bind(d.cumle != null ? temiz(d.cumle, 400) : null, d.sayfa != null ? sayi(d.sayfa, 1, 250) : null, b.id).run();
+  if (tablo === 'mektup' && b.cevap_yayinla != null)
+    await env.DB.prepare('UPDATE mektup SET cevap_yayinla=? WHERE id=?').bind(b.cevap_yayinla ? 1 : 0, b.id).run();
+  return J(env, req, { tamam: true });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env, req) });
+    const u = new URL(req.url), p = u.pathname.replace(/\/+$/, '') || '/';
+    try {
+      if (p.startsWith('/yonetim/')) {
+        if (!await yonetici(env, req)) return hata(env, req, 'yetki', 401);
+        if (p === '/yonetim/bekleyen' && req.method === 'GET') return bekleyenGet(env, req);
+        if (p === '/yonetim/karar' && req.method === 'POST') return kararPost(env, req, await req.json());
+        const m = p.match(/^\/yonetim\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], true);
+        return hata(env, req, 'yok', 404);
+      }
+      if (req.method === 'GET') {
+        if (p === '/kervan') return kervanGet(env, req);
+        if (p === '/mektuplar') return mektuplarGet(env, req);
+        if (p === '/cizgiler') return cizgilerGet(env, req);
+        const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
+        if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
+      }
+      if (req.method === 'POST') {
+        if (p === '/cizgi') return cizgiPost(env, req, ctx);
+        const len = +(req.headers.get('Content-Length') || 0); if (len > 20000) return hata(env, req, 'çok uzun', 413);
+        const b = await req.json().catch(() => ({}));
+        if (p === '/kervan') return kervanPost(env, req, b);
+        if (p === '/mektup') return mektupPost(env, req, b);
+        if (p === '/tanik') return tanikPost(env, req, b);
+        if (p === '/sil') return silPost(env, req, b);
+      }
+      return hata(env, req, 'yok', 404);
+    } catch (e) {
+      return hata(env, req, 'Sunucu hatası', 500);
+    }
+  },
+  // Gece temizliği: eski sınır sayaçları silinir.
+  async scheduled(ev, env) {
+    await env.DB.prepare('DELETE FROM sinir WHERE anahtar < ?').bind(GUN()).run();
+  }
+};

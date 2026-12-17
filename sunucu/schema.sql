@@ -1,0 +1,34 @@
+-- Okur katılımı veritabanı (Cloudflare D1)
+CREATE TABLE IF NOT EXISTS yolcu (
+  id TEXT PRIMARY KEY,          -- okurun cihazında üretilen rastgele kimlik
+  ad TEXT, sehir TEXT,
+  sayfa INTEGER NOT NULL DEFAULT 0,
+  durum TEXT NOT NULL DEFAULT 'bekliyor',  -- bekliyor | onay | red  (yalnız adın görünmesi için)
+  ilk INTEGER NOT NULL, guncel INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS yolcu_guncel ON yolcu(guncel);
+
+CREATE TABLE IF NOT EXISTS mektup (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sahip TEXT NOT NULL, kime TEXT NOT NULL, metin TEXT NOT NULL,
+  ad TEXT, sehir TEXT, sayfa INTEGER,
+  cevap TEXT,                    -- Bekir'in (yapay zekâ) cevabı, okura gösterilen
+  cevap_yayinla INTEGER NOT NULL DEFAULT 0,
+  durum TEXT NOT NULL DEFAULT 'bekliyor',
+  zaman INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mektup_durum ON mektup(durum, zaman);
+
+CREATE TABLE IF NOT EXISTS cizgi (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sahip TEXT NOT NULL,
+  ad TEXT, sehir TEXT, sayfa INTEGER, cumle TEXT, okunan TEXT,
+  foto BLOB NOT NULL, tur TEXT NOT NULL DEFAULT 'image/jpeg', en INTEGER, boy INTEGER,
+  durum TEXT NOT NULL DEFAULT 'bekliyor',
+  zaman INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cizgi_durum ON cizgi(durum, zaman);
+
+CREATE TABLE IF NOT EXISTS sinir (
+  anahtar TEXT PRIMARY KEY, sayi INTEGER NOT NULL
+);
