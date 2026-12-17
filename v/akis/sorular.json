@@ -28,5 +28,20 @@
   "soru": "Kitabı okumak için din ya da tarih bilgisi gerekir mi?",
   "cevap": "Gerekmez. Kitabın başında bir kronoloji ve iki yolu gösteren genel harita, her bölümün açılışında o bölümün haritası, sonunda da 49 maddelik bir sözlükçe var. Geçen terimleri ve kişileri oradan bulabilirsiniz. Sitedeki Kervan Defteri’nde de kavramlar ve küçük tarih notları yer alıyor.",
   "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Kitap kaç bölümden oluşuyor?",
+  "cevap": "Roman üç bölümdür: hicret yolunda Tarık, Şam’dan Medine’ye giden kervanda Bekir ve Medine’de yaşlı Mahmud. Her bölüm Yunus Emre’den bir şiirle açılır. Kitap ayrıca yirmi iki okuma bölümüne ayrılmıştır; her birinin başındaki karekod o sayfaların fon müziğini açar.",
+  "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Boyama sayfalarını telefonda da boyayabilir miyim?",
+  "cevap": "Evet. Çizimi açtıktan sonra parmağınızla dokunduğunuz alan seçtiğiniz renkle dolar. Küçük yerler için iki parmakla yakınlaştırıp kaydırabilir ya da köşedeki + düğmesini kullanabilirsiniz. Boyadığınız resmi “Boyadığımı indir” ile telefonunuza kaydedebilirsiniz.",
+  "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Sitedeki görseller kitapta da var mı?",
+  "cevap": "Bir kısmı. Kitabın içinde ince çizgili, tek renk çizimler ve haritalar var; boyama sayfalarındaki karakalemler de bu çizimlerden alındı. Sitedeki fotoğraf gibi görseller ve karekodla açılan etkileşimli sahneler ise yalnız sitede.",
+  "tarih": "2026-12-17"
  }
 ]
