@@ -1,1 +1,107 @@
-[]
+[
+ {
+  "sira": 1,
+  "baslik": "Bu roman kendöz tekniğiyle yazıldı. Peki kendöz nedir?",
+  "ozet": "Romanın anlatısını taşıyan bilinç: kendine de tanık olan, ama her şeyi bilmeyen.",
+  "govde": [
+   "Siz Evrenin Tanıkları Susarsınız Söze, yazarlarının “kendöz” adını verdiği bir anlatı tekniğiyle yazıldı. Ad Yunus Emre’den ilham alınarak konuldu. Yunus’un “Bir ben vardır bende, benden içeru” dizesi İkinci Bölüm’ün başında durur ve kendözün ne olduğunu en kısa yoldan söyler: insanın içinde, kendisine bakan bir ikinci bakış vardır.",
+   "Kendöz, olayları yaşayan kişinin bilincidir; ama bu bilinç yalnız dışarıya bakmaz. Yürürken, dinlerken, bir söze karşılık verirken kendine de tanıklık eder. Bir yandan çevresindeki dünyayı dikkatle inceler: kervanın sırasını, bir kuyunun suyunu, bir kapının nereye baktığını. Bir yandan da o dünyanın içindeki kendini görür ve kendine soru sorar.",
+   "Bu bakışın bir sınırı vardır. Kendöz hakikatin sahibi değildir. Gördüğünü söyler, görmediğini bilmiyormuş gibi yapmaz. Eksiğinin farkındadır ve ancak tanıklığı ölçüsünce konuşur.",
+   "Romanı okurken anlatının neden bazen bir sahnenin ortasında durup kahramanın içine döndüğünü, neden bazı soruların cevapsız kaldığını bu teknik açıklar. Anlatan ses okura bir hüküm vermez; ona tanık olduğu kadarını verir."
+  ],
+  "id": "bu-roman-kendoz-teknigiyle-yazildi-peki-kendoz-ned",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 2,
+  "baslik": "Kendöz ne değildir?",
+  "ozet": "Her şeyi bilen anlatıcıdan ve bilinç akışından farkı.",
+  "govde": [
+   "Klasik romanda sık görülen anlatıcı her şeyi bilir: kahramanların aklından geçeni, yarın olacağı, perde arkasında konuşulanı. Kendöz böyle bir anlatıcı değildir. Bir odaya girmeden içeride ne konuşulduğunu bilmez, bir insanın niyetini yüzünden okuyabildiği kadar okur.",
+   "Bilinç akışı tekniği ise düşünceleri olduğu gibi, düzensiz ve kesintisiz aktarır. Roman yer yer bu teknikten yararlanır; ama kendöz akışa kapılıp gitmez. Düşüncenin ortasında durur, kendine bakar, “öyle mi gerçekten?” diye sorar.",
+   "Kısacası kendöz ne yukarıdan bakan bir gözdür ne de kendini kaybeden bir iç sestir. İnsanın kendi hayatına tanıklık ederken hem içeride hem biraz dışarıda durabildiği o ince yerdir."
+  ],
+  "id": "kendoz-ne-degildir",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 3,
+  "baslik": "Romanda kendöz nerede görünür?",
+  "ozet": "Bekir’in seyreden gözü, Mahmud’un düzelttiği anlatı, Tarık’ın değişen niyeti.",
+  "govde": [
+   "En açık örnek İkinci Bölüm’de, deve üstünde yorgun düşen Bekir’dedir. Bekir içinde bir yere çekilir ve oradan kendine bakar: “Gören kimdi, görülen kimdi, tanımlayamazdı.” Romanın kendöze en yakın tarifi biraz sonra gelir: “İçinde biri vardı, hep olmuştu, onu seyreden ve ona sorular sorduran.” Bu göz Bekir’e niyetinin gerçekten sağlam olup olmadığını, yoksa öyle dediği için mi öyle sandığını sorar.",
+   "Üçüncü Bölüm’de yaşlı Mahmud, Bekir’e Tarık’ın hikâyesini anlatırken durup kendini düzeltir: “Bunu Tarık bana anlatmadı, ben uydurdum herhalde. Sil onu.” Anlatıcı, anlattığının ne kadarına tanık olduğunu tartar. Kendözün ölçüsü budur.",
+   "Birinci Bölüm’de Tarık’ın hicreti sevdiği kadına kavuşma umuduyla başlar. Yol boyunca bu niyet tartılır, yer değiştirir. Sonunda Resulullah “Muradına erdin mi?” diye sorduğunda Tarık’ın cevabı yolun kendisini anlatır: “Size kavuştum ya Resulullah.”"
+  ],
+  "id": "romanda-kendoz-nerede-gorunur",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 4,
+  "baslik": "Üç bölüm, üç ses",
+  "ozet": "Menkıbe sesiyle başlayan, tartışarak ilerleyen, yine menkıbeye dönen bir roman.",
+  "govde": [
+   "Romanın üç bölümü aynı sesle anlatılmaz. Birinci Bölüm, “Hurma Ağacının Muhaciri bana dedi ki:” satırıyla açılır. Bu, bir rivayetin ilk halkasıdır: Tarık’ın hikâyesini yıllar sonra yaşlı Mahmud anlatmaktadır. Bölümün sesi bu yüzden bilerek menkıbevîdir; geçmişi, onu sevgiyle hatırlayan birinin ağzından duyarız.",
+   "İkinci Bölüm Emevî Şam’ında geçer ve sesi değişir. Daha çözümleyici, daha tartışmacıdır. Hadislerin yazıya geçirilmesi, isnadın kurulması, iktidarın söze karışması konuşulur; Bekir her şeyi sorgular, kendini de.",
+   "Üçüncü Bölüm Medine’dedir ve menkıbe sesi geri döner, ama bu kez sonuna kadar bilerek. Mahmud’un “Bunlar hadis değil” uyarısı, Birinci Bölüm’de okunanın ne olduğunu da geriye doğru söyler. Üç ses aynı soruya üç yerden bakar: insan hakikatin sahibi değilse, ona nasıl tanıklık eder?"
+  ],
+  "id": "uc-bolum-uc-ses",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 5,
+  "baslik": "Tanıklığı ölçüsünce konuşmak",
+  "ozet": "Delil diye kullanılmayan parşömen ve susmanın sorumluluğu.",
+  "govde": [
+   "Birinci Bölüm’de yolcular çölde ölmüş bir tabirciye rastlar. Yanında, kendi eliyle yazdığı bir parşömen vardır ve orada Resulullah’ın adı geçer. Yolcular bu parşömeni kimseye delil diye götürmez; tabirciyle birlikte gömerler. Abdurrahman’ın sözü kısadır: “Resulullah’ın adını yazmış, ben onu burada bırakamam.”",
+   "Bu sahne kendözün ahlakını gösterir. Şahit, söylediğini başkasının tasdikine dayandırmaz. Gördüğüne tanıklık eder, görmediğini başkasının kâğıdından ödünç almaz.",
+   "Romanın adı da buradan gelir. “Susarsınız” kelimesi iki anlama açıktır: söze susamak ve söz karşısında susmak. Kendöz bu ikisinin arasında durur. Konuşması gerektiği kadar konuşur, bilmediği yerde susar; roman susmayı da bir sorumluluk sayar."
+  ],
+  "id": "tanikligi-olcusunce-konusmak",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 6,
+  "baslik": "Romanın yedi kelimesi",
+  "ozet": "Ben, kendöz, tanıklık, söz, niyet, aşk, susmak.",
+  "govde": [
+   "Ben. Romanın her kahramanı kendi adıyla, kökeniyle, diliyle yüzleşir. Bekir’in adındaki “et-Türkî” bu yüzleşmenin işaretidir.",
+   "Kendöz. İnsanın içindeki seyreden göz; kendine de tanıklık eden, ama her şeyi bilmeyen bilinç.",
+   "Tanıklık. Gördüğünü söylemek ve söylediğinin hesabını vermek. Roman, tanıklığın kuşaktan kuşağa nasıl el değiştirdiğini anlatır.",
+   "Söz. Resulullah’ın ağzından çıkan, sonra deftere geçen, isnada bağlanan söz. Üçüncü Bölüm’de bir cümle bunu özetler: söz kalacak, söyleyiş gidecekti.",
+   "Niyet. “Ameller niyete göredir” hadisi romanın merkezindedir; ama açıklanmaz, kahramanların yolunda tartılır.",
+   "Aşk. Tarık’ı yola çıkaran ilk sebep. Kişisel bir özlem olarak başlar, yol boyunca genişler.",
+   "Susmak. Söz karşısında susmak da, bilmediği yerde susmak da romanın sorumluluk saydığı bir haldir."
+  ],
+  "id": "romanin-yedi-kelimesi",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 7,
+  "baslik": "Bu roman nasıl yazıldı? İnsan eli ve yapay zekâ",
+  "ozet": "Romanın neden insan eliyle yazıldığı ve yapay zekânın nerede yardım ettiği.",
+  "govde": [
+   "Siz Evrenin Tanıkları Susarsınız Söze iki yazarın elinden çıktı: Merve Özgenç Güler ve Kadir Kaan Güler. İkisinin birlikte yazmasının nedeni de romanın yöntemiyle ilgilidir; metin hem çözümleyici bir akla hem duyguyu taşıyan bir dile ihtiyaç duyuyordu.",
+   "Romanın insan eliyle yazılması bir tercih değil, yöntemin gereğiydi. Kendöz bir tanıklık bilincidir ve tanıklık, bir şeyi yaşamış, görmüş, onun ağırlığını taşımış birini ister. Niyetini tartan, sözünden dönemeyen, susması gereken yerde susan bir bilinci ancak bunları kendi hayatında bilen biri yazabilir.",
+   "Roman yazarların elinden çıktı. Yapay zekâdan yaratıcı editörlük, redaksiyon, sınama okumaları ve bu sitenin hazırlanmasında yararlanıldı. Sınama okumalarında metin, farklı okur profillerinin gözünden okunup tarih, dil ve tutarlılık bakımından denetlendi."
+  ],
+  "id": "bu-roman-nasil-yazildi-i-nsan-eli-ve-yapay-zeka",
+  "tarih": "2026-12-17"
+ },
+ {
+  "sira": 8,
+  "baslik": "Romanda kullanılan teknikler",
+  "ozet": "Kendözün yanında romanı kuran öbür yollar.",
+  "govde": [
+   "Kendöz. Romanın taşıyıcı tekniği: kendine de tanıklık eden ama her şeyi bilmeyen anlatı bilinci.",
+   "Yer yer bilinç akışı. Özellikle Bekir’in yorgun ve yalnız anlarında düşünceler kesintisiz akar; kendöz bu akışı bir yerde durdurup soru sorar.",
+   "İsnad biçimi. Birinci Bölüm bir rivayet gibi açılır: “Hurma Ağacının Muhaciri bana dedi ki:”. Romanın kendisi de bir tanıklık zinciri gibi kurulmuştur: Tarık, Mahmud, Bekir ve okur.",
+   "Menkıbevî ses ile çözümleyici sesin bir arada kullanılması. Birinci ve Üçüncü Bölüm geleneksel menkıbe anlatımına yaslanır, İkinci Bölüm tartışır.",
+   "Duyguyu adlandırmamak. Romanda kahramanların ne hissettiği çoğu zaman söylenmez; yaptıkları sıradan işlerden sezilir.",
+   "Geri dönmeyen tanıklar. Yolda karşılaşılan kişilerin çoğu bir daha görünmez. Bu bir yol hikâyesinin doğasıdır: tanık bir kez görür ve geçer.",
+   "Yunus Emre epigrafları. Her bölüm Yunus Emre’nin bir şiiriyle açılır; şiir, bölümün düşünce damarını önceden haber verir."
+  ],
+  "id": "romanda-kullanilan-teknikler",
+  "tarih": "2026-12-17"
+ }
+]
