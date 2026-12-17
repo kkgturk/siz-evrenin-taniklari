@@ -79,6 +79,22 @@
    "acik": false
   },
   {
+   "ad": "Şam’ın öbür yüzleri",
+   "sayfa": "s. 65–116",
+   "metin": "Ambarlar, mermer sofa, Süryani kâtibin avlusu, Rum ustalar, Guta bahçeleri; Şam’ın üç bin yıllık katmanları.",
+   "gorsel": "/v/dn/dimask.webp",
+   "adres": "/dimask/",
+   "acik": false
+  },
+  {
+   "ad": "Medine’nin çağları",
+   "sayfa": "s. 45–223",
+   "metin": "622’nin Yesrib’inden 707’nin şantiyesine; harre, Seniyyetü’l-Vedâ, damlar, ilim halkaları.",
+   "gorsel": "/v/dn/medine.webp",
+   "adres": "/medine/",
+   "acik": false
+  },
+  {
    "ad": "Devenin sırtında",
    "sayfa": "s. 124",
    "metin": "Bekir’in devesinden kervanla Medine’ye: gece yürüyüşü, şafak, vaha, Uhud.",
@@ -378,6 +394,9 @@
   {
    "gorsel": "/v/kart/c25.webp",
    "metin": "Direkleri hurma kütüklerindendi. Tavanı da hurma dallarıyla örtülüydü. — Mahmud · Üçüncü Bölüm"
+  },
+  {
+   "gorsel": "/v/kart/c26.webp"
   }
  ],
  "basin": [
@@ -479,6 +498,11 @@
    "yayin": "2026-12-22T19:00:00+03:00"
   },
   {
+   "baslik": "Bir karekod, beş kapı",
+   "id": "x3Qvw-rrvK0",
+   "yayin": "2026-12-22T19:00:00+03:00"
+  },
+  {
    "baslik": "Bu kadar küçük müydü?",
    "id": "nP5AIHLHi2A",
    "yayin": "2026-12-23T10:00:00+03:00"
@@ -494,6 +518,11 @@
    "yayin": "2026-12-24T19:00:00+03:00"
   },
   {
+   "baslik": "Etkileşimli roman ne demek?",
+   "id": "bxkhTg8bxUI",
+   "yayin": "2026-12-24T19:00:00+03:00"
+  },
+  {
    "baslik": "Bunlar hadis değil",
    "id": "uUwNALS7GjA",
    "yayin": "2026-12-25T10:00:00+03:00"
@@ -506,6 +535,11 @@
   {
    "baslik": "Tef",
    "id": "b-TGhv1U2LA",
+   "yayin": "2026-12-26T19:00:00+03:00"
+  },
+  {
+   "baslik": "Bir cümle, bir sahne",
+   "id": "Lnor6_Go_TM",
    "yayin": "2026-12-26T19:00:00+03:00"
   },
   {

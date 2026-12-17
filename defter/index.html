@@ -69,7 +69,7 @@ footer{padding:50px 0 40px;text-align:center;font-size:15px;color:var(--soft)}
  <h1>Romanın dünyasından<br>her gün bir sayfa</h1>
  <p class="alt">Kitapta geçen kavramlar, yolun kıyısında kalmış küçük tarih olayları, sözlükçe ve okurların sorduklarıyla romanın çevresinde büyüyen bir defter.</p>
  <nav class="sek">
-  <a href="#kavramlar">Kavramlar</a><a href="#olaylar">Tarihten küçük olaylar</a><a href="#yazilar">Yazılar</a><a href="#sozluk">Sözlükçe</a><a href="#sorular">Okur soruları</a><a href="#basin">Basın metinleri</a>
+  <a href="#yontem" id="yontem-a" style="display:none">Yöntem: Kendöz</a><a href="#kavramlar">Kavramlar</a><a href="#olaylar">Tarihten küçük olaylar</a><a href="#yazilar">Yazılar</a><a href="#sozluk">Sözlükçe</a><a href="#sorular">Okur soruları</a><a href="#basin">Basın metinleri</a>
  </nav>
  <div class="gun" id="gunun-cumlesi">
   <div class="ust">Günün cümlesi</div>
@@ -80,6 +80,9 @@ footer{padding:50px 0 40px;text-align:center;font-size:15px;color:var(--soft)}
 </div>
 
 <main class="ic">
+<section id="yontem" style="display:none"><div class="ust">Yöntem</div><h2 class="b">Kendöz: romanın yöntemi</h2>
+<p class="aciklama">Roman kendöz tekniğiyle yazıldı. Kendöz nedir, romanda nerede görünür, roman nasıl yazıldı?</p><div class="izgara" id="ml"></div></section>
+
 <section id="kavramlar"><div class="ust">Kavramlar</div><h2 class="b">Romanın taşıdığı kelimeler</h2>
 <p class="aciklama">İsnaddan varraka, romanın yükünü çeken kavramlar; ne demek oldukları ve kitapta nerede karşınıza çıktıkları.</p><div class="izgara" id="kl"></div></section>
 
@@ -115,10 +118,10 @@ function kartlar(el,liste,on,ust){
  el.innerHTML=sirala(liste).map(x=>`<a class="kart" href="#${on}-${esc(x.id)}" style="text-decoration:none;color:inherit">${yeniMi(x.tarih)?'<span class="yeni">YENİ</span>':''}<span class="ust">${esc(ust(x))}</span><b>${esc(x.ad||x.baslik)}</b><span>${esc(x.kisa||x.ozet||'')}</span></a>`).join('');
 }
 function ac(){
- const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(k|o|y)-(.+)$/);
+ const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(k|o|y|m)-(.+)$/);
  if(!m){$('#oku').style.display='none';document.body.style.overflow='';return}
- const liste={k:DATA.kavramlar,o:DATA.olaylar,y:DATA.yazilar}[m[1]]||[];const x=liste.find(z=>z.id===m[2]);if(!x)return;
- const ust={k:'Kavram',o:'Tarihten küçük olaylar'+(x.yil?' · '+x.yil:''),y:'Yazı'}[m[1]];
+ const liste={k:DATA.kavramlar,o:DATA.olaylar,y:DATA.yazilar,m:DATA.yontem}[m[1]]||[];const x=liste.find(z=>z.id===m[2]);if(!x)return;
+ const ust={m:'Yöntem · Kendöz',k:'Kavram',o:'Tarihten küçük olaylar'+(x.yil?' · '+x.yil:''),y:'Yazı'}[m[1]];
  $('#okuic').innerHTML=`<div class="ust">${esc(ust)}</div><h1>${esc(x.ad||x.baslik)}</h1>`+(x.govde||[]).map(p=>`<p>${esc(p)}</p>`).join('')+
   (x.romanda?`<div class="romanda">${esc(x.romanda)}</div><div class="not">${esc(x.romanda_yer||'')}</div>`:'')+
   (x.kaynak?`<p class="not">Kaynak: ${esc(x.kaynak)}</p>`:'')+`<p class="not"><a href="#" id="pay">Bu sayfayı paylaş</a></p>`;
@@ -129,7 +132,8 @@ function ac(){
 function paylas(metin,url){if(navigator.share)navigator.share({title:'Siz Evrenin Tanıkları',text:metin,url}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(metin+' '+url).then(()=>alert('Bağlantı kopyalandı.'))}
 $('#oku').onclick=e=>{if(e.target.id==='oku'||e.target.classList.contains('kapat')){history.pushState('',document.title,location.pathname+location.search);ac();document.title='Kervan Defteri · Siz Evrenin Tanıkları Susarsınız Söze'}};
 addEventListener('hashchange',ac);
-Promise.all(['cumleler','kavramlar','olaylar','yazilar','sozluk','sorular','basin'].map(f=>al(f).then(d=>DATA[f]=d))).then(()=>{
+Promise.all(['cumleler','kavramlar','olaylar','yazilar','sozluk','sorular','basin','yontem'].map(f=>al(f).then(d=>DATA[f]=d))).then(()=>{
+ if(DATA.yontem&&DATA.yontem.length){$('#yontem').style.display='';$('#yontem-a').style.display='';const y=DATA.yontem.slice().sort((a,b)=>(a.sira||0)-(b.sira||0));$('#ml').innerHTML=y.map(x=>`<a class="kart" href="#m-${esc(x.id)}" style="text-decoration:none;color:inherit"><span class="ust">Yöntem</span><b>${esc(x.baslik)}</b><span>${esc(x.ozet||'')}</span></a>`).join('')}
  const c=DATA.cumleler.slice().sort((a,b)=>String(a.tarih||'').localeCompare(String(b.tarih||'')));let i=c.length?gunNo%c.length:0;
  const goster=()=>{if(!c.length){$('#gunun-cumlesi').style.display='none';return}const x=c[(i%c.length+c.length)%c.length];$('#gc').textContent='“'+x.metin+'”';$('#gck').textContent=[x.kim,x.bolum].filter(Boolean).join(' · ')};
  goster();$('#gco').onclick=()=>{i--;goster()};$('#gcs').onclick=()=>{i++;goster()};$('#gcp').onclick=()=>paylas('“'+c[(i%c.length+c.length)%c.length].metin+'” Siz Evrenin Tanıkları Susarsınız Söze','https://evrenintaniklari.com/defter/');
@@ -146,5 +150,5 @@ Promise.all(['cumleler','kavramlar','olaylar','yazilar','sozluk','sorular','basi
 });
 </script>
 <script src="/ortak/istek.js" defer></script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "144d869ca12d4742aac785ed397fc990"}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
 </body></html>

@@ -12,7 +12,8 @@ addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=inne
 const loader=new THREE.TextureLoader();const mesh=[];
 function yuz(tex){const asp=tex.image.width/tex.image.height;const h=RAD*ARC/asp;const g=new THREE.CylinderGeometry(RAD,RAD,h,96,1,true,Math.PI-ARC/2,ARC);
  const me=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide}));me.scale.x=-1;me.userData.h=h;me.visible=false;return me}
-SAHNE.forEach((s,i)=>loader.load(s.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();mesh[i]=yuz(t);S.add(mesh[i]);if(i===0)basla()}));
+const _h=decodeURIComponent(location.hash.slice(1)),_b=Math.max(0,SAHNE.findIndex(s=>s.id&&s.id===_h));
+SAHNE.forEach((s,i)=>loader.load(s.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();mesh[i]=yuz(t);S.add(mesh[i]);if(i===_b)basla()}));
 // toz/zerre
 const TN=400,tp=new Float32Array(TN*3);for(let i=0;i<TN;i++){tp[i*3]=(Math.random()-.5)*8;tp[i*3+1]=(Math.random()-.5)*4;tp[i*3+2]=-Math.random()*8}
 const tozG=new THREE.BufferGeometry();tozG.setAttribute('position',new THREE.BufferAttribute(tp,3));
@@ -43,13 +44,13 @@ let zam=[];function git(i){if(!mesh[i]){setTimeout(()=>git(i),300);return}
  zam.forEach(clearTimeout);zam=[];$('son').style.display='none';
  perde.style.opacity=cur<0?0:.9;
  zam.push(setTimeout(()=>{mesh.forEach((m,k)=>{if(m)m.visible=k===i});cur=i;yol=0;yaw=0;pitch=0;
-  perde.style.opacity=0;$('yer').textContent=(C.altbaslik||'')+SAHNE[i].yer;
+  perde.style.opacity=0;$('yer').textContent=(SAHNE[i].cag?SAHNE[i].cag+' · ':(C.altbaslik||''))+SAHNE[i].yer;
   [...nk.children].forEach((d,k)=>d.classList.toggle('on',k===i));
   soz.style.opacity=0;zam.push(setTimeout(()=>{$('sozq').textContent=SAHNE[i].soz;$('sozk').textContent=SAHNE[i].k+' · s. '+SAHNE[i].s;soz.style.opacity=1},1800));
   zam.push(setTimeout(()=>{if(cur===i)soz.style.opacity=0},SURE*1000-4500));
   if(ses)ses.sahne(SAHNE[i].ses);
   toz.material.opacity=SAHNE[i].toz??.35},cur<0?0:1300))}
-function basla(){$('yuk').style.opacity=0;setTimeout(()=>$('yuk').remove(),1000);git(0);setTimeout(()=>ip.style.opacity=0,7000);requestAnimationFrame(tick)}
+function basla(){$('yuk').style.opacity=0;setTimeout(()=>$('yuk').remove(),1000);const h=decodeURIComponent(location.hash.slice(1));const b0=Math.max(0,SAHNE.findIndex(s=>s.id&&s.id===h));git(b0);setTimeout(()=>ip.style.opacity=0,7000);requestAnimationFrame(tick)}
 $('bastan').onclick=()=>git(0);
 let last=performance.now(),sonAdim=0;
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;

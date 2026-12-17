@@ -137,5 +137,72 @@
   "kaynak": "TDV İslâm Ansiklopedisi, “Rüya” ve “İbn Sîrîn” maddeleri.",
   "id": "tabirci",
   "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Ezber",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Hadisin ilk taşıyıcısı kâğıt değil, hafızaydı. Bir hadis isnadıyla birlikte ezberlenirdi.",
+  "govde": [
+   "Hicretin ilk yüzyılında hadisler büyük ölçüde ezberden aktarılırdı. Yazı bilinmiyor değildi; bazı sahabe ve tâbiîler kendileri için notlar tutuyordu. Ama bir hadisi bilmek, onu bir hocadan işitmek ve aynen tekrar edebilmek demekti.",
+   "Ezberlenen yalnız sözün kendisi değildi. Talebe, hadisi kimin kimden duyduğunu da sırasıyla ezberlerdi. Bu sıra, yani isnad, sözün nereden geldiğini gösteren tek belgeydi. İsnadı eksik ya da karışık bir söz şüpheyle karşılanırdı.",
+   "Romanda İbn Şihab, Bekir’e yola çıkmadan önce bir hadis verir ve onu isnadıyla ezberlemesini ister. Bekir’in yol boyunca taşıdığı yükün bir kısmı bu ezberdir."
+  ],
+  "alinti": "Ezberle, isnadıyla ezberle.",
+  "kaynak": "Roman, İkinci Bölüm; M. Mustafa el-A’zamî, Studies in Early Hadith Literature.",
+  "id": "ezber",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Mihrap",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Camide kıbleyi gösteren girinti. İlk mescitlerde yoktu.",
+  "govde": [
+   "Hz. Peygamber zamanında Medine’deki mescitte oyulmuş bir mihrap bulunmazdı. Kıble yönü duvarla, açık alanda kılınan namazlarda ise imamın önüne dikilen bir harbe ile belirtilirdi.",
+   "Kaynakların çoğu, Mescid-i Nebevî’ye ilk oyuk mihrabın h. 88–91 yıllarındaki yeniden yapımda, Ömer b. Abdülazîz’in valiliği sırasında eklendiğini yazar. Aynı yıllarda Emevî camilerinde mihrap yaygınlaştı; sonraki yüzyıllarda caminin en süslü yeri oldu.",
+   "Romanda Şam’da inşaatı süren camide henüz oyulmuş bir mihrap yoktur; imamın önüne kısa saplı bir harbe saplanmıştır."
+  ],
+  "alinti": "İmamın duracağı yerde oyulmuş bir mihrap yoktu; kıble duvarı bile henüz tamamlanmamıştı.",
+  "kaynak": "Semhûdî, Vefâü’l-vefâ; TDV İslâm Ansiklopedisi, “Mihrap” maddesi.",
+  "id": "mihrap",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Kaylule",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Öğle sıcağında kısa uyku. Sıcak ülkelerde günün düzenini belirleyen bir alışkanlık.",
+  "govde": [
+   "Kaylule, öğle vaktinin en sıcak saatlerinde, çoğu zaman öğle namazından önce ya da sonra yapılan kısa uykudur. Arabistan’da ve Şam’da yaz günlerinde öğle saatlerinde iş yavaşlar, çarşı tenhalaşır, ev halkı serin bir odaya çekilirdi.",
+   "Hadis kaynaklarında Hz. Peygamber’in ve ashabın kaylule yaptığına dair rivayetler vardır; Medine’de Cuma günleri kaylulenin namazdan sonraya bırakıldığı da aktarılır. Gece ibadeti ya da gece yolculuğu yapanlar için öğle uykusu günün bir parçasıydı.",
+   "Romanda Şam’da bir öğle sofrasından sonra ev halkı kaylule uykusuna çekilir; kervan yolunda ise öğle sıcağı yürüyüşün duraklarını belirler."
+  ],
+  "kaynak": "Buhârî, Sahîh, Cum’a 40; TDV İslâm Ansiklopedisi, “Kaylûle” maddesi.",
+  "id": "kaylule",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Hidâ",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Devecilerin develeri yürütmek için söylediği ritmik ezgi.",
+  "govde": [
+   "Hidâ, deve yürüyüşünün adımına uyan kısa ve tekrarlı bir ezgidir. Deveciler uzun yollarda bu ezgiyi söyler, develerin adımı ezgiye göre açılır ya da sıklaşırdı. Arap şiirinin en eski vezinlerinden recezin hidâdan doğduğu söylenir.",
+   "Hadis kaynaklarında Hz. Peygamber’in yolculuklarında hidâ söylendiğine dair rivayetler vardır. Enes b. Mâlik’in aktardığına göre deveci Enceşe’nin güzel sesiyle söylediği hidâ develeri hızlandırınca Hz. Peygamber “Yavaş ol Enceşe, kristallere dikkat et” demiş, develerin üstündeki kadınları kastetmişti.",
+   "Romanda kervanın gece yürüyüşü sessizdir; konuşan olmaz. Sabah olunca katarlardan yükselen sesler yolun ritmini yeniden kurar."
+  ],
+  "kaynak": "Buhârî, Sahîh, Edeb 90–95; TDV İslâm Ansiklopedisi, “Hidâ” maddesi.",
+  "id": "hida",
+  "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Maksûre",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Camide halifenin ya da valinin namaz kıldığı, kafesle ayrılmış bölme.",
+  "govde": [
+   "Maksûre, büyük camilerde kıble duvarının önünde, minberin yanında ahşap ya da taş kafesle çevrilen bölmedir. Hükümdar ya da vali namazı burada kılar, cemaat onu kafesin aralıklarından görür.",
+   "Kaynaklar ilk maksûreyi Hz. Osman’a ya da Muâviye’ye bağlar. Yaygın rivayete göre h. 40’ta Muâviye’ye sabah namazında suikast girişiminde bulunulup yaralanmasından sonra camide bu bölme yaptırılmış, sonraki halifeler ve valiler de bu âdeti sürdürmüştür.",
+   "Romanda Bekir, Emevî Camii’ndeki Cuma’da halifeyi ancak kafesin ardından, parça parça görür. Aynı sabah aynı avluda imamın önünde yalnızca kıbleyi gösteren bir harbe vardır; öğleye doğru imam kafesin ardına geçmiştir."
+  ],
+  "kaynak": "Belâzürî, Ensâbü’l-eşrâf; İbn Haldûn, Mukaddime; TDV İslâm Ansiklopedisi, “Maksûre” maddesi.",
+  "id": "maksure",
+  "tarih": "2026-12-17"
  }
 ]
