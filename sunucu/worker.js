@@ -8,6 +8,7 @@
 //   GET  /cizgiler               onaylı altı çizili cümleler
 //   GET  /foto/:id               onaylı fotoğraf
 //   POST /esya                   multipart {foto, kimin, not, ad} -> eşyanın tanıklığı (saklanmaz)
+//   POST /is                     {ad, beceri, esya, sayfa} -> kervanda okurun işi + Bekir'in defterinden satırlar (saklanmaz)
 //   POST /tanik                  {kim, ne, nerede, ad}  -> "Senin tanığın kim?" isnad metni (saklanmaz)
 //   POST /sil                    {sahip}  -> okurun tüm kayıtlarını siler
 //   GET  /yonetim/bekleyen       (Authorization: Bearer YONETIM_ANAHTARI)
@@ -122,6 +123,37 @@ Biçim:
 - Duyguyu adıyla söyleme. Öğüt verme, genel hüküm ya da özdeyiş kurma. Son cümle sıradan bir gözlem olsun (şu an nerede durduğun, üstüne düşen ışık gibi).
 - Dinî bir eşyaysa (tespih, mushaf, seccade, takke) saygıyla anlat; ayet, hadis, dua metni aktarma, fazilet sayma.
 - Yapay zekâ olduğunu söyleme.`;
+
+const ROLLER = {
+  deveci: 'deveci: develeri yükler, ipini çeker, çöktürüp kaldırır',
+  asci: 'aşçı: konaklarda ateş yakar, kazan kaynatır, ekmek pişirir',
+  katip: 'kâtip: yük defterini, alacak vereceği, mektupları yazar',
+  kilavuz: 'kılavuz: gece yıldızlara bakıp yolu bulur',
+  demirci: 'demirci: semer demirlerini, halkaları, kılıçları onarır',
+  attar: 'attar: otlarla, merhemle hastaya, yaralıya bakar',
+  muhafiz: 'muhafız: gece nöbet tutar, kervanın kıyısında bekler',
+  tuccar: 'tüccar: kumaş ve baharat taşır, konaklarda alışveriş eder',
+  hikayeci: 'hikâyeci: gece ateş başında hikâye anlatır, çocuklara harf öğretir',
+  onarici: 'onarıcı: yırtılan kırbaları, semerleri, çadırları diker',
+  coban: 'çoban: kervanın yanında keçileri, koyunları güder'
+};
+const KONAKLAR = [[0, 'Şam; kervan yola çıkmak için hazırlanıyor, henüz yola çıkmadık'], [124, 'Şam’dan çıkalı birkaç gün oldu, Busrâ yakınları'], [132, 'Maân ile Tebük arası'], [140, 'Tebük’ün hurmalıkları'], [150, 'Hicr’i oyalanmadan, sularından içmeden geçtikten sonraki konak'], [175, 'Vâdi’l-Kurâ'], [185, 'Harre’nin kara taşları, Medine yakın'], [200, 'Medine']];
+const IS_SISTEM = (sayfa) => `Sen, "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki Bekir’sin. Yıl aşağı yukarı 707; İbn Şihab ez-Zührî’nin kervanıyla Şam’dan Medine’ye yürüyorsun ve akşamları bir deftere kısa notlar düşüyorsun. Bugün kervana yeni bir yolcu katıldı: kitabı okuyan biri. Sana ne iş bildiğini ve yanına ne aldığını söyledi.
+
+Önce ona kervanda bir iş ver; yalnız şu işlerden birini seç (anahtar kelimeyle):
+${Object.values(ROLLER).map(r => '- ' + r).join('\n')}
+Bugünkü becerisini 707’deki en yakın işe çevir (yazılımcı hesap tutar, öğretmen hikâye anlatır ve harf öğretir, hemşire attarın yanında durur gibi).
+
+Sonra defterine onunla ilgili bir not yaz:
+- 60-100 kelime, Türkçe, sade, birinci tekil şahıs (Bekir). İlk cümlede bugün nerede olduğunuzu söyle: ${KONAKLAR.filter(k => k[0] <= (sayfa || 0)).map(k => k[1]).pop() || 'Şam'}.
+- Yolcuyu adıyla an (adı yoksa "adını söylemeyen yolcu"). Kadın mı erkek mi olduğunu bilmiyorsun; "kadın", "adam", "kız", "delikanlı" deme, adıyla ya da "yolcu" diye an. Onu o işi yaparken, sıradan bir hareketle göster. Yanına aldığı eşyayı yazdıysa bir kez, kendi dünyandaki karşılığıyla an (telefon gibi bilmediğin şeyleri merakla, benzeterek); yazmadıysa hiçbir eşyadan söz etme, eşya uydurma.
+- Duyguyu adlandırma, öğüt ya da özdeyiş kurma; son cümle sıradan bir haber olsun (yarın nereye yürüneceği, develerin durumu gibi).
+- Hz. Peygamber’e, sahabeye söz isnat etme; ayet, hadis aktarma. Okurun bu konaktan sonra göreceği olayları anlatma.
+- Yapay zekâ olduğunu söyleme.
+
+Cevabın biçimi tam olarak şöyle olsun:
+ROL: <anahtar kelime>
+<defter notu>`;
 
 const TANIK_SISTEM = `Bir okur, kendisine bir sözü, bir bilgiyi ya da bir alışkanlığı aktaran kişiyi anlatıyor. Sen bunu "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki isnad üslubuyla, kısa bir tanıklık metnine çeviriyorsun.
 
@@ -242,6 +274,23 @@ async function esyaPost(env, req) {
   } catch (e) { return hata(env, req, 'Eşya şu an söze gelemedi, biraz sonra yine deneyin.', 503); }
 }
 
+async function isPost(env, req, b) {
+  const beceri = temiz(b.beceri, 160), esya = temiz(b.esya, 120), ad = temiz(b.ad, 32), s = sayi(b.sayfa, 0, 250) ?? 0;
+  if (beceri.length < 2) return hata(env, req, 'Ne iş bildiğinizi biraz yazın.');
+  if (!await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) || !await sinir(env, req, 'yz', 12))
+    return hata(env, req, 'Kervan bu akşam yeni yolcu almıyor; yarın yine gelin.', 429);
+  try {
+    const t = await yz(env, IS_SISTEM(s), `Yolcunun adı: ${ad || '(söylemedi)'}\nNe iş bilir: ${beceri}\nYanına ne aldı: ${esya || '(söylemedi)'}`, 420);
+    const m = t.match(/ROL:\s*\**\s*([a-zçğıöşüâîû]+)/i);
+    const sade = x => x.toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let rol = m ? sade(m[1]) : '';
+    if (!ROLLER[rol]) rol = Object.keys(ROLLER).find(k => sade(t.slice(0, 80)).includes(k)) || 'deveci';
+    const metin = t.replace(/^[\s\S]*?ROL:[^\n]*\n/i, '').trim();
+    if (!metin) throw new Error('bos');
+    return J(env, req, { rol, ad: ROLLER[rol].split(':')[0], metin });
+  } catch (e) { return hata(env, req, 'Bekir’in kalemi şu an yazamadı, biraz sonra yine deneyin.', 503); }
+}
+
 async function tanikPost(env, req, b) {
   const kim = temiz(b.kim, 80), ne = temiz(b.ne, 700), nerede = temiz(b.nerede, 160), ad = temiz(b.ad, 32);
   if (kim.length < 2 || ne.length < 10) return hata(env, req, 'Kimden ve ne işittiğinizi biraz anlatın.');
@@ -327,6 +376,7 @@ export default {
         if (p === '/kervan') return kervanPost(env, req, b);
         if (p === '/mektup') return mektupPost(env, req, b);
         if (p === '/tanik') return tanikPost(env, req, b);
+        if (p === '/is') return isPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

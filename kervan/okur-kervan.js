@@ -292,6 +292,46 @@ $('tpaylas').onclick = async () => {
   else $('tindir').click();
 };
 
+// ------------------------------------------------ 1b. KERVANDA İŞİN
+let isSonuc = null;
+async function isCiz() {
+  await document.fonts.load('italic 500 40px "Cormorant Garamond"'); await document.fonts.load('400 22px Cinzel'); await document.fonts.load('600 52px "Cormorant Garamond"');
+  const c = $('ikart'), x = c.getContext('2d'), W = 1080, H = 1350;
+  x.fillStyle = '#efe2c4'; x.fillRect(0, 0, W, H);
+  const im = await resimAl('img/rol-' + (isSonuc ? isSonuc.rol : 'deveci') + '.webp').catch(() => null);
+  if (im) { kapla(x, im, 0, 0, W, 620); const g = x.createLinearGradient(0, 420, 0, 630); g.addColorStop(0, 'rgba(239,226,196,0)'); g.addColorStop(1, 'rgba(239,226,196,1)'); x.fillStyle = g; x.fillRect(0, 420, W, 212); }
+  x.textAlign = 'center'; x.fillStyle = '#7a6446'; x.font = '22px Cinzel'; x.fillText('707 · ŞAM–MEDİNE KERVANI', W / 2, 668);
+  x.fillStyle = '#2b2116'; x.font = '600 52px "Cormorant Garamond"';
+  const bas = isSonuc ? ((isSonuc.kim ? isSonuc.kim + ', ' : '') + isSonuc.ad.toLocaleUpperCase('tr').slice(0, 1) + isSonuc.ad.slice(1)) : 'Kervanda senin işin';
+  x.fillText(bas, W / 2, 730);
+  x.fillStyle = '#7a6446'; x.font = '20px Cinzel'; x.fillText('BEKİR’İN DEFTERİNDEN', W / 2, 778);
+  const metin = isSonuc ? isSonuc.metin : 'Solda ne iş bildiğinizi, yanınıza ne alacağınızı yazın; Bekir akşam sizi defterine yazsın.';
+  let fs = 38, sat;
+  do { x.font = `italic 500 ${fs}px "Cormorant Garamond"`; sat = metin.split('\n').flatMap(p => p.trim() ? satirla(x, p.trim(), 920) : ['']); fs -= 2; } while (sat.length * fs * 1.34 > 470 && fs > 24);
+  fs += 2; x.fillStyle = '#2b2116'; const lh = fs * 1.34; let y = 830 + Math.max(0, (470 - sat.length * lh) / 2);
+  sat.forEach(s => { x.fillText(s, W / 2, y); y += s ? lh : lh * .5; });
+  x.strokeStyle = '#b39a72'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(420, 1290); x.lineTo(660, 1290); x.stroke();
+  x.fillStyle = '#7a6446'; x.font = '20px Cinzel'; x.fillText('SİZ EVRENİN TANIKLARI SUSARSINIZ SÖZE', W / 2, 1322);
+}
+isCiz();
+$('iad').value = ben.ad || '';
+$('iyaz').onclick = async () => {
+  const beceri = $('ibeceri').value.trim();
+  if (beceri.length < 2) return durum($('idurum'), 'Ne iş bildiğinizi biraz yazın.', 'h');
+  $('iyaz').disabled = true; durum($('idurum'), 'Bekir defterini açıyor…');
+  try {
+    const j = await api('/is', { ad: $('iad').value.trim(), beceri, esya: $('iesya').value.trim(), sayfa: ben.sayfa || 0 });
+    isSonuc = { ...j, kim: $('iad').value.trim() }; await isCiz(); durum($('idurum'), 'Kervana katıldınız.', 'i');
+  } catch (e) { durum($('idurum'), e.message, 'h'); }
+  $('iyaz').disabled = false;
+};
+$('iindir').onclick = () => { const a = document.createElement('a'); a.download = 'kervanda-isim.jpg'; a.href = $('ikart').toDataURL('image/jpeg', .92); a.click(); };
+$('ipaylas').onclick = async () => {
+  const b = await new Promise(r => $('ikart').toBlob(r, 'image/jpeg', .92)), f = new File([b], 'kervanda-isim.jpg', { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: 'Kervanda benim işim · evrenintaniklari.com' }); } catch (e) {} }
+  else $('iindir').click();
+};
+
 // ------------------------------------------------ 5. EŞYA
 let esyaBlob = null, esyaResim = null, esyaMetin = '';
 async function esyaCiz() {
