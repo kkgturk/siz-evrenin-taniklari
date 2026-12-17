@@ -32,3 +32,15 @@ CREATE INDEX IF NOT EXISTS cizgi_durum ON cizgi(durum, zaman);
 CREATE TABLE IF NOT EXISTS sinir (
   anahtar TEXT PRIMARY KEY, sayi INTEGER NOT NULL
 );
+
+-- "Sen ne gördün?": okurun metafizik düğüm sahnelerine yorumu (yayımlanmaz, yalnız yazarlar okur)
+CREATE TABLE IF NOT EXISTS gorus (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sahip TEXT NOT NULL,
+  sahne TEXT NOT NULL,
+  metin TEXT NOT NULL,
+  ad TEXT,
+  durum TEXT NOT NULL DEFAULT 'yeni',
+  zaman INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS gorus_sahne ON gorus(sahne, zaman);

@@ -31,6 +31,7 @@ input[type=text],input[type=number]{font:inherit;font-size:16px;padding:6px 10px
  <h2>Mektuplar</h2><div class="ogeler" id="mk"></div>
  <h2>Altı çizili sayfalar</h2><div class="ogeler" id="cz"></div>
  <h2>Kervandaki adlar</h2><div class="ogeler" id="yl"></div>
+ <h2>Sen ne gördün? · okurların yorumları</h2><p class="say">Yayımlanmaz. Her sahnede okurların ne gördüğünü yapay zekâyla özetleyebilirsiniz.</p><div class="ogeler" id="gr"></div>
 </div>
 <p class="durum" id="durum"></p>
 </main>
@@ -43,6 +44,19 @@ let A=localStorage.getItem('et-yonetim')||'';
 const tarih=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 async function api(y,b){const r=await fetch(API+y,{method:b?'POST':'GET',headers:{Authorization:'Bearer '+A,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});if(r.status===401)throw new Error('yetki');if(!r.ok)throw new Error('Sunucu hatası');return r};
 async function karar(tur,id,k,ek={}){await api('/yonetim/karar',{tur,id,karar:k,...ek});document.querySelector(`[data-o="${tur}-${id}"]`)?.remove();}
+
+const SAHNE={tabirci:['s. 38','Rüya tabircisinin çadırında sen ne gördün? Bu sahne sana neyi anlattı?'],goz:['s. 157','Bekir’in içindeki “seyreden göz” sence kim, ya da ne?'],sahit:['s. 183','Rüyadaki adam Bekir’e “Şahit misin?” diye soruyor. Bekir neye şahit olabilir?'],gomme:['s. 187','Bekir parşömeni okumadan toprağa gömdü. Sence neden?'],hal:['s. 232','Mahmud için geriye kalan, gözde tükenmeyen bir hâl. Bu sana ne söylüyor?'],hadis:['s. 240','Mahmud neden “Bunlar hadis değil, bunu unutma” dedi?']};
+async function gorusYukle(){
+ try{const j=await (await api('/yonetim/gorus')).json();
+  $('gr').innerHTML=Object.entries(SAHNE).map(([k,[sf,soru]])=>{const g=j.gorusler.filter(x=>x.sahne===k);
+   return `<div class="oge"><div class="ust2">${sf} · ${g.length} yorum${g.filter(x=>x.durum==='yeni').length?' · '+g.filter(x=>x.durum==='yeni').length+' yeni':''}</div><b>${esc(soru)}</b>
+   <details><summary>Yorumları göster</summary>${g.map(x=>`<p class="metin" style="border-left:3px solid var(--line);padding-left:10px">${esc(x.metin)}<br><span class="say">${esc(x.ad||'adsız')} · ${tarih(x.zaman)}</span></p>`).join('')||'<p class="say">Henüz yok.</p>'}</details>
+   <div class="d"><button data-ozet="${k}" ${g.length?'':'disabled'}>Okurlar ne görmüş? Özetle</button></div><div class="cevap" data-oz="${k}" hidden></div></div>`}).join('');
+ }catch(e){$('gr').innerHTML='<p class="say">Yorumlar yüklenemedi.</p>'}
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ozet]');if(!b)return;const k=b.dataset.ozet,o=document.querySelector(`[data-oz="${k}"]`);
+ b.disabled=true;o.hidden=false;o.textContent='Özetleniyor…';
+ try{const j=await (await api('/yonetim/gorus-ozet',{sahne:k,soru:SAHNE[k][1]})).json();o.textContent=j.ozet}catch(er){o.textContent=er.message}b.disabled=false});
 let son={};
 async function yukle(){
  $('durum').textContent='Yükleniyor…';
@@ -53,6 +67,7 @@ async function yukle(){
   $('mk').innerHTML=j.mektuplar.map(m=>`<div class="oge" data-o="mektup-${m.id}"><div class="ust2">${esc(KIM[m.kime])} · ${esc(m.ad||'adsız')}${m.sehir?', '+esc(m.sehir):''} · ${tarih(m.zaman)}${m.sayfa?' · s. '+m.sayfa:''}</div><div class="metin">${esc(m.metin)}</div>${m.cevap?`<details><summary>Bekir’in cevabı (yapay zekâ)</summary><div class="cevap">${esc(m.cevap)}</div><label class="d" style="margin-top:6px"><input type="checkbox" data-cy> Cevabı da yayımla</label></details>`:''}<div class="d"><button class="on" data-k="onay">Yayımla</button><button class="red" data-k="red">Reddet ve sil</button></div></div>`).join('')||'<p class="say">Bekleyen mektup yok.</p>';
   $('cz').innerHTML=j.cizgiler.map(c=>`<div class="oge cz" data-o="cizgi-${c.id}"><img data-foto="${c.id}" alt="Okur fotoğrafı"><div style="display:grid;gap:8px"><div class="ust2">${esc(c.ad||'adsız')}${c.sehir?', '+esc(c.sehir):''} · ${tarih(c.zaman)}</div>${c.okunan?`<div class="say">Yapay zekânın okuduğu: “${esc(c.okunan)}”</div>`:''}<label>Cümle<input type="text" data-cumle value="${esc(c.cumle||c.okunan||'')}"></label><label>Sayfa<input type="number" data-sayfa value="${c.sayfa||''}"></label><div class="d"><button class="on" data-k="onay">Yayımla</button><button class="red" data-k="red">Reddet ve sil</button></div></div></div>`).join('')||'<p class="say">Bekleyen fotoğraf yok.</p>';
   $('yl').innerHTML=j.yolcular.map(y=>`<div class="oge" data-o="yolcu-${esc(y.id)}"><div><b>${esc(y.ad||'')}</b>${y.sehir?' · '+esc(y.sehir):''} <span class="say">· s. ${y.sayfa}</span></div><div class="d"><button class="on" data-k="onay">Adı göster</button><button class="red" data-k="red">Adı kaldır</button></div></div>`).join('')||'<p class="say">Bekleyen ad yok.</p>';
+  gorusYukle();
   for(const im of document.querySelectorAll('[data-foto]')){api('/yonetim/foto/'+im.dataset.foto).then(r=>r.blob()).then(b=>{im.src=URL.createObjectURL(b);im.onclick=()=>window.open(im.src)})}
  }catch(e){if(e.message==='yetki'){localStorage.removeItem('et-yonetim');A='';$('giris').hidden=false;$('icerik').hidden=true;$('durum').textContent='Anahtar geçersiz.'}else $('durum').textContent=e.message}
 }

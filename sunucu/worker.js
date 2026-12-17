@@ -9,6 +9,7 @@
 //   GET  /foto/:id               onaylı fotoğraf
 //   POST /esya                   multipart {foto, kimin, not, ad} -> eşyanın tanıklığı (saklanmaz)
 //   POST /is                     {ad, beceri, esya, sayfa} -> kervanda okurun işi + Bekir'in defterinden satırlar (saklanmaz)
+//   POST /gorus                  {sahip, sahne, metin, ad} -> okurun yorumu saklanır (yayımlanmaz), yazar notu döner
 //   POST /tanik                  {kim, ne, nerede, ad}  -> "Senin tanığın kim?" isnad metni (saklanmaz)
 //   POST /sil                    {sahip}  -> okurun tüm kayıtlarını siler
 //   GET  /yonetim/bekleyen       (Authorization: Bearer YONETIM_ANAHTARI)
@@ -155,6 +156,20 @@ Cevabın biçimi tam olarak şöyle olsun:
 ROL: <anahtar kelime>
 <defter notu>`;
 
+// "Sen ne gördün?" sahneleri. Not: yazarların onayladığı kısa not; onaylanmamışsa null.
+const SAHNELER = {
+  tabirci: { s: 38, not: null },
+  goz: { s: 157, not: null },
+  sahit: { s: 183, not: null },
+  gomme: { s: 187, not: null },
+  hal: { s: 232, not: null },
+  hadis: { s: 240, not: null }
+};
+const OZET_SISTEM = `Bir romanın yazarlarına yardım ediyorsun. Aşağıda okurların romandaki bir sahneye dair tek bir soruya verdikleri cevaplar var, ardından yazarların o sahnede kurduğu düşünce. Türkçe, kısa ve dürüst bir özet yaz:
+- Okurların kaçta kaçı yazarların düşüncesine yakın bir şey görmüş (yaklaşık), kaçı başka bir yorum getirmiş, kaçı sahneyi kaçırmış görünüyor.
+- Okurların öne çıkan 2-4 farklı okuma biçimini birer cümleyle anlat; ilginç olanlardan birer kısa alıntı yap (tırnak içinde, okurun yazdığı gibi).
+- Yazarlara yorum ya da tavsiye verme, övme; yalnız ne görüldüğünü anlat. En fazla 180 kelime.`;
+
 const TANIK_SISTEM = `Bir okur, kendisine bir sözü, bir bilgiyi ya da bir alışkanlığı aktaran kişiyi anlatıyor. Sen bunu "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki isnad üslubuyla, kısa bir tanıklık metnine çeviriyorsun.
 
 Biçim:
@@ -291,6 +306,30 @@ async function isPost(env, req, b) {
   } catch (e) { return hata(env, req, 'Bekir’in kalemi şu an yazamadı, biraz sonra yine deneyin.', 503); }
 }
 
+async function gorusPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  const sahne = SAHNELER[b.sahne] ? b.sahne : null, metin = temiz(b.metin, 1500), ad = temiz(b.ad, 32);
+  if (!sahne) return hata(env, req, 'sahne');
+  if (metin.length < 15) return hata(env, req, 'Ne gördüğünüzü birkaç cümleyle yazın.');
+  if (!await sinir(env, req, 'gorus', 20)) return hata(env, req, 'Bugünlük yeter; yarın yine yazın.', 429);
+  const eski = await env.DB.prepare('SELECT id FROM gorus WHERE sahip=? AND sahne=?').bind(b.sahip, sahne).first();
+  if (eski) await env.DB.prepare('UPDATE gorus SET metin=?, ad=?, durum=\'yeni\', zaman=? WHERE id=?').bind(metin, ad || null, now(), eski.id).run();
+  else await env.DB.prepare('INSERT INTO gorus(sahip,sahne,metin,ad,zaman) VALUES(?,?,?,?,?)').bind(b.sahip, sahne, metin, ad || null, now()).run();
+  return J(env, req, { tamam: true, not: SAHNELER[sahne].not });
+}
+async function gorusListe(env, req) {
+  const r = await env.DB.prepare(`SELECT id,sahne,metin,ad,durum,zaman FROM gorus ORDER BY zaman DESC LIMIT 500`).all();
+  return J(env, req, { gorusler: r.results });
+}
+async function gorusOzet(env, req, b) {
+  const sahne = SAHNELER[b.sahne] ? b.sahne : null; if (!sahne) return hata(env, req, 'sahne');
+  const r = await env.DB.prepare(`SELECT metin FROM gorus WHERE sahne=? ORDER BY zaman DESC LIMIT 120`).bind(sahne).all();
+  if (!r.results.length) return J(env, req, { ozet: 'Bu sahneye henüz yorum gelmedi.' });
+  const tez = temiz(b.tez, 1200) || SAHNELER[sahne].not || '(yazarlar düşüncelerini yazmadı)';
+  const t = await yz(env, OZET_SISTEM, `Soru: ${temiz(b.soru, 300)}\n\nOkur cevapları (${r.results.length}):\n${r.results.map((x, i) => (i + 1) + '. ' + x.metin.replace(/\s+/g, ' ')).join('\n')}\n\nYazarların düşüncesi: ${tez}`, 700);
+  return J(env, req, { ozet: t, sayi: r.results.length });
+}
+
 async function tanikPost(env, req, b) {
   const kim = temiz(b.kim, 80), ne = temiz(b.ne, 700), nerede = temiz(b.nerede, 160), ad = temiz(b.ad, 32);
   if (kim.length < 2 || ne.length < 10) return hata(env, req, 'Kimden ve ne işittiğinizi biraz anlatın.');
@@ -307,7 +346,8 @@ async function silPost(env, req, b) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM yolcu WHERE id=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM mektup WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -358,6 +398,9 @@ export default {
         if (!await yonetici(env, req)) return hata(env, req, 'yetki', 401);
         if (p === '/yonetim/bekleyen' && req.method === 'GET') return bekleyenGet(env, req);
         if (p === '/yonetim/karar' && req.method === 'POST') return kararPost(env, req, await req.json());
+        if (p === '/yonetim/gorus' && req.method === 'GET') return gorusListe(env, req);
+        if (p === '/yonetim/gorus-ozet' && req.method === 'POST') return gorusOzet(env, req, await req.json());
+        if (p === '/yonetim/gorus-okundu' && req.method === 'POST') { const b = await req.json(); await env.DB.prepare("UPDATE gorus SET durum='okundu' WHERE id=?").bind(+b.id).run(); return J(env, req, { tamam: true }); }
         const m = p.match(/^\/yonetim\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], true);
         return hata(env, req, 'yok', 404);
       }
@@ -376,6 +419,7 @@ export default {
         if (p === '/kervan') return kervanPost(env, req, b);
         if (p === '/mektup') return mektupPost(env, req, b);
         if (p === '/tanik') return tanikPost(env, req, b);
+        if (p === '/gorus') return gorusPost(env, req, b);
         if (p === '/is') return isPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
