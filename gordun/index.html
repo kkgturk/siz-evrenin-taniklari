@@ -31,6 +31,7 @@ label{display:block;font-size:15px;color:var(--soft);margin:10px 0 4px}
 .oncu{margin-top:14px}.oncu h3{font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;font-weight:500;color:var(--soft);margin:0 0 8px}
 .oncu blockquote{margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--line);font-size:17px}
 .oncu cite{display:block;font-style:normal;font-size:13px;letter-spacing:.06em;color:var(--soft);margin-bottom:4px;text-transform:uppercase}
+.kapi{padding:4px 0 6px}.kapi p{margin:0 0 10px;font-size:18px}.ic .govde{display:none}.ic.okundu .govde{display:block}.ic.okundu .kapi{display:none}
 .not{font-size:15px;color:var(--soft)}
 </style></head><body>
 <nav class="ortbar"><a href="/">✦ <span>EVRENİN TANIKLARI</span></a><a href="/kervan/">Okur kervanı</a><a href="/okur/">Okur</a></nav>
@@ -58,22 +59,24 @@ const S=[
  {k:'hal',s:232,soru:'Mahmud için geriye kalan, dilde sıralanmış cümleler değil, gözde tükenmeyen bir hâl. Bu sana ne söylüyor?'},
  {k:'hadis',s:240,soru:'Mahmud neden “Bunlar hadis değil, bunu unutma” dedi?'}
 ];
-let ONCU=[];
-$('liste').innerHTML=S.map(x=>`<details class="sahne" id="s-${x.k}"><summary><span class="sf">S. ${x.s}</span><span class="uy">${x.s}. sayfayı okuduysanız açın</span></summary><div class="ic">
-<p class="soru">${esc(x.soru)}</p>
+let ONCU=[];const okudum=JSON.parse(localStorage.getItem('et-gordun-okudum')||'{}');
+$('liste').innerHTML=S.map(x=>`<details class="sahne" id="s-${x.k}"><summary><span class="sf">S. ${x.s}</span><span class="uy">${x.s}. sayfayı okuduysanız açın</span></summary><div class="ic${okudum[x.k]?' okundu':''}" data-ic="${x.k}">
+<div class="kapi"><p>Bu soru kitabın ${x.s}. sayfasındaki sahneyle ilgili. Oraya kadar okumadıysanız soru ve cevaplar sahneyi önceden açar.</p><div class="dugmeler"><button class="ana" data-okudum="${x.k}">${x.s}. sayfaya kadar okudum</button></div></div>
+<div class="govde"><p class="soru">${esc(x.soru)}</p>
 <textarea data-m="${x.k}" maxlength="1500" placeholder="Ne gördüyseniz, nasıl anladıysanız. Doğru ya da yanlış cevap yok."></textarea>
 <label>Adınız <span class="not">(isteğe bağlı, yalnız yazarlar görür)</span></label><input type="text" data-a="${x.k}" maxlength="32" value="${esc(ben.ad||'')}">
 <div class="dugmeler"><button class="ana" data-g="${x.k}">Gönder</button></div><div class="durum" data-d="${x.k}"></div>
-<div class="acilan" data-ac="${x.k}"></div></div></details>`).join('');
+<div class="acilan" data-ac="${x.k}"></div></div></div></details>`).join('');
 function ac(k,not){
  const el=document.querySelector(`[data-ac="${k}"]`);
  const o=ONCU.filter(x=>x.sahne===k);
  el.innerHTML=`<div class="yazar"><b>YAZARLARIN NOTU</b>${not?esc(not):'Yazarların bu sahne için notu yakında burada olacak.'}</div>`+
-  (o.length?`<div class="oncu"><h3>ÖN OKUMA YAPAN TEMSİLÎ OKURLAR NE GÖRDÜ?</h3>${o.map(x=>`<blockquote><cite>${esc(x.profil)}</cite>${esc(x.metin)}</blockquote>`).join('')}</div>`:'');
+  (o.length?`<div class="oncu"><h3>ÖN OKUMA YAPAN TEMSİLÎ OKURLAR NE GÖRDÜ?</h3>${o.map(x=>`<blockquote><cite>${esc(x.ad||x.profil)}</cite>${esc(x.metin)}</blockquote>`).join('')}</div>`:'');
  el.classList.add('on');
 }
-fetch('oncu.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(j=>{ONCU=j;for(const k in yazdim){const t=document.querySelector(`[data-m="${k}"]`);if(t){t.value=yazdim[k].metin||'';ac(k,yazdim[k].not)}}});
+fetch('oncu.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(j=>{ONCU=j;for(const k in yazdim){const t=document.querySelector(`[data-m="${k}"]`);if(t){t.value=yazdim[k].metin||'';ac(k,yazdim[k].not);t.closest('.ic').classList.add('okundu')}}});
 document.addEventListener('click',async e=>{
+ const o=e.target.closest('[data-okudum]');if(o){const k=o.dataset.okudum;okudum[k]=1;localStorage.setItem('et-gordun-okudum',JSON.stringify(okudum));document.querySelector(`[data-ic="${k}"]`).classList.add('okundu');return}
  const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;
  const metin=document.querySelector(`[data-m="${k}"]`).value.trim(),ad=document.querySelector(`[data-a="${k}"]`).value.trim(),d=document.querySelector(`[data-d="${k}"]`);
  if(metin.length<15){d.textContent='Ne gördüğünüzü birkaç cümleyle yazın.';d.className='durum h';return}
