@@ -6,18 +6,6 @@
   "tarih": "2026-12-15"
  },
  {
-  "metin": "Söz vermedi, adını söylemedi; başını salladı yalnız.",
-  "kim": "Kervanın Türk muhafızı",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-15"
- },
- {
-  "metin": "Ne yıl sordu ne yer, delil de istemedi.",
-  "kim": "İbn Şihab, Harezmî’nin karşısında",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-15"
- },
- {
   "metin": "Toz bir an her şeyi örttü, çekildiğinde odadan geriye bir kucak toprakla bir yığın dal kalmıştı.",
   "kim": "Mahmud, odalar yıkılırken",
   "bolum": "Üçüncü Bölüm",
@@ -42,20 +30,8 @@
   "tarih": "2026-12-17"
  },
  {
-  "metin": "Göz ucuyla parşömenini aradı, parşömeni ararken merhemi buldu.",
-  "kim": "Bekir, yolda",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
   "metin": "Demek çöl, yolda niyetleri azalanların uydurduğu bir masaldı, diye düşündü.",
   "kim": "Bekir, Şam’dan çıkınca",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
-  "metin": "Rumlar oraya Yahya Peygamber Kilisesi derlerdi.",
-  "kim": "Bekir’in babası",
   "bolum": "İkinci Bölüm",
   "tarih": "2026-12-17"
  },
@@ -72,20 +48,8 @@
   "tarih": "2026-12-17"
  },
  {
-  "metin": "Öylesine seyrek seyrek dizilmişlerdi ki, güneş benek benek aradan sızar mescidi doldururdu.",
-  "kim": "Mahmud, mescidin hurma dallı tavanını hatırlarken",
-  "bolum": "Üçüncü Bölüm",
-  "tarih": "2026-12-17"
- },
- {
   "metin": "Yol gittikçe azalacağı yerde artıyordu, çünkü yolu taşıyacak niyet kısalıyordu.",
   "kim": "Bekir, Medine’ye yaklaşırken",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
-  "metin": "Ahmet, “Bu harre taşları Medine’nin habercisidir,” dedi.",
-  "kim": "Ahmet, kervan Medine’ye yaklaşırken",
   "bolum": "İkinci Bölüm",
   "tarih": "2026-12-17"
  },
@@ -96,33 +60,45 @@
   "tarih": "2026-12-17"
  },
  {
-  "metin": "İmamın duracağı yerde oyulmuş bir mihrap yoktu; kıble duvarı bile henüz tamamlanmamıştı.",
-  "kim": "Şam’daki cami inşaatı",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
-  "metin": "Sofra çabuk kurulmuş, çabuk kalkmıştı.",
-  "kim": "Şam’da öğle sofrası",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
-  "metin": "Şam arkasında ince çizgi olarak kalmıştı. Kervanda hiç kimse konuşmuyordu.",
-  "kim": "Kervanın ilk gecesi",
-  "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
- },
- {
   "metin": "Bir işin ne kadar sağlam olduğunu anlamak için, onu budalaya göstermek âdet olmuş.",
   "kim": "Kıssacı, kervanda",
   "bolum": "İkinci Bölüm",
   "tarih": "2026-12-17"
  },
  {
-  "metin": "Kuşlukla öğle arasında, aynı avluda, imam kafesin ardına girmişti.",
-  "kim": "Bekir, Emevî Camii’nde Cuma namazında",
+  "metin": "Muhafızların yüzü, babasının, ağabeyinin hatta biraz da kendi yüzüydü.",
+  "kim": "Bekir, halifenin Türk muhafızlarına bakarken",
   "bolum": "İkinci Bölüm",
-  "tarih": "2026-12-17"
+  "tarih": "2026-12-18"
+ },
+ {
+  "metin": "O’na şahitlik eden her ne varsa mescitte giderek kayboluyordu.",
+  "kim": "Mahmud, yenilenen Mescid-i Nebevî’de",
+  "bolum": "Üçüncü Bölüm",
+  "tarih": "2026-12-18"
+ },
+ {
+  "metin": "Ağır geldi bana; Ebu Eyyub yalan söylemezdi, ben de yalan söylemiyordum, demek biri yanlış hatırlıyordu.",
+  "kim": "Mahmud, Bekir’e anlatırken",
+  "bolum": "Üçüncü Bölüm",
+  "tarih": "2026-12-18"
+ },
+ {
+  "metin": "Ve o göz açıldıkça, Bekir kendinden biraz daha uzaklaşıyor, biraz daha kendine bakan biri oluyordu.",
+  "kim": "Bekir, deve üstünde",
+  "bolum": "İkinci Bölüm",
+  "tarih": "2026-12-18"
+ },
+ {
+  "metin": "Kölenin adı her defterden ilk düşen addır Üstad.",
+  "kim": "Vehb, Ahmet’e",
+  "bolum": "İkinci Bölüm",
+  "tarih": "2026-12-18"
+ },
+ {
+  "metin": "Sen yenisini koy, hayvana adını koyan hükmünü sürer.",
+  "kim": "Vehb, Bekir’e yeni devesi için",
+  "bolum": "İkinci Bölüm",
+  "tarih": "2026-12-18"
  }
 ]
