@@ -136,7 +136,7 @@ def render(SEG, caps_spec, overlays, total, XF, path, cap_y=1180, cap_sz=84):
             if op.get('dim'):
                 dm = op['dim'](t - a); fr = Image.blend(fr, Image.new('RGB', (W, H)), dm)
         elif kind == 'grid':
-            if k not in gens: gens[k] = [vclip(s, b - a + XF, 0.3, (W // 2, H // 2)) for s in src]; last[k] = [None] * 4
+            if k not in gens: gens[k] = [vclip(s, b - a + XF, 1.5 if s == 't07' else 0.3, (W // 2, H // 2)) for s in src]; last[k] = [None] * 4
             fi = int(round((t - a) * FPS))
             while cur.get(k, -1) < fi:
                 last[k] = [next(g) for g in gens[k]]; cur[k] = cur.get(k, -1) + 1
@@ -212,60 +212,65 @@ def v1():
     mix = buf * duck[:, None] + m * 0.55 + np.repeat(voc[:, None], 2, 1) * 1.15
     write_wav(f'{TMP}/a.wav', mix); mux(f'{TMP}/v.mp4', f'{TMP}/a.wav', total)
 
-# ======================= V2: karakter testi =======================
+# ======================= V2: karakter testi (18 Ara düzeltmesi) =======================
+# İlk sürüm reddedildi (Kutlug'u Ahmet'e yazmıştı; tabirci bu kervanda değil). Kişiler roman-v9'dan doğrulandı:
+# Bekir: Türk azatlı Abdullah'ın (annesinin dilinde Kutlug) oğlu, Süryanice parşömen; Ahmet: babası divan kayıtlarının adamı,
+# muhafızlar arasında "sözü geçmiyordu"; Vehb: Ahmet'in kölesi, "Hep konuşuluyor efendim", azat sözüne "Aman efendim, ne azatlığı, istemem";
+# İnal Reis: muhafız, tası "İstemez." diye geri çevirir. Ses: veo1/vir2b-tts.wav (kesik, 0-37.8 sn) + vir2c-tts.wav (son kısım).
 def v2():
-    VO = '/tmp/vir/vo2.wav'; total = 45.0; XF = 0.22
-    vo = dec(VO, af='deesser=i=0.4', ch=1)[:, 0]
-    def cut(a, b): return vo[int(a * SR):int(b * SR)]
-    PL = [((0.0, 2.38), 0.25), ((2.80, 8.48), 3.75), ((8.90, 14.57), 11.15), ((14.99, 22.54), 18.35),
-          ((22.90, 26.90), 27.15), ((27.19, 30.06), 33.35), ((30.48, 31.95), 39.3)]
-    SEG = [('grid', ['t06', 't05', 't07', 't08'], 0.0, 3.4, None),
-           ('vid', 't06', 3.4, 10.8, {'kb': (1.0, 1.08, 0.5, 0.4)}),
-           ('vid', 't05', 10.8, 18.0, {'kb': (1.08, 1.0, 0.5, 0.4)}),
-           ('vid', 't07', 18.0, 26.8, {'ss': 1.5, 'pp': True, 'kb': (1.0, 1.08, 0.4, 0.35)}),
-           ('vid', 't08', 26.8, 33.0, {'kb': (1.0, 1.10, 0.5, 0.35)}),
-           ('grid', ['t06', 't05', 't07', 't08'], 33.0, 38.6, None),
-           ('end', end_img(['Dördüyle aynı yolda yürüyün:', 'evrenintaniklari.com']), 38.6, total, None)]
-    o = lambda i, a: PL[i][1] + (a - PL[i][0][0])
-    chunks = [(o(1, 4.78), 6.50 - 4.78, 'Deve üstünde bile not tutar;'), (o(1, 6.86), 8.46 - 6.86, 'kendine bile tanıklık eder.'),
-              (o(2, 10.63), 12.83 - 10.63, 'Annesi babasına hâlâ Kutlug der;'), (o(2, 13.26), 14.55 - 13.26, 'iki dil arasında büyür.'),
-              (o(3, 17.05), 18.48 - 17.05, 'Kervanın Türk muhafızı.'), (o(3, 18.91), 21.32 - 18.91, 'Uzatılan tası tek kelimeyle geri çevirir:'),
-              (o(3, 21.78), 22.52 - 21.78, '“İstemez.”'),
-              (o(4, 25.19), 26.88 - 25.19, 'Çöl yolundaki tepede rüyaları bekler.')]
+    total = 54.0; XF = 0.22
+    vb = dec('/tmp/vir/vo2b.wav', af='deesser=i=0.4', ch=1)[:, 0]
+    vc = dec('/tmp/vir/vo2c.wav', af='deesser=i=0.4', ch=1)[:, 0]
+    cut = lambda v, a, b: v[int(a * SR):int(b * SR)]
+    PL = [(vb, (0.0, 2.75), 0.25), (vb, (2.90, 12.95), 3.4), (vb, (13.25, 20.95), 13.9), (vb, (21.25, 32.0), 22.1),
+          (vb, (32.35, 37.85), 33.3), (vc, (0.0, 4.85), 38.9), (vc, (5.15, 9.25), 44.3), (vc, (9.5, 11.73), 48.9)]
+    G = ['t05', 't14', 't15', 't07']
+    SEG = [('grid', G, 0.0, 3.3, None),
+           ('vid', 't05', 3.3, 13.7, {'pp': True, 'kb': (1.0, 1.08, 0.5, 0.4)}),
+           ('vid', 't14', 13.7, 21.8, {'pp': True, 'kb': (1.0, 1.07, 0.4, 0.35)}),
+           ('vid', 't15', 21.8, 33.0, {'pp': True, 'kb': (1.0, 1.08, 0.5, 0.35)}),
+           ('vid', 't07', 33.0, 44.0, {'ss': 1.5, 'pp': True, 'kb': (1.0, 1.08, 0.4, 0.35)}),
+           ('grid', G, 44.0, 48.6, None),
+           ('end', end_img(['Dördüyle aynı yolda yürüyün:', 'evrenintaniklari.com']), 48.6, total, None)]
+    chunks = [(4.84 + .5, 1.37, 'Türk bir azatlının oğlu;'), (6.66 + .5, 2.33, 'annesi babasına hâlâ Kutlug der.'),
+              (9.49 + .5, 3.31, 'Heybesinde çözemediği Süryanice bir parşömen taşır.'),
+              (15.01 + .65, 1.75, 'Babası Şam’da divanda görevli.'), (17.28 + .65, 1.29, 'Pazarlıkta sözü geçer,'),
+              (19.09 + .65, 1.76, 'muhafızların arasında geçmez.'),
+              (23.10 + .85, 1.11, 'Ahmet’in kölesi.'), (24.70 + .85, 2.55, 'Kervanın bütün haberlerini ilk o duyar.'),
+              (27.77 + .85, 1.35, 'Azat sözü verilince:'), (29.55 + .85, 1.51, '“Aman efendim, istemem.”'),
+              (35.47 + .95, 2.27, 'Kervanın Türk muhafızı.'), (38.9, 3.51, 'Uzatılan tası tek kelimeyle geri çevirir:'),
+              (38.9 + 3.97, 0.78, '“İstemez.”')]
     caps = cap_groups(chunks)
     HOOK = bold_layer([up('Bu kervanda'), up('hangi yolcusun?')], 760, sz=104, hi={1})
     ASK = bold_layer([up('Numaranı'), up('yorumlara yaz')], 790, sz=100, hi={1})
-    nums = []
+    NUMS = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(NUMS)
     for j in range(4):
-        L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = (j % 2) * W // 2 + 40, (j // 2) * H // 2 + 40
+        x, y = (j % 2) * W // 2 + 40, (j // 2) * H // 2 + 40
         d.ellipse((x, y, x + 120, y + 120), fill=YEL + (255,), outline=(0, 0, 0, 255), width=6)
         f = ifont(84); s_ = str(j + 1); tw = d.textlength(s_, font=f); d.text((x + 60 - tw / 2, y + 10), s_, font=f, fill=(0, 0, 0, 255))
-        nums.append(L)
-    NUMS = nums[0]
-    for L in nums[1:]: NUMS = Image.alpha_composite(NUMS, L)
-    NAMES = [('1', 'BEKİR', 'Şam’dan Medine’ye yol alan genç'), ('2', 'AHMET', 'Bekir’in yol arkadaşı'),
-             ('3', 'İNAL REİS', 'Kervanın Türk muhafızı'), ('4', 'YAŞLI TABİRCİ', 'Rüya yorumcusu')]
+    NAMES = [('1', 'BEKİR', 'Şam’dan Medine’ye giden genç'), ('2', 'AHMET', 'Bekir’in yol arkadaşı'),
+             ('3', 'VEHB', 'Ahmet’le Medine yolunda'), ('4', 'İNAL REİS', 'Kervanın muhafızı')]
     TAGS = []
     for nm, name, sub in NAMES:
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
         d.ellipse((70, 330, 250, 510), fill=YEL + (255,), outline=(0, 0, 0, 255), width=8)
         f = ifont(126); tw = d.textlength(nm, font=f); d.text((160 - tw / 2, 345), nm, font=f, fill=(0, 0, 0, 255))
-        f2 = ifont(92); d.text((280, 352), name, font=f2, fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
-        f3 = ifont(44); d.text((284, 470), sub, font=f3, fill=(235, 235, 235, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
+        d.text((280, 352), name, font=ifont(92), fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+        d.text((284, 470), sub, font=ifont(44), fill=(235, 235, 235, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
         TAGS.append(L)
     def ov(t, fr, k):
         if k in (0, 5): fr = Image.alpha_composite(fr, NUMS)
         if k == 0: fr = Image.alpha_composite(fr, HOOK)
-        if k == 5: fr = Image.alpha_composite(fr, rl.fade(ASK, ease((t - 33.3) / 0.3)))
+        if k == 5: fr = Image.alpha_composite(fr, rl.fade(ASK, ease((t - 44.2) / 0.3)))
         if 1 <= k <= 4:
             a = SEG[k][2]; fr = Image.alpha_composite(fr, rl.fade(TAGS[k - 1], ease((t - a - 0.15) / 0.25)))
         return fr
     render(SEG, caps, ov, total, XF, f'{TMP}/v.mp4', cap_y=1230, cap_sz=80)
     buf = np.zeros((int((total + 1) * SR), 2), np.float32)
     for kind, src, a, b, op in SEG:
-        if kind == 'vid': put(buf, ambient(src, b - a + XF, target=-30), max(0, a - XF))
+        if kind == 'vid': put(buf, ambient(src, b - a + XF, (op or {}).get('ss', 0), target=-30), max(0, a - XF))
     voc = np.zeros(len(buf), np.float32)
-    for (x0, x1), t0 in PL: put(voc[:, None], cut(x0, x1)[:, None], t0)
+    for v, (x0, x1), t0 in PL: put(voc[:, None], cut(v, x0, x1)[:, None], t0)
     duck = 1 - 0.6 * np.clip(env(voc[:, None]) * 8, 0, 1)
     rl.music(total + 1, [('D', 2), ('F', 1), ('A', 2), ('G', 1), ('F', 2), ('E', 2), (None, 1), ('D', 2), ('E', 1), ('F', 2), ('G', 1),
                          ('A', 3), (None, 1), ('Bb', 1), ('A', 2), ('G', 1), ('F', 2), ('E', 1), ('D', 4)], f'{TMP}/mus.wav', seed=82, gain=0.10)
