@@ -162,7 +162,7 @@ const SAHNELER = {
   goz: { s: 157, not: "Seyreden göz, insanın kendine dışarıdan bakan yanı. Bekir sözünü ona verdiği için tutar, niyetini ona gösterdiği için sağlam sanır. Biz burada şunu sorduk: söz kime verilir, seyredene mi, kendine mi?" },
   sahit: { s: 183, not: "“Şahit misin?” sorusuna Bekir cevap veremez, çünkü neye şahit olduğunu henüz bilmez. Kitabın adı da bu sorunun peşinde: tanık önce susar." },
   gomme: { s: 187, not: "Bekir parşömeni okusaydı elinde bir kanıt olacaktı. Okumamayı kendisi seçti. Bizim için tanıklık, dışarıdan bir belgeyle doğrulanan bir şey değildi; şahidin dışarıdan şahide ihtiyacı yok." },
-  hal: { s: 232, not: null },
+  hal: { s: 232, not: "Mahmud rivayet eden biri değil, yaşamış biri. Ondan geriye cümleler değil bir hâl kalır. İsnadın yanında bu kayda geçmeyen tanıklığın yerini aradık." },
   hadis: { s: 240, not: null }
 };
 const OZET_SISTEM = `Bir romanın yazarlarına yardım ediyorsun. Aşağıda okurların romandaki bir sahneye dair tek bir soruya verdikleri cevaplar var, ardından yazarların o sahnede kurduğu düşünce. Türkçe, kısa ve dürüst bir özet yaz:
