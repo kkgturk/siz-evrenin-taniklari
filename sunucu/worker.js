@@ -161,7 +161,7 @@ const SAHNELER = {
   tabirci: { s: 38, not: "Siyer kitaplarında sık görülen bir kalıp var: bir rahip ya da kâhin gelecek peygamberi tanır, onun sözü bir kanıt gibi anlatılır. Biz yolcuları böyle bir tanığın kapısına götürdük ve onu susmuş bulduk. Tabirci gömüldü, yol devam etti." },
   goz: { s: 157, not: "Seyreden göz, insanın kendine dışarıdan bakan yanı. Bekir sözünü ona verdiği için tutar, niyetini ona gösterdiği için sağlam sanır. Biz burada şunu sorduk: söz kime verilir, seyredene mi, kendine mi?" },
   sahit: { s: 183, not: "“Şahit misin?” sorusuna Bekir cevap veremez, çünkü neye şahit olduğunu henüz bilmez. Kitabın adı da bu sorunun peşinde: tanık önce susar." },
-  gomme: { s: 187, not: null },
+  gomme: { s: 187, not: "Bekir parşömeni okusaydı elinde bir kanıt olacaktı. Okumamayı kendisi seçti. Bizim için tanıklık, dışarıdan bir belgeyle doğrulanan bir şey değildi; şahidin dışarıdan şahide ihtiyacı yok." },
   hal: { s: 232, not: null },
   hadis: { s: 240, not: null }
 };
