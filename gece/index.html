@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gece yürüyüşü · Siz Evrenin Tanıkları Susarsınız Söze</title>
-<meta name="description" content="Kervan gece yürür. Gece gelen okur Bekir’le aynı katarda yürür.">
+<meta name="description" content="Kervan gece yürür. Gece gelen okur akşamdan şafağa Bekir’le aynı katarda yürür.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05070d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,16 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#05070d;color:var(--ink);font-family:"EB Garamond",serif;overflow:hidden}
 #sahne{position:fixed;inset:-4%;}
-#sahne video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.85);transition:opacity 1.2s}
+#sahne video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.88);opacity:0;transition:opacity 2.4s ease;transform-origin:50% 55%}
+#sahne video.on{opacity:1;animation:yaklas var(--sure,70s) linear forwards}
+@keyframes yaklas{from{transform:scale(1)}to{transform:scale(1.12)}}
+#yol{position:fixed;top:calc(118px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;align-items:center}
+#yol i{width:26px;height:3px;border-radius:2px;background:rgba(233,226,207,.25);display:block;overflow:hidden}
+#yol i b{display:block;height:100%;width:0;background:#c9b98f}
+#anlati{position:fixed;left:0;right:0;top:38%;text-align:center;z-index:2;padding:0 24px;pointer-events:none}
+#anlati p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,3.4vw,28px);margin:0 auto;max-width:640px;text-shadow:0 2px 18px #000,0 0 4px #000;opacity:0;transition:opacity 2s}
+#anlati p.on{opacity:1}
+#sonraki{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;margin-left:6px;padding:4px}
 .yuru #sahne{animation:sallan 1.8s ease-in-out infinite}
 @keyframes sallan{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-.35%,0)}}
 @media (prefers-reduced-motion:reduce){.yuru #sahne{animation:none}}
@@ -43,10 +52,12 @@ form button:disabled{opacity:.5}
 #gunduz p{color:var(--soft);font-size:18px;margin:4px 0}
 #gunduz a{color:var(--tq)}
 </style></head><body>
-<div id="sahne"><video id="v1" muted playsinline loop preload="auto" poster="img/yuruyus.jpg"><source src="img/yuruyus.mp4" type="video/mp4"></video></div>
+<div id="sahne"></div>
 <div class="perde"></div>
 <header><a href="/okur/">✦ EVRENİN TANIKLARI</a><button id="ses" type="button" aria-label="Sesi aç">🔈 Katarın sesi</button></header>
-<div class="ust"><h1>Gece yürüyüşü</h1><p id="ay"></p></div>
+<div class="ust"><h1 id="baslik">Gece yürüyüşü</h1><p id="ay"></p></div>
+<div id="yol" aria-hidden="true"></div>
+<div id="anlati" aria-live="polite"><p id="an"></p></div>
 <div id="alt">
  <div id="konusma" aria-live="polite"></div>
  <form id="f"><textarea id="m" rows="1" maxlength="400" placeholder="Seni bu gece uyutmayan ne?"></textarea><button id="g">Söyle</button></form>
@@ -68,11 +79,36 @@ const AY=ayHali();$('ay').textContent='Bu gecenin ayı: '+AY.ad+(AY.g>=3?' (%'+A
 function gece(d=new Date()){const h=d.getHours();return h>=22||h<5}
 const ACIK=gece()||Q.has('deneme');
 if(!ACIK){const d=new Date(),h=d.getHours(),m=d.getMinutes();let dk=(22-h)*60-m;$('kalan').textContent='Kervan bu gece saat 22.00’de yola çıkacak'+(dk>0?' ('+(dk>=60?Math.floor(dk/60)+' saat ':'')+(dk%60? dk%60+' dakika':'')+' sonra).':'.');$('gunduz').classList.add('on');$('alt').style.display='none'}
-// Video dikişsiz döner (dosyanın sonu başına karışır)
-if(ACIK){document.body.classList.add('yuru');$('v1').play().catch(()=>{})}
-// Ses
 let S=null,adimT=null;
-$('ses').onclick=()=>{if(!S){S=sesMotoru();S.sahne('kervan-gece')}const ac=!S.acik;S.ac(ac);$('ses').textContent=ac?'🔊 Katarın sesi':'🔈 Katarın sesi';clearInterval(adimT);if(ac&&ACIK)adimT=setInterval(()=>S.adim(true),900)};
+// Gecenin konakları: her biri ~70 sn, sonra öteki sahneye geçilir
+const KONAK=[
+ {v:'s0-cikis',ad:'Yola çıkış',ses:'safak',yer:'akşam, kervan konaktan yeni çıktı, meşale yakıldı',an:['Batıda son ışık. Kervanbaşı meşaleyi yaktı, develer birer birer kalktı.','Ahmet yükleri bir daha saydı.']},
+ {v:'yuruyus',ad:'İlk saatler',ses:'kervan-gece',yer:'gecenin ilk saatleri, deve üstünde yürüyorsunuz, önde katar',an:['Devenin başı her adımda biraz sağa, biraz sola gidiyor.','Önde bir çan, arada bir duyuluyor.']},
+ {v:'s2-ay',ad:'Ay sırtta',ses:'kervan-gece',yer:'ay yükseldi, katar bir kum sırtı boyunca yürüyor',an:['Ay sırtın üstüne çıktı.','Katarın gölgesi kumda kendinden uzun.']},
+ {v:'s3-kilavuz',ad:'Kılavuz',ses:'kervan-gece',yer:'gece yarısı, kılavuz önde yıldızlara bakarak yolu buluyor',an:['Kılavuz başını kaldırdı, bir yıldıza baktı.','Devesini biraz sola çevirdi. Arkadakiler de sola döndü.']},
+ {v:'s4-gecit',ad:'Kayalık geçit',ses:'kervan-gece',yer:'gecenin son saatleri, kara kayaların arasındaki dar geçitten geçiliyor',an:['Kayaların arasında ses daralıyor.','Meşalenin ışığı taşa vurup geri dönüyor.']},
+ {v:'s5-safak',ad:'Şafak',ses:'vaha',yer:'şafak sökerken kervan hurmalıktaki konağa yaklaşıyor',an:['Doğu ağarıyor.','Hurmalık görününce develer kendiliğinden yavaşladı.']}
+];
+const SURE=+(Q.get('sure')||70);document.documentElement.style.setProperty('--sure',SURE+'s');
+const VID=KONAK.map(k=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='img/'+k.v+'.jpg';v.src='img/'+k.v+'.mp4';$('sahne').appendChild(v);return v});
+$('yol').innerHTML=KONAK.map(()=>'<i><b></b></i>').join('')+'<button id="sonraki" type="button">sonraki ›</button>';
+const BAR=[...document.querySelectorAll('#yol b')];
+const YK='et-gece-yol';let bas=+(sessionStorage.getItem(YK)||0);if(!bas||!gece()&&!Q.has('deneme')){bas=Date.now();sessionStorage.setItem(YK,bas)}
+let simdi=-1,anT=[];
+function konak(i){if(i===simdi)return;simdi=i;const k=KONAK[i];
+ VID.forEach((v,j)=>{if(j===i){v.preload='auto';v.currentTime=0;v.play().catch(()=>{});v.classList.remove('on');void v.offsetWidth;v.classList.add('on')}else{v.classList.remove('on');setTimeout(()=>{if(simdi!==j)v.pause()},2600)}});
+ if(VID[i+1])VID[i+1].preload='auto';
+ $('baslik').textContent=k.ad;if(S)S.sahne(k.ses);
+ anT.forEach(clearTimeout);anT=[];const p=$('an');p.classList.remove('on');
+ k.an.forEach((t,n)=>{anT.push(setTimeout(()=>{p.textContent=t;p.classList.add('on')},2500+n*9000));anT.push(setTimeout(()=>p.classList.remove('on'),2500+n*9000+7000))});
+}
+function tik(){const g=(Date.now()-bas)/1000;let i=Math.min(KONAK.length-1,Math.floor(g/SURE));konak(i);
+ BAR.forEach((b,j)=>b.style.width=(j<i?100:j>i?0:Math.min(100,(g-i*SURE)/SURE*100))+'%');
+ if(g>KONAK.length*SURE&&!$('son')){const d=yaz('d','Konağa vardınız. Develer çöktü, yükler indi. Kervan bu akşam yine yola çıkacak.');d.id='son'}}
+if(ACIK){document.body.classList.add('yuru');tik();setInterval(tik,1000)}else{VID[0].classList.add('on')}
+document.addEventListener('click',e=>{if(e.target.id!=='sonraki')return;const g=(Date.now()-bas)/1000;const i=Math.floor(g/SURE);if(i>=KONAK.length-1)return;bas-=((i+1)*SURE-g)*1000;sessionStorage.setItem(YK,bas);tik()});
+// Ses
+$('ses').onclick=()=>{if(!S){S=sesMotoru();S.sahne(KONAK[Math.max(0,simdi)].ses)}const ac=!S.acik;S.ac(ac);$('ses').textContent=ac?'🔊 Katarın sesi':'🔈 Katarın sesi';clearInterval(adimT);if(ac&&ACIK)adimT=setInterval(()=>S.adim(true),900)};
 // Konuşma: yalnız bu sekmede, şafakta silinir
 const ANAHTAR='et-gece',bugun=(()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return d.toDateString()})();
 let K=[];try{const o=JSON.parse(sessionStorage.getItem(ANAHTAR)||'null');if(o&&o.g===bugun&&gece())K=o.k}catch(e){}
@@ -85,7 +121,7 @@ $('m').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.prevent
 $('f').onsubmit=async e=>{e.preventDefault();const t=$('m').value.trim();if(t.length<2)return;
  $('m').value='';$('m').style.height='';yaz('y',t);const once=K.slice(-6);K.push({k:'y',t});kaydet();
  $('g').disabled=true;const bek=yaz('d','Bekir devesini biraz yaklaştırdı…');
- try{const r=await fetch(API+'/gece',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metin:t,ay:AY.ad,once})});
+ try{const r=await fetch(API+'/gece',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metin:t,ay:AY.ad,once,yer:KONAK[Math.max(0,simdi)].yer})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.hata||'Bekir duymadı galiba.');
   bek.remove();yaz('b',j.metin);K.push({k:'b',t:j.metin});kaydet();
  }catch(er){bek.textContent=er.message==='Failed to fetch'?'Rüzgâr sesi bastırdı; biraz sonra yine söyleyin.':er.message}
