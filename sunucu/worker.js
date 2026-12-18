@@ -163,7 +163,7 @@ const SAHNELER = {
   sahit: { s: 183, not: "“Şahit misin?” sorusuna Bekir cevap veremez, çünkü neye şahit olduğunu henüz bilmez. Kitabın adı da bu sorunun peşinde: tanık önce susar." },
   gomme: { s: 187, not: "Bekir parşömeni okusaydı elinde bir kanıt olacaktı. Okumamayı kendisi seçti. Bizim için tanıklık, dışarıdan bir belgeyle doğrulanan bir şey değildi; şahidin dışarıdan şahide ihtiyacı yok." },
   hal: { s: 232, not: "Mahmud rivayet eden biri değil, yaşamış biri. Ondan geriye cümleler değil bir hâl kalır. İsnadın yanında bu kayda geçmeyen tanıklığın yerini aradık." },
-  hadis: { s: 240, not: null }
+  hadis: { s: 240, not: "Hadis, sözün senetle, titizlikle taşınmasıdır; Mahmud'un anlattıkları hatıradır. İkisini karıştırmamak, bu kitabın kendine koyduğu sınırdı." }
 };
 const OZET_SISTEM = `Bir romanın yazarlarına yardım ediyorsun. Aşağıda okurların romandaki bir sahneye dair tek bir soruya verdikleri cevaplar var, ardından yazarların o sahnede kurduğu düşünce. Türkçe, kısa ve dürüst bir özet yaz:
 - Okurların kaçta kaçı yazarların düşüncesine yakın bir şey görmüş (yaklaşık), kaçı başka bir yorum getirmiş, kaçı sahneyi kaçırmış görünüyor.
