@@ -204,5 +204,93 @@
   "kaynak": "Belâzürî, Ensâbü’l-eşrâf; İbn Haldûn, Mukaddime; TDV İslâm Ansiklopedisi, “Maksûre” maddesi.",
   "id": "maksure",
   "tarih": "2026-12-17"
+ },
+ {
+  "ad": "Künye ve nisbe",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Bir insanın adını, babasını, lakabını ve nereden geldiğini bir arada söyleyen tam adı.",
+  "govde": [
+   "Erken İslâm toplumunda bir kişinin tam adı birkaç parçadan kurulurdu: kendi adı, babasının adı (“bin”, “b.”), bazen çocuğunun adıyla anılan lakabı (“Ebû …”) ve nisbesi. Nisbe, kişinin bağlı olduğu kabileyi, şehri ya da soyu gösteren ektir: el-Kureşî, ed-Dımaşkî, el-Ensârî gibi.",
+   "Hadis rivayetinde bu adlar önemlidir. Aynı adı taşıyan iki râviyi birbirinden ayırmak, bir isnadın halkalarını doğru tanımak için baba adı ve nisbe birlikte söylenirdi. Bir kişinin hangi şehirde ders okuduğu, kimden ne duyduğu çoğu zaman nisbesinden izlenirdi.",
+   "Romanda Bekir’in adı hep tam okunur: “Bekir bin Abdullah et-Türkî.” Babası Türk’tür, Bekir ise Şam’da doğmuş, Arapça okumuş bir talebedir. Nisbesi onun nereden geldiğini, adı ve baba adı ise nereye vardığını söyler. Bekir yola çıkarken bu künyeye bir künye daha katmayı umar."
+  ],
+  "romanda": "et-Türkî künyesine bir künye daha katacaktı.",
+  "romanda_yer": "İkinci Bölüm, Bekir’in evdeki son sofrası",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Nisbe” ve “Künye” maddeleri.",
+  "id": "kunye-ve-nisbe",
+  "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Tedvin",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Hadislerin derlenip yazıya geçirilmesi.",
+  "govde": [
+   "Hz. Peygamber’in sözleri ilk kuşaklarda büyük ölçüde ezberle aktarıldı. Bazı sahabîlerin kendi sahifeleri vardı; ama hadislerin resmî bir emirle toplanıp yazıya geçirilmesi, yani tedvin, daha sonraya kalır.",
+   "Kaynaklar bu işi Emevî halifesi Ömer b. Abdülazîz’e (h. 99–101) bağlar. Halife, Medine valisi Ebû Bekir b. Hazm’a hadislerin yazılmasını emreden bir mektup gönderdi. İbn Şihâb ez-Zührî bu dönemde hadisleri ilk derleyen kişi olarak anılır. İbn Abdilber’in aktardığı bir rivayete göre Zührî, Ömer’in emriyle hadisleri defter defter yazdıklarını, halifenin de her bölgeye bir defter gönderdiğini anlatır.",
+   "Romanın İkinci Bölüm’ü bu işin içinde geçer. Bekir, Medine’ye gönderilen talebelerdendir ve görevi rivayetlerin yazılmasına yardım etmektir. Roman, sözün deftere geçerken neyi koruduğunu, neyi kaybettiğini sorar: “söz kalacak, söyleyiş gidecekti.”"
+  ],
+  "kaynak": "İbn Abdilber, Câmiu beyâni’l-ilm; Buhârî, Sahîh, İlim 34; TDV İslâm Ansiklopedisi, “Tedvin” maddesi.",
+  "id": "tedvin",
+  "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Atâ ve divan",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Devlet hazinesinden düzenli olarak verilen pay ve bu payı alanların kayıtlı olduğu defter.",
+  "govde": [
+   "Fetihlerle birlikte beytülmale, yani devlet hazinesine büyük gelir girmeye başladı. Hz. Ömer döneminde bu gelirin dağıtımı için bir defter tutuldu: divan. Divana yazılanlar, İslâm’a giriş sıralarına ve hizmetlerine göre her yıl belli bir pay alırdı. Bu paya atâ denirdi.",
+   "Sahabîler, özellikle erken Müslüman olanlar, divanda üst sıralardaydı. Askerler ve aileleri de kayıtlıydı. Emevîler döneminde divanın dili Arapçaya çevrildi ve atâ, devletin kime ne kadar değer verdiğinin de bir göstergesi oldu.",
+   "Romanın İkinci Bölüm’ünde Şam’daki bir tartışmada kadı çehreli bir adam, karşısındaki ihtiyara sahabîye beytülmalden atâ çıktığını hatırlatır."
+  ],
+  "romanda": "İhtiyar, bilirsin ki sahabiye beytülmalden atâ çıkar.",
+  "romanda_yer": "İkinci Bölüm, Şam’da bir tartışma",
+  "kaynak": "Belâzürî, Fütûhu’l-büldân, “Divan” bahsi; TDV İslâm Ansiklopedisi, “Atâ” ve “Divan” maddeleri.",
+  "id": "ata-ve-divan",
+  "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Kâss (kıssacı)",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Camilerde ve meclislerde öğüt veren kıssalar anlatan hikâyeci.",
+  "govde": [
+   "Erken İslâm şehirlerinde bir grup anlatıcı, mescitlerde ve toplantılarda peygamber kıssaları, öğütler ve ibretli hikâyeler anlatırdı. Bunlara kâss, çoğulu kussâs denirdi.",
+   "Kaynaklarda Hz. Ömer döneminde Temîm ed-Dârî’nin mescitte kıssa anlatmak için izin istediği aktarılır. Emevîler döneminde kıssacılar yaygınlaştı; bazıları valilerin desteğini gördü. Hadisçiler zamanla kıssacılara temkinle yaklaştı, çünkü anlattıklarına kaynağı belirsiz rivayetler karışabiliyordu.",
+   "Romanın İkinci Bölüm’ünde kervan bir menzilde mola verdiğinde bir kıssacı söz alır ve akıllı usta ile budala ustanın hikâyesini anlatır. Dinleyenler hikâyeden farklı şeyler anlar; vali ise kıssa biter bitmez ayağa kalkar."
+  ],
+  "romanda": "Bu kez kıssacı, kâss dedikleri hikâye anlatıcısı çıktı ortaya.",
+  "romanda_yer": "İkinci Bölüm, kervan molada",
+  "kaynak": "Ahmed b. Hanbel, Müsned (Temîm ed-Dârî rivayeti); İbnü’l-Cevzî, Kitâbü’l-kussâs; TDV İslâm Ansiklopedisi, “Kâss” maddesi.",
+  "id": "kass-kissaci",
+  "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Menzil",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kervan yolunda bir günlük yürüyüşün sonunda konaklanan yer.",
+  "govde": [
+   "Arapçada “inilen yer” anlamına gelen menzil, yolcuların geceyi ya da günün sıcağını geçirdiği duraktır. Uzun yollar menzillerle ölçülürdü: iki şehir arası kaç gün değil, kaç menzil diye sorulurdu.",
+   "Emevî döneminde Şam ile Hicaz arasındaki yol üzerinde menziller düzenliydi; kuyular, hanlar ve berid teşkilatının at değiştirme noktaları bu duraklara kurulurdu. Büyük bir kervan için her menzilde su ve erzak önceden hazırlanırdı.",
+   "Romanın İkinci Bölüm’ünde Medine’ye giden kervanın yükü halifenin kâtiplerince menzil menzil hesaplanmıştır. Bekir yol uzadıkça kaç gece yürüdüklerini sayamaz olur."
+  ],
+  "romanda": "Halifenin kâtipleri her menzil için erzakı yazmış, mühürlemiş; hangi konakta kaç deve yükü un açılacak, kaç tulum su dağıtılacak, hepsi defterde.",
+  "romanda_yer": "İkinci Bölüm, kervan hazırlığı",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Menzil” ve “Berîd” maddeleri.",
+  "id": "menzil",
+  "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Hokka ve kalem",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Mürekkep kabı ve kamıştan yontulan yazı kalemi; kâtibin ve talebenin iki aleti.",
+  "govde": [
+   "Erken İslâm döneminde yazı kamış kalemle yazılırdı. Kamışın ucu bıçakla eğik kesilir, ortasından yarılır; yazdıkça yeniden yontulurdu. Mürekkep çoğunlukla isten ya da mazı meyvesinden yapılır, hokka denen küçük kaplarda taşınırdı.",
+   "Divan kâtipleri hokkalarını bellerinde ya da ellerinde taşırdı; bazıları gümüştendi. Hadis talebeleri de hocalarının meclisine hokka, kalem ve parşömen ya da kâğıtla giderdi. Kâğıt bu yıllarda henüz yaygın değildi; Şam’da en çok parşömen ve papirüs kullanılırdı.",
+   "Romanın İkinci Bölüm’ünde Bekir’in heybesinde üç parşömen rulosu, bir hokka ve bir Süryanice kitap vardır. Şam’daki inşaat yüzünden dükkânlarda parşömen azalır, varraklar mürekkebin kurumadan tozlandığından yakınır."
+  ],
+  "romanda": "İçinde üç parşömen rulosu, bir hokka, bir de üstü bezle örtülü o Süryanice kitap.",
+  "romanda_yer": "İkinci Bölüm, Bekir’in heybesi",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Hokka”, “Kalem” ve “Mürekkep” maddeleri.",
+  "id": "hokka-ve-kalem",
+  "tarih": "2026-12-18"
  }
 ]

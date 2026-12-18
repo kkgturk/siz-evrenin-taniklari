@@ -48,5 +48,30 @@
   "soru": "Kendöz tekniği okurdan ne ister?",
   "cevap": "Biraz sabır. Anlatı zaman zaman olayın ortasında durup kahramanın içine döner ve cevabını vermediği sorular bırakır. Bu yerler hikâyeyi yavaşlatmak için değil, okuru da tanık olmaya çağırmak için oradadır. Kendözü “Bekir burada kendine ne soruyor?” diye okumak yeterlidir; cevabı roman değil okur verir.",
   "tarih": "2026-12-17"
+ },
+ {
+  "soru": "Kervan Defteri’ne ne sıklıkla yeni içerik ekleniyor?",
+  "cevap": "Hemen her gün. Yeni kavramlar, tarihten küçük olaylar, sözlük maddeleri ve romandan cümleler yazarların onayından geçtikçe deftere eklenir. Son bir haftada eklenenler “YENİ” işaretiyle görünür.",
+  "tarih": "2026-12-18"
+ },
+ {
+  "soru": "Kitap ne zaman çıkıyor, nereden alabilirim?",
+  "cevap": "Kitap yayın hazırlığında. Çıktığında ilk haber alanlardan olmak için ana sayfadaki istek listesine e-postanızı bırakabilirsiniz; kitap çıkınca size bir kez haber verilir. E-posta yazmak istemezseniz “Bu kitabı istiyorum” düğmesine basmanız da ilgiyi göstermeye yeter.",
+  "tarih": "2026-12-18"
+ },
+ {
+  "soru": "Romanın üç bölümü ayrı ayrı okunabilir mi?",
+  "cevap": "Her bölümün kendi kahramanı ve yolu var, bu yüzden tek başına da okunabilir. Ama roman bir tanıklık zinciri gibi kuruldu: Birinci Bölüm’de anlatılanın kimin ağzından geldiğini Üçüncü Bölüm açar. Bu yüzden sırayla okumanızı öneririz.",
+  "tarih": "2026-12-18"
+ },
+ {
+  "soru": "Kervan Defteri’ndeki tarih notları nereden alınıyor?",
+  "cevap": "Her notun altında kaynağı yazar. Çoğu Taberî, Belâzürî, Buhârî gibi klasik kaynaklara ve TDV İslâm Ansiklopedisi maddelerine dayanır. Kaynaklar arasında farklı rivayet olduğunda bunu notta belirtiriz; emin olunamayan bilgi yazılmaz.",
+  "tarih": "2026-12-18"
+ },
+ {
+  "soru": "Kervan Defteri’ndeki bir sayfayı nasıl paylaşabilirim?",
+  "cevap": "Bir kavramı, olayı ya da yazıyı açtığınızda en altta “Bu sayfayı paylaş” bağlantısı var. Telefonda paylaşım menüsü açılır; bilgisayarda bağlantı kopyalanır. Günün cümlesini de kartın altındaki “Paylaş” düğmesiyle gönderebilirsiniz.",
+  "tarih": "2026-12-18"
  }
 ]
