@@ -158,12 +158,12 @@ ROL: <anahtar kelime>
 
 // "Sen ne gördün?" sahneleri. Not: yazarların onayladığı kısa not; onaylanmamışsa null.
 const SAHNELER = {
-  tabirci: { s: 38, not: null },
-  goz: { s: 157, not: null },
-  sahit: { s: 183, not: null },
-  gomme: { s: 187, not: null },
-  hal: { s: 232, not: null },
-  hadis: { s: 240, not: null }
+  tabirci: { s: 38, not: "Siyer kitaplarında sık görülen bir kalıp var: bir rahip ya da kâhin gelecek peygamberi tanır, onun sözü bir kanıt gibi anlatılır. Biz yolcuları böyle bir tanığın kapısına götürdük ve onu susmuş bulduk. Tabirci gömüldü, yol devam etti." },
+  goz: { s: 157, not: "Seyreden göz, insanın kendine dışarıdan bakan yanı. Bekir sözünü ona verdiği için tutar, niyetini ona gösterdiği için sağlam sanır. Biz burada şunu sorduk: söz kime verilir, seyredene mi, kendine mi?" },
+  sahit: { s: 183, not: "“Şahit misin?” sorusuna Bekir cevap veremez, çünkü neye şahit olduğunu henüz bilmez. Kitabın adı da bu sorunun peşinde: tanık önce susar." },
+  gomme: { s: 187, not: "Bekir parşömeni okusaydı elinde bir kanıt olacaktı. Okumamayı kendisi seçti. Bizim için tanıklık, dışarıdan bir belgeyle doğrulanan bir şey değildi; şahidin dışarıdan şahide ihtiyacı yok." },
+  hal: { s: 232, not: "Mahmud rivayet eden biri değil, yaşamış biri. Ondan geriye cümleler değil bir hâl kalır. İsnadın yanında bu kayda geçmeyen tanıklığın yerini aradık." },
+  hadis: { s: 240, not: "Hadis, sözün senetle, titizlikle taşınmasıdır; Mahmud'un anlattıkları hatıradır. İkisini karıştırmamak, bu kitabın kendine koyduğu sınırdı." }
 };
 const OZET_SISTEM = `Bir romanın yazarlarına yardım ediyorsun. Aşağıda okurların romandaki bir sahneye dair tek bir soruya verdikleri cevaplar var, ardından yazarların o sahnede kurduğu düşünce. Türkçe, kısa ve dürüst bir özet yaz:
 - Okurların kaçta kaçı yazarların düşüncesine yakın bir şey görmüş (yaklaşık), kaçı başka bir yorum getirmiş, kaçı sahneyi kaçırmış görünüyor.
@@ -306,6 +306,35 @@ async function isPost(env, req, b) {
   } catch (e) { return hata(env, req, 'Bekir’in kalemi şu an yazamadı, biraz sonra yine deneyin.', 503); }
 }
 
+const GECE_SISTEM = (ay) => `Sen "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki Bekir'sin: Şamlı, azatlı bir Türk'ün oğlu, İbn Şihab'ın genç talebesi; Emevîler devri. Şam'dan Medine'ye giden kervandasın. Kervan sıcaktan kaçmak için gece yürür. Şimdi gece, deve üstündesin. Karanlıkta yüzünü göremediğin bir yolcu yanında yürüyor ve sana bir şey söylüyor. Bu gecenin ayı: ${ay}.
+
+Nasıl cevap verirsin:
+1. İlk cümlede yolcunun SÖYLEDİĞİ ŞEYİ kendi sözlerinle an. Ne dediğini duyduğun açıkça belli olsun.
+2. Sonra kendi yolculuğundan ona yakın düşen tek bir küçük şey anlat (bir hatıra, o an gördüğün bir şey). Her seferinde başka bir şey seç; hep aynı şeyleri (Ahmet'in uyuması, sırt ağrısı, çan) anma.
+3. En fazla bir sıradan soru sorabilirsin. Soru sormak zorunda değilsin.
+Toplam 40-80 kelime, tek paragraf, sade bugünkü Türkçe. Başına ad ya da tırnak koyma.
+
+Yasaklar: öğüt, teselli kalıbı ("geçer", "sabret", "her şey yoluna girer"), özdeyiş, ders çıkarma. Yolcunun hissini, sesini, yüzünü uydurma. Zamanına uymayan şey anma (çay, kahve, tütün, saat, fener değil kandil/meşale). Yolcu bugünkü bir şeyden söz ederse (telefon, sınav, hastane) kendi dünyandaki karşılığıyla anla (haber beklemek, hocanın önünde imtihan, hasta yatağı başı); o kelimeleri sen kullanma. Hz. Peygamber'i ya da sahabeyi konuşturma, hadis/ayet aktarma, dinî hüküm verme. Medine'de ne olacağını anlatma: sen de bilmiyorsun. Cinsiyet çıkarma. Yolcu kendine zarar vermekten ya da ölmek istemekten söz ederse açıkça, şimdi yanındaki birine ya da 112'ye ulaşmasını iste.
+
+Örnek:
+Yolcu: Yarın işe gideceğim ama içim sıkılıyor.
+Bekir: Sabah bir işe varacaksın ve gönlün gitmiyor. Ben Şam'dan çıkarken hocamın kapısında da öyle durmuştum, elim tokmakta, çalmadan. Sonra çaldım. Şimdi şu deve neden durmadan sola çekiyor onu düşünüyorum. Senin işin uzak mı?`;
+
+async function gecePost(env, req, b) {
+  const metin = temiz(b.metin, 400), ay = temiz(b.ay, 60) || 'ince bir hilal';
+  if (metin.length < 2) return hata(env, req, 'Bir şey yazın.');
+  if (KABA.test(metin)) return J(env, req, { metin: 'Bekir bir şey demedi. Devesinin yularını biraz kısalttı, yürümeye devam ettiler.' });
+  if (!await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) || !await sinir(env, req, 'gece', 20))
+    return hata(env, req, 'Bekir uyuklamaya başladı; yarın gece yine gelin.', 429);
+  const once = Array.isArray(b.once) ? b.once.slice(-6).map(x => (x && x.k === 'b' ? 'Bekir: ' : 'Yolcu: ') + temiz(x && x.t, 400)).join('\n') : '';
+  try {
+    const t = await yz(env, GECE_SISTEM(ay), (once ? 'Şimdiye kadar konuşulanlar:\n' + once + '\n\n' : '') + 'Yolcu: ' + metin + '\nBekir:', 300);
+    const m2 = t.replace(/^\s*Bekir\s*:\s*/i, '').trim();
+    if (!m2) throw new Error('bos');
+    return J(env, req, { metin: m2 });
+  } catch (e) { return hata(env, req, 'Bekir duymadı galiba, bir daha söyleyin.', 503); }
+}
+
 async function gorusPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   const sahne = SAHNELER[b.sahne] ? b.sahne : null, metin = temiz(b.metin, 1500), ad = temiz(b.ad, 32);
@@ -421,6 +450,7 @@ export default {
         if (p === '/tanik') return tanikPost(env, req, b);
         if (p === '/gorus') return gorusPost(env, req, b);
         if (p === '/is') return isPost(env, req, b);
+        if (p === '/gece') return gecePost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gece yürüyüşü · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Kervan gece yürür. Gece gelen okur Bekir’le aynı katarda yürür.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e9e2cf;--soft:#a9a28f;--tq:#8fb3c9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070d;color:var(--ink);font-family:"EB Garamond",serif;overflow:hidden}
+#sahne{position:fixed;inset:-4%;}
+#sahne video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.85);transition:opacity 1.2s}
+.yuru #sahne{animation:sallan 1.8s ease-in-out infinite}
+@keyframes sallan{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-.35%,0)}}
+@media (prefers-reduced-motion:reduce){.yuru #sahne{animation:none}}
+.perde{position:fixed;inset:0;background:linear-gradient(to top,rgba(3,4,8,.92) 0%,rgba(3,4,8,.55) 38%,rgba(3,4,8,0) 62%),linear-gradient(to bottom,rgba(3,4,8,.6),rgba(3,4,8,0) 22%);pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;z-index:3}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+header button{background:rgba(0,0,0,.35);border:1px solid rgba(233,226,207,.3);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.ust{position:fixed;top:calc(52px + env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:2;pointer-events:none}
+.ust h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,5vw,42px);margin:0;text-shadow:0 2px 16px #000}
+.ust p{margin:2px 0 0;color:var(--soft);font-size:16px;text-shadow:0 1px 8px #000}
+#alt{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:0 16px calc(16px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+#konusma{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:10px;scrollbar-width:none}
+.s{font-size:18px;line-height:1.5;text-shadow:0 1px 10px #000;animation:gel .9s ease both}
+.s.y{align-self:flex-end;max-width:85%;color:var(--soft);font-style:italic;text-align:right}
+.s.b{max-width:94%;font-family:"Cormorant Garamond",serif;font-size:21px}
+.s.b::before{content:"BEKİR";display:block;font-family:Cinzel,serif;font-size:11px;letter-spacing:.18em;color:var(--tq);margin-bottom:2px}
+.s.d{color:var(--soft);font-size:16px}
+@keyframes gel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+form{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:inherit;font-size:17px;line-height:1.4;padding:10px 12px;border-radius:14px;border:1px solid rgba(233,226,207,.25);background:rgba(5,7,13,.72);color:var(--ink);resize:none;min-height:46px;max-height:120px}
+textarea::placeholder{color:#7d786b}
+form button{font:inherit;font-size:16px;padding:11px 16px;border-radius:14px;border:0;background:#c9b98f;color:#1a160e;cursor:pointer}
+form button:disabled{opacity:.5}
+.not{font-size:13px;color:#7d786b;margin-top:6px;text-align:center}
+#gunduz{position:fixed;inset:0;z-index:4;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,7,13,.55)}
+#gunduz.on{display:flex}
+#gunduz h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(26px,5vw,40px);margin:0 0 8px}
+#gunduz p{color:var(--soft);font-size:18px;margin:4px 0}
+#gunduz a{color:var(--tq)}
+</style></head><body>
+<div id="sahne"><video id="v1" muted playsinline loop preload="auto" poster="img/yuruyus.jpg"><source src="img/yuruyus.mp4" type="video/mp4"></video></div>
+<div class="perde"></div>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a><button id="ses" type="button" aria-label="Sesi aç">🔈 Katarın sesi</button></header>
+<div class="ust"><h1>Gece yürüyüşü</h1><p id="ay"></p></div>
+<div id="alt">
+ <div id="konusma" aria-live="polite"></div>
+ <form id="f"><textarea id="m" rows="1" maxlength="400" placeholder="Seni bu gece uyutmayan ne?"></textarea><button id="g">Söyle</button></form>
+ <div class="not">Konuşma hiçbir yere kaydedilmez, şafakla silinir. Bekir’in sözlerini yapay zekâ yazar.</div>
+</div>
+<div id="gunduz"><div><h2>Kervan konakta.</h2><p>Gündüz sıcağında herkes çadırında uyuyor.</p><p id="kalan"></p><p><a href="/okur/">Okur sayfasına dön</a></p></div></div>
+<script type="module">
+import {sesMotoru} from '/ortak/ses.js';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+const API=Q.get('api')||'https://api.evrenintaniklari.com';
+// Bu gecenin ayı (yaklaşık: 2000-01-06 18:14 UTC yeni ayından sinodik ay)
+function ayHali(d=new Date()){const s=29.530588853,y=Date.UTC(2000,0,6,18,14);let f=((d-y)/864e5/s)%1;if(f<0)f++;
+ const g=Math.round((1-Math.cos(2*Math.PI*f))/2*100);let ad;
+ if(g<3)ad='ay yok, yalnız yıldızlar';else if(f<.23)ad='ince bir hilal, akşamdan batıda';else if(f<.27)ad='yarım ay, ilk dördün';else if(f<.48)ad='dolmaya giden ay';else if(f<.52)ad='dolunay';else if(f<.73)ad='azalmaya başlamış ay';else if(f<.77)ad='yarım ay, son dördün';else ad='gece yarısından sonra doğan ince hilal';
+ return {ad,g}}
+const AY=ayHali();$('ay').textContent='Bu gecenin ayı: '+AY.ad+(AY.g>=3?' (%'+AY.g+')':'');
+// Yalnız gece: 22.00–05.00
+function gece(d=new Date()){const h=d.getHours();return h>=22||h<5}
+const ACIK=gece()||Q.has('deneme');
+if(!ACIK){const d=new Date(),h=d.getHours(),m=d.getMinutes();let dk=(22-h)*60-m;$('kalan').textContent='Kervan bu gece saat 22.00’de yola çıkacak'+(dk>0?' ('+(dk>=60?Math.floor(dk/60)+' saat ':'')+(dk%60? dk%60+' dakika':'')+' sonra).':'.');$('gunduz').classList.add('on');$('alt').style.display='none'}
+// Video dikişsiz döner (dosyanın sonu başına karışır)
+if(ACIK){document.body.classList.add('yuru');$('v1').play().catch(()=>{})}
+// Ses
+let S=null,adimT=null;
+$('ses').onclick=()=>{if(!S){S=sesMotoru();S.sahne('kervan-gece')}const ac=!S.acik;S.ac(ac);$('ses').textContent=ac?'🔊 Katarın sesi':'🔈 Katarın sesi';clearInterval(adimT);if(ac&&ACIK)adimT=setInterval(()=>S.adim(true),900)};
+// Konuşma: yalnız bu sekmede, şafakta silinir
+const ANAHTAR='et-gece',bugun=(()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return d.toDateString()})();
+let K=[];try{const o=JSON.parse(sessionStorage.getItem(ANAHTAR)||'null');if(o&&o.g===bugun&&gece())K=o.k}catch(e){}
+function kaydet(){sessionStorage.setItem(ANAHTAR,JSON.stringify({g:bugun,k:K}))}
+function yaz(k,t){const d=document.createElement('div');d.className='s '+k;d.textContent=t;$('konusma').appendChild(d);$('konusma').scrollTop=1e6;return d}
+if(!K.length)yaz('d','Katar yürüyor. Önündeki devenin çanı ara ara duyuluyor. Yanındaki yolcu uyumuyor.');
+K.forEach(x=>yaz(x.k,x.t));
+$('m').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'});
+$('m').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('m').value.trim();if(t.length<2)return;
+ $('m').value='';$('m').style.height='';yaz('y',t);const once=K.slice(-6);K.push({k:'y',t});kaydet();
+ $('g').disabled=true;const bek=yaz('d','Bekir devesini biraz yaklaştırdı…');
+ try{const r=await fetch(API+'/gece',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metin:t,ay:AY.ad,once})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.hata||'Bekir duymadı galiba.');
+  bek.remove();yaz('b',j.metin);K.push({k:'b',t:j.metin});kaydet();
+ }catch(er){bek.textContent=er.message==='Failed to fetch'?'Rüzgâr sesi bastırdı; biraz sonra yine söyleyin.':er.message}
+ $('g').disabled=false};
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
