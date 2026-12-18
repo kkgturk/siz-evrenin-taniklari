@@ -89,5 +89,5 @@ let A;function ses(){try{A=A||new AudioContext();const n=A.sampleRate*1.4,b=A.cr
  for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),.6)*(.35+.65*Math.abs(Math.sin(t*37+Math.sin(t*11)*3)))*.5}
  const s=A.createBufferSource();s.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;const g=A.createGain();g.gain.value=.35;s.connect(f).connect(g).connect(A.destination);s.start()}catch(e){}}
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});t.click()},300)}
-</script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</script><script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
 </body></html>

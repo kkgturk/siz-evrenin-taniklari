@@ -332,7 +332,7 @@ fetch('/v/icerik.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   if(localStorage.getItem('et-liste'))$('#bsonuc').textContent='Listedesiniz. Kitap çıkınca haber vereceğiz.';
   $('#bekle').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,p=new URLSearchParams();p.append(bk.ad,f.ad.value.trim());p.append(bk.eposta,f.eposta.value.trim());if(f.onay.checked)p.append(bk.onay,bk.onay_metni);
    const b=f.querySelector('button');b.disabled=true;b.textContent='Gönderiliyor…';
-   try{await fetch(bk.form,{method:'POST',mode:'no-cors',body:p});localStorage.setItem('et-liste','1');kutla();$('#bsonuc').textContent='Teşekkürler! Kitap çıktığı gün size haber vereceğiz.';f.reset();b.textContent='Listedesiniz ✓'}catch(x){b.disabled=false;b.textContent='Listeye yazıl';$('#bsonuc').textContent='Gönderilemedi, bir daha deneyin.'}}}
+   try{await fetch(bk.form,{method:'POST',mode:'no-cors',body:p});localStorage.setItem('et-liste','1');window.istekSay&&window.istekSay('Bekleme listesi kaydı · '+location.pathname);kutla();$('#bsonuc').textContent='Teşekkürler! Kitap çıktığı gün size haber vereceğiz.';f.reset();b.textContent='Listedesiniz ✓'}catch(x){b.disabled=false;b.textContent='Listeye yazıl';$('#bsonuc').textContent='Gönderilemedi, bir daha deneyin.'}}}
  gozle();
 });
 {const t=document.getElementById('tektik');if(t){if(localStorage.getItem('et-tektik')){t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true}t.addEventListener('click',()=>{localStorage.setItem('et-tektik','1');setTimeout(()=>{t.textContent='✓ Sayıldınız, teşekkürler';t.disabled=true;const x=document.getElementById('tkek');if(x)x.style.display='block'},50)})}}
@@ -358,5 +358,5 @@ function sinema(tur,i){const L=[...document.querySelectorAll(tur==='reel'?'.reel
  S.classList.add('ac');requestAnimationFrame(()=>S.classList.add('gor'));document.body.style.overflow='hidden';goster(i)}
 </script>
 <script src="/ortak/istek.js" defer></script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
 </body></html>
