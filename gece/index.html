@@ -82,15 +82,15 @@ if(!ACIK){const d=new Date(),h=d.getHours(),m=d.getMinutes();let dk=(22-h)*60-m;
 let S=null,adimT=null;
 // Gecenin konakları: her biri ~70 sn, sonra öteki sahneye geçilir
 const KONAK=[
- {v:'s0-cikis',ad:'Yola çıkış',ses:'safak',yer:'akşam, kervan konaktan yeni çıktı, meşale yakıldı',an:['Batıda son ışık. Kervanbaşı meşaleyi yaktı, develer birer birer kalktı.','Ahmet yükleri bir daha saydı.']},
+ {v:'s0-cikis',pos:'62% 50%',ad:'Yola çıkış',ses:'safak',yer:'akşam, kervan konaktan yeni çıktı, meşale yakıldı',an:['Batıda son ışık. Kervanbaşı meşaleyi yaktı, develer birer birer kalktı.','Yükler bir daha sayıldı, ipler çekildi.']},
  {v:'yuruyus',ad:'İlk saatler',ses:'kervan-gece',yer:'gecenin ilk saatleri, deve üstünde yürüyorsunuz, önde katar',an:['Devenin başı her adımda biraz sağa, biraz sola gidiyor.','Önde bir çan, arada bir duyuluyor.']},
- {v:'s2-ay',ad:'Ay sırtta',ses:'kervan-gece',yer:'ay yükseldi, katar bir kum sırtı boyunca yürüyor',an:['Ay sırtın üstüne çıktı.','Katarın gölgesi kumda kendinden uzun.']},
+ {v:'s2-ay',pos:'72% 50%',ad:'Ay sırtta',ses:'kervan-gece',yer:'ay yükseldi, katar bir kum sırtı boyunca yürüyor',an:['Ay sırtın üstüne çıktı.','Katarın gölgesi kumda kendinden uzun.']},
  {v:'s3-kilavuz',ad:'Kılavuz',ses:'kervan-gece',yer:'gece yarısı, kılavuz önde yıldızlara bakarak yolu buluyor',an:['Kılavuz başını kaldırdı, bir yıldıza baktı.','Devesini biraz sola çevirdi. Arkadakiler de sola döndü.']},
  {v:'s4-gecit',ad:'Kayalık geçit',ses:'kervan-gece',yer:'gecenin son saatleri, kara kayaların arasındaki dar geçitten geçiliyor',an:['Kayaların arasında ses daralıyor.','Meşalenin ışığı taşa vurup geri dönüyor.']},
  {v:'s5-safak',ad:'Şafak',ses:'vaha',yer:'şafak sökerken kervan hurmalıktaki konağa yaklaşıyor',an:['Doğu ağarıyor.','Hurmalık görününce develer kendiliğinden yavaşladı.']}
 ];
 const SURE=+(Q.get('sure')||70);document.documentElement.style.setProperty('--sure',SURE+'s');
-const VID=KONAK.map(k=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='img/'+k.v+'.jpg';v.src='img/'+k.v+'.mp4';$('sahne').appendChild(v);return v});
+const VID=KONAK.map(k=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='img/'+k.v+'.jpg';v.src='img/'+k.v+'.mp4';if(k.pos)v.style.objectPosition=k.pos;$('sahne').appendChild(v);return v});
 $('yol').innerHTML=KONAK.map(()=>'<i><b></b></i>').join('')+'<button id="sonraki" type="button">sonraki ›</button>';
 const BAR=[...document.querySelectorAll('#yol b')];
 const YK='et-gece-yol';let bas=+(sessionStorage.getItem(YK)||0);if(!bas||!gece()&&!Q.has('deneme')){bas=Date.now();sessionStorage.setItem(YK,bas)}
