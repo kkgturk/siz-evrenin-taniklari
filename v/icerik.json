@@ -190,6 +190,11 @@
  },
  "videolar": [
   {
+   "baslik": "Kendöz nedir?",
+   "video": "/v/video/reels-60-kendoz.mp4",
+   "kapak": "/v/video/reels-60-kendoz.jpg"
+  },
+  {
    "baslik": "Sayfaların arasında kapılar var",
    "video": "/v/video/reels-38-kapilar.mp4",
    "kapak": "/v/video/reels-38-kapilar.jpg"
@@ -555,6 +560,11 @@
   {
    "baslik": "Evrenin yetim tanıkları",
    "id": "1e-dJk4W5VA",
+   "yayin": "2026-12-28T19:00:00+03:00"
+  },
+  {
+   "baslik": "Kendöz nedir?",
+   "id": "0-nVvgpKsWE",
    "yayin": "2026-12-28T19:00:00+03:00"
   },
   {
