@@ -59,6 +59,7 @@ export function sesMotoru(){
  const TARIF={
   pazar:{k:{ugultu:.32,ruzgar:.03},o:[[ses1,1.6,()=>({f0:110+Math.random()*120,vol:.035+Math.random()*.03,pn:Math.random()*1.6-.8}),()=>.8+Math.random()*1.8],[ses1,.18,()=>({f0:150+Math.random()*60,vol:.09,pn:Math.random()-.5,bagir:true}),()=>.8+Math.random()*.6],[bakir,.35],[esek,.035],[gicirti,.05]]},
   insaat:{k:{ugultu:.22,ruzgar:.05},o:[[keski,1.1],[taslik,.12],[gicirti,.35],[ses1,.25,()=>({f0:120+Math.random()*50,vol:.08,pn:Math.random()-.5,bagir:true}),()=>.5],[ses1,.8,()=>({f0:110+Math.random()*90,vol:.03,pn:Math.random()*1.4-.7}),()=>1.5]]},
+  sessiz:{k:{},o:[]},
   sokak:{k:{ugultu:.07,ruzgar:.06},o:[[kus,.12],[ses1,.06,()=>({f0:140,vol:.02,pn:.6}),()=>1.2],[gicirti,.02]]},
   dukkan:{k:{oda:.25,ugultu:.05},o:[[ses1,.15,()=>({f0:120+Math.random()*30,vol:.03,pn:Math.random()-.5}),()=>1.5],[gicirti,.06]]},
   avlu:{k:{su:.12,ugultu:.02},o:[[kus,.45],[damla,1.5]]},
