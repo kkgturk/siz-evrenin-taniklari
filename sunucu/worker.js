@@ -158,7 +158,7 @@ ROL: <anahtar kelime>
 
 // "Sen ne gördün?" sahneleri. Not: yazarların onayladığı kısa not; onaylanmamışsa null.
 const SAHNELER = {
-  tabirci: { s: 38, not: null },
+  tabirci: { s: 38, not: "Siyer kitaplarında sık görülen bir kalıp var: bir rahip ya da kâhin gelecek peygamberi tanır, onun sözü bir kanıt gibi anlatılır. Biz yolcuları böyle bir tanığın kapısına götürdük ve onu susmuş bulduk. Tabirci gömüldü, yol devam etti." },
   goz: { s: 157, not: null },
   sahit: { s: 183, not: null },
   gomme: { s: 187, not: null },
