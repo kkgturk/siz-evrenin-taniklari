@@ -393,13 +393,36 @@ async function tanikPost(env, req, b) {
   } catch (e) { return hata(env, req, 'Kalem şu an yazamadı, biraz sonra yine deneyin.', 503); }
 }
 
+// "Birlikte Medine'ye yürüyoruz": okurların günlük adımları tek kervanı ilerletir.
+async function yuruToplam(env, sahip) {
+  const t = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COUNT(DISTINCT sahip) AS okur FROM adim').first();
+  const g = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COUNT(*) AS okur FROM adim WHERE gun=?').bind(GUN()).first();
+  const o = { adim: t.adim, okur: t.okur, bugun: g.adim, bugunOkur: g.okur };
+  if (kimlikOk(sahip)) {
+    const b = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COALESCE(SUM(CASE WHEN gun=? THEN adim END),0) AS bugun FROM adim WHERE sahip=?').bind(GUN(), sahip).first();
+    o.sen = b.adim; o.senBugun = b.bugun;
+  }
+  return o;
+}
+async function yuruGet(env, req) {
+  return J(env, req, await yuruToplam(env, new URL(req.url).searchParams.get('sahip')));
+}
+async function yuruPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  const adim = Math.max(0, Math.min(60000, Math.floor(+b.adim || 0)));
+  if (!await sinir(env, req, 'yuru', 400)) return hata(env, req, 'Bugünlük yeter.', 429);
+  if (adim > 0) await env.DB.prepare('INSERT INTO adim(sahip,gun,adim) VALUES(?,?,?) ON CONFLICT(sahip,gun) DO UPDATE SET adim=MAX(adim, excluded.adim)').bind(b.sahip, GUN(), adim).run();
+  return J(env, req, await yuruToplam(env, b.sahip));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
     env.DB.prepare('DELETE FROM yolcu WHERE id=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM mektup WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -460,6 +483,7 @@ export default {
         if (p === '/kervan') return kervanGet(env, req);
         if (p === '/mektuplar') return mektuplarGet(env, req);
         if (p === '/cizgiler') return cizgilerGet(env, req);
+        if (p === '/yuru') return yuruGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -474,7 +498,8 @@ export default {
         if (p === '/gorus') return gorusPost(env, req, b);
         if (p === '/is') return isPost(env, req, b);
         if (p === '/gece') return gecePost(env, req, b);
-    if (p === '/kaya') return kayaPost(env, req, b);
+        if (p === '/kaya') return kayaPost(env, req, b);
+        if (p === '/yuru') return yuruPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

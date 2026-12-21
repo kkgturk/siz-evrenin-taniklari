@@ -44,3 +44,11 @@ CREATE TABLE IF NOT EXISTS gorus (
   zaman INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS gorus_sahne ON gorus(sahne, zaman);
+
+-- "Birlikte Medine'ye yürüyoruz": okur başına günlük adım (yalnız sayı; konum tutulmaz)
+CREATE TABLE IF NOT EXISTS adim (
+  sahip TEXT NOT NULL,
+  gun TEXT NOT NULL,
+  adim INTEGER NOT NULL,
+  PRIMARY KEY (sahip, gun)
+);

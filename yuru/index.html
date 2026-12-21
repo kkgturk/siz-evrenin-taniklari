@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Birlikte Medine’ye · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Okurların gerçek adımları tek bir kervanı Şam’dan Medine’ye yürütüyor.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16110a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#efe5cf;--soft:#b5a88d;--alt:#d4ac5c;--yesil:#7fae86}
+*{box-sizing:border-box}
+html,body{margin:0;background:#16110a;color:var(--ink);font-family:"EB Garamond",serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 4px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,7vw,46px);margin:8px 0 2px;text-align:center}
+.alt{color:var(--soft);text-align:center;margin:0 0 14px;font-size:17px;line-height:1.5}
+#durum{text-align:center;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.35;margin:6px 0 12px}
+#durum b{color:var(--alt);font-weight:600}
+.harita{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.harita img{width:100%;height:auto;display:block}
+.harita svg{position:absolute;inset:0;width:100%;height:100%}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sayilar div{background:rgba(255,255,255,.04);border:1px solid rgba(239,229,207,.12);border-radius:10px;padding:10px 6px;text-align:center}
+.sayilar b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--ink)}
+.sayilar span{font-size:13px;color:var(--soft)}
+.kutu{background:rgba(255,255,255,.04);border:1px solid rgba(239,229,207,.14);border-radius:14px;padding:16px;margin:14px 0}
+.kutu h2{font-family:Cinzel,serif;font-size:13px;letter-spacing:.16em;color:var(--alt);margin:0 0 8px;font-weight:500}
+#canli{font-family:"Cormorant Garamond",serif;font-size:56px;text-align:center;line-height:1;margin:6px 0}
+#canli small{display:block;font-size:16px;color:var(--soft);font-family:"EB Garamond",serif;margin-top:4px}
+button{background:var(--alt);color:#1b1307;border:0;border-radius:24px;padding:12px 22px;font:inherit;font-size:18px;cursor:pointer}
+button.ikinci{background:none;color:var(--ink);border:1px solid rgba(239,229,207,.35)}
+.ort{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.satir{display:flex;gap:8px;margin-top:8px}
+.satir input{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(239,229,207,.22);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:18px}
+.k{font-size:15px;color:var(--soft);line-height:1.5;margin:8px 0 0}
+#konaklar{list-style:none;padding:0;margin:0}
+#konaklar li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(239,229,207,.08);cursor:pointer}
+#konaklar li img{width:56px;height:56px;border-radius:8px;object-fit:cover;filter:grayscale(1) brightness(.45)}
+#konaklar li.var img{filter:none}
+#konaklar li div{flex:1}
+#konaklar li b{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;display:block}
+#konaklar li span{font-size:14px;color:var(--soft)}
+#konaklar li.var span{color:var(--yesil)}
+#perde{position:fixed;inset:0;background:rgba(8,6,3,.86);display:none;align-items:center;justify-content:center;z-index:9;padding:18px}
+#perde .ic{max-width:520px;width:100%;background:#1d160d;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #000}
+#perde img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+#perde .y{padding:16px 18px 18px}
+#perde h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;margin:0 0 4px}
+#perde p{margin:0 0 12px;font-size:18px;line-height:1.5}
+#perde small{color:var(--alt);font-family:Cinzel,serif;letter-spacing:.14em;font-size:11px}
+.not{font-size:13px;color:var(--soft);text-align:center;margin-top:16px;line-height:1.5}
+@keyframes nabiz{0%,100%{r:7}50%{r:10}}
+#deve{animation:nabiz 1.6s ease-in-out infinite}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+<main>
+<h1>Birlikte Medine’ye</h1>
+<p class="alt">Bütün okurların gerçek adımları tek bir kervanı yürütüyor. Şam’dan Medine’ye yaklaşık 1.300 kilometre.</p>
+<p id="durum">Kervanın yeri hesaplanıyor…</p>
+
+<div class="harita"><img src="/haritalar/img/sam-medine.webp" alt="Şam’dan Medine’ye kervan yolu haritası" width="1608" height="2168">
+<svg viewBox="0 0 700 943" aria-hidden="true"><polyline id="yurunen" fill="none" stroke="#c8202a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle id="deve" r="8" fill="#c8202a" stroke="#fff5dc" stroke-width="3"/></svg></div>
+
+<div class="sayilar">
+<div><b id="s-okur">–</b><span>okur yürüdü</span></div>
+<div><b id="s-km">–</b><span>km yol alındı</span></div>
+<div><b id="s-bugun">–</b><span>km bugün</span></div>
+</div>
+
+<div class="kutu">
+<h2>SENİN ADIMLARIN</h2>
+<div id="canli">0<small>bugün kervana kattığın adım</small></div>
+<div class="ort"><button id="basla">Yürümeye başla</button></div>
+<p class="k" id="ipucu">Telefonu cebine koy ve yürü. Bu sayfa açık kaldıkça adımlarını sayar, ekran kararmaz.</p>
+<div class="satir"><input id="elle" type="number" inputmode="numeric" min="0" max="60000" placeholder="Telefonunun saydığı bugünkü adım"><button class="ikinci" id="ekle">Ekle</button></div>
+<p class="k">Sağlık uygulaman bugün kaç adım saydıysa onu da yazabilirsin. İkisinden büyük olanı sayılır.</p>
+<p class="k" id="pay"></p>
+</div>
+
+<div class="kutu">
+<h2>KONAKLAR</h2>
+<ul id="konaklar"></ul>
+</div>
+
+<p class="not">Sunucuya yalnız günlük adım sayın gider. Konumun ve hareket verin telefonundan çıkmaz. Kervan her okurun adımıyla, gece gündüz yürür.</p>
+</main>
+<div id="perde"><div class="ic"><img id="p-img" alt=""><div class="y"><small id="p-ust"></small><h3 id="p-ad"></h3><p id="p-metin"></p><button id="p-kapa" class="ikinci">Yola devam</button></div></div></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const API=Q.get('api')||'https://api.evrenintaniklari.com';
+const $=id=>document.getElementById(id);
+const ADIM_M=.75, TOPLAM_KM=1330;
+// Konaklar: yol üzerindeki km'si, haritadaki yeri (700x943), metin. Yalnız yer anlatılır, romanın olayı anlatılmaz.
+const KONAK=[
+ {ad:'Şam',den:'’dan',e:'’a',km:0,p:[275,95],r:'sam',m:'Emevîlerin başkenti. Yükler bağlandı, develer kalktı. Önde aşağı yukarı bir aylık yol var.'},
+ {ad:'Busrâ',den:'’dan',e:'’ya',km:110,p:[283,172],r:'busra',m:'Havran ovasının kara bazalttan şehri. Şam’dan sonra kervanların ilk büyük durağı; çarşısında yük alınıp verilir.'},
+ {ad:'Maân',den:'’dan',e:'’a',km:430,p:[228,365],r:'maan',m:'Şam diyarının güney ucu. Buradan sonra kuyular seyrekleşir, yol çöle açılır.'},
+ {ad:'Tebük',den:'’ten',e:'’e',km:650,p:[290,517],r:'tebuk',m:'Hurmalıklar ve kuyular. Kervan su doldurur, develer gölgede çöker.'},
+ {ad:'Hicr',den:'’den',e:'’e',km:960,p:[393,650],r:'hicr',m:'Kayalara oyulmuş eski yapılar. Kervan burada oyalanmaz, sularından içmez, hızla geçer.'},
+ {ad:'Vâdi’l-Kurâ',den:'’dan',e:'’ya',km:1010,p:[405,693],r:'vadi',m:'Hurma bahçeleriyle uzanan vadi. Hicaz yolunun yeşil durağı.'},
+ {ad:'Harre',den:'’den',e:'’ye',km:1270,p:[490,790],r:'harre',m:'Medine’yi çeviren kara lav taşlığı. Develer bu taşlarda yavaşlar, adımlar kısalır.'},
+ {ad:'Medine',den:'’den',e:'’ye',km:1330,p:[510,838],r:'medine',m:'Yolun sonu. Uzakta hurmalıklar görünüyor.'}];
+// Yolun kıvrımları için ara noktalar (konaklar arasında)
+const ARA={2:[[268,250],[245,300]],3:[[240,440]],4:[[330,585]],6:[[450,750]]};
+// Her konak arasını piksele göre km'ye böl
+const YOL=[];KONAK.forEach((k,i)=>{if(!i){YOL.push({p:k.p,km:0});return}
+ const pts=[KONAK[i-1].p,...(ARA[i]||[]),k.p];let L=0;const d=[];for(let j=1;j<pts.length;j++){const l=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);d.push(l);L+=l}
+ let acc=0;for(let j=1;j<pts.length;j++){acc+=d[j-1];YOL.push({p:pts[j],km:KONAK[i-1].km+(k.km-KONAK[i-1].km)*acc/L})}});
+function konum(km){const pts=[YOL[0].p];for(let i=1;i<YOL.length;i++){const a=YOL[i-1],b=YOL[i];if(km>=b.km){pts.push(b.p);continue}
+ const t=(km-a.km)/(b.km-a.km);const p=[a.p[0]+(b.p[0]-a.p[0])*t,a.p[1]+(b.p[1]-a.p[1])*t];pts.push(p);return pts}return pts}
+const fmt=n=>Math.round(n).toLocaleString('tr-TR');
+const km1=n=>(n).toLocaleString('tr-TR',{maximumFractionDigits:n<10?1:0});
+
+// Okur kimliği (yalnız bu sayfa için, rastgele)
+let sahip=localStorage.getItem('et-yuru-id');if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('et-yuru-id',sahip)}
+const gunAd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let G=JSON.parse(localStorage.getItem('et-adim')||'{}');if(G.gun!==gunAd())G={gun:gunAd(),canli:0,elle:0};
+const sakla=()=>localStorage.setItem('et-adim',JSON.stringify(G));
+const bugunum=()=>Math.max(G.canli,G.elle);
+let gonderilen=-1,son=null;
+
+function ciz(t){son=t;
+ const km=t.adim*ADIM_M/1000, tur=Math.floor(km/TOPLAM_KM), yol=km-tur*TOPLAM_KM;
+ const pts=konum(yol);$('yurunen').setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+ const u=pts[pts.length-1];$('deve').setAttribute('cx',u[0]);$('deve').setAttribute('cy',u[1]);
+ const once=KONAK.filter(k=>k.km<=yol).pop(),sonra=KONAK.find(k=>k.km>yol);
+ $('durum').innerHTML=(tur?`<b>${tur}.</b> kervan Medine’ye vardı. Şimdi yeni kervan yolda. `:'')+(sonra?`Kervan <b>${once.ad}</b>${once.den} çıktı. <b>${sonra.ad}</b>${sonra.e} ${km1(sonra.km-yol)} km kaldı.`:'Kervan Medine’de.');
+ $('s-okur').textContent=fmt(t.okur);$('s-km').textContent=fmt(km);$('s-bugun').textContent=km1(t.bugun*ADIM_M/1000);
+ if(t.sen!=null)$('pay').textContent=t.sen?`Bu yolun ${km1(t.sen*ADIM_M/1000)} kilometresi senin adımların.`:'';
+ const ul=$('konaklar');ul.innerHTML='';KONAK.forEach(k=>{const v=k.km<=yol||tur>0;const li=document.createElement('li');if(v)li.className='var';
+  li.innerHTML=`<img src="img/${k.r}.webp" alt="" loading="lazy"><div><b></b><span></span></div>`;li.querySelector('b').textContent=k.ad;
+  li.querySelector('span').textContent=v?'Kervan buradan geçti':`${fmt(k.km)}. km · ${km1(k.km-yol)} km kaldı`;
+  if(v)li.onclick=()=>ac(k,false);ul.appendChild(li)});
+ // Son gelişten beri yeni konağa varıldıysa göster
+ const eski=+localStorage.getItem('et-yuru-km')||0;localStorage.setItem('et-yuru-km',km);
+ const yeni=KONAK.filter(k=>k.km>0&&k.km+tur*TOPLAM_KM>eski&&k.km+tur*TOPLAM_KM<=km).pop();
+ if(yeni&&eski>0)ac(yeni,true);
+}
+function ac(k,vardi){$('p-img').src='img/'+k.r+'.webp';$('p-ad').textContent=k.ad;$('p-metin').textContent=k.m;
+ $('p-ust').textContent=vardi?'KERVAN VARDI':fmt(k.km)+'. KİLOMETRE';$('perde').style.display='flex'}
+$('p-kapa').onclick=()=>$('perde').style.display='none';
+
+async function gonder(keep){const n=bugunum();if(n===gonderilen)return;
+ try{const r=await fetch(API+'/yuru',{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,adim:n})});
+  if(r.ok){gonderilen=n;ciz(await r.json())}}catch(e){}}
+async function yukle(){try{const r=await fetch(API+'/yuru?sahip='+sahip);if(r.ok)ciz(await r.json())}catch(e){$('durum').textContent='Kervanın yerine şu an ulaşılamıyor.'}}
+
+function goster(){$('canli').firstChild.nodeValue=fmt(bugunum())}
+
+// Adım sayacı: ivmeölçer tepelerini sayar
+let olay=0,sayiyor=false,lp=0,taban=9.8,yukari=false,sonAdim=0,kilit=null,ses=null;
+function hareket(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;olay++;
+ const m=Math.hypot(a.x,a.y,a.z);lp=lp*.75+m*.25;taban=taban*.985+lp*.015;const t=performance.now();
+ if(!yukari&&lp>taban+1.1&&t-sonAdim>280){yukari=true;sonAdim=t;if(G.gun!==gunAd()){G={gun:gunAd(),canli:0,elle:0}}G.canli++;sakla();goster();if(G.canli%100===0)can()}
+ else if(yukari&&lp<taban)yukari=false}
+function can(){try{ses=ses||new AudioContext();const o=ses.createOscillator(),g=ses.createGain();o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,ses.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ses.currentTime+1.4);o.connect(g).connect(ses.destination);o.start();o.stop(ses.currentTime+1.5)}catch(e){}}
+$('basla').onclick=async()=>{
+ if(sayiyor){sayiyor=false;removeEventListener('devicemotion',hareket);$('basla').textContent='Yürümeye başla';if(kilit){kilit.release();kilit=null}gonder();return}
+ let izin='granted';try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')izin=await DeviceMotionEvent.requestPermission()}catch(e){}
+ olay=0;addEventListener('devicemotion',hareket);sayiyor=true;$('basla').textContent='Dur';can();
+ try{kilit=await navigator.wakeLock.request('screen')}catch(e){}
+ setTimeout(()=>{if(sayiyor&&!olay)$('ipucu').textContent=izin!=='granted'?'Hareket izni verilmedi. Adımlarını aşağıya elle yazabilirsin.':'Bu cihaz hareketi bildirmiyor. Adımlarını aşağıya elle yazabilirsin.'},5000)};
+$('ekle').onclick=()=>{const n=Math.min(60000,Math.max(0,parseInt($('elle').value)||0));if(!n)return;G.elle=Math.max(G.elle,n);sakla();goster();$('elle').value='';gonder()};
+setInterval(()=>{if(sayiyor)gonder()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)gonder(true);else if(sayiyor&&!kilit)navigator.wakeLock?.request('screen').then(k=>kilit=k).catch(()=>{})});
+goster();yukle();if(bugunum()>0)gonder();
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
