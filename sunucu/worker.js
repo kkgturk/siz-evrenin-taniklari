@@ -335,6 +335,29 @@ async function gecePost(env, req, b) {
   } catch (e) { return hata(env, req, 'Bekir duymadı galiba, bir daha söyleyin.', 503); }
 }
 
+const KAYA_SISTEM = (yer) => `Sen "Siz Evrenin Tanıkları Susarsınız Söze" romanındaki Bekir'sin: Şamlı, azatlı bir Türk'ün oğlu, İbn Şihab'ın genç talebesi; Emevîler devri. Şam'dan Medine'ye giden kervandasın. Kervan gece yürür. Bu gece kervan ${yer} geçiyor. Yolun kenarındaki taşta, senden önce geçmiş bir yolcunun kazıdığı bir satır gördün. Satırı okuyorsun.
+
+Nasıl yazarsın:
+1. İlk cümlede taşta ne yazdığını kendi sözlerinle an; okuduğun belli olsun.
+2. Sonra o satırın sende uyandırdığı tek bir küçük şey: o an yaptığın bir hareket ya da kendi yolculuğundan bir anı. Her seferinde başka şey.
+3. Soru sorma. Kazıyana seslenme; o çoktan geçip gitti.
+Toplam 30-60 kelime, tek paragraf, sade bugünkü Türkçe, geçmiş zaman ("durdum", "okudum"). Başına ad ya da tırnak koyma.
+
+Yasaklar: öğüt, teselli, özdeyiş, ders çıkarma. Kazıyanın yüzünü, yaşını, cinsiyetini uydurma. Zamanına uymayan şey anma (çay, kahve, tütün, saat, fener, tesbih). Satırda bugünkü bir şey varsa (telefon, sınav, hastane) kendi dünyandaki karşılığıyla anla, o kelimeleri kullanma. Hz. Peygamber'i ya da sahabeyi konuşturma, hadis/ayet aktarma. Medine'de ne olacağını anlatma. Satırda kendine zarar verme ya da ölmek isteme varsa yalnız şunu yaz: "Taşın önünde durdum. Bunu yazan kimse, yanında biri olsun isterdim. Bunu okuyan sensen, şimdi birine ya da 112'ye ulaş."`;
+
+async function kayaPost(env, req, b) {
+  const soz = temiz(b.soz, 120), yer = temiz(b.yer, 120) || 'yolun kenarından';
+  if (soz.length < 3) return hata(env, req, 'Taşa bir şey yazın.');
+  if (KABA.test(soz)) return J(env, req, { metin: 'Bekir taşın önünden geçti, durmadı.' });
+  if (!await genelSinir(env, 'yz', +(env.YZ_GUNLUK || 300)) || !await sinir(env, req, 'kaya', 15))
+    return hata(env, req, 'Kervan bu gece başka yoldan gitti; yarın yine yazın.', 429);
+  try {
+    const t = (await yz(env, KAYA_SISTEM(yer), 'Taştaki satır: ' + soz + '\nBekir:', 220)).replace(/^\s*Bekir\s*:\s*/i, '').trim();
+    if (!t) throw new Error('bos');
+    return J(env, req, { metin: t });
+  } catch (e) { return hata(env, req, 'Kervan oradan geçmedi; bir daha deneyin.', 503); }
+}
+
 async function gorusPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   const sahne = SAHNELER[b.sahne] ? b.sahne : null, metin = temiz(b.metin, 1500), ad = temiz(b.ad, 32);
@@ -370,13 +393,36 @@ async function tanikPost(env, req, b) {
   } catch (e) { return hata(env, req, 'Kalem şu an yazamadı, biraz sonra yine deneyin.', 503); }
 }
 
+// "Birlikte Medine'ye yürüyoruz": okurların günlük adımları tek kervanı ilerletir.
+async function yuruToplam(env, sahip) {
+  const t = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COUNT(DISTINCT sahip) AS okur FROM adim').first();
+  const g = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COUNT(*) AS okur FROM adim WHERE gun=?').bind(GUN()).first();
+  const o = { adim: t.adim, okur: t.okur, bugun: g.adim, bugunOkur: g.okur };
+  if (kimlikOk(sahip)) {
+    const b = await env.DB.prepare('SELECT COALESCE(SUM(adim),0) AS adim, COALESCE(SUM(CASE WHEN gun=? THEN adim END),0) AS bugun FROM adim WHERE sahip=?').bind(GUN(), sahip).first();
+    o.sen = b.adim; o.senBugun = b.bugun;
+  }
+  return o;
+}
+async function yuruGet(env, req) {
+  return J(env, req, await yuruToplam(env, new URL(req.url).searchParams.get('sahip')));
+}
+async function yuruPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  const adim = Math.max(0, Math.min(60000, Math.floor(+b.adim || 0)));
+  if (!await sinir(env, req, 'yuru', 400)) return hata(env, req, 'Bugünlük yeter.', 429);
+  if (adim > 0) await env.DB.prepare('INSERT INTO adim(sahip,gun,adim) VALUES(?,?,?) ON CONFLICT(sahip,gun) DO UPDATE SET adim=MAX(adim, excluded.adim)').bind(b.sahip, GUN(), adim).run();
+  return J(env, req, await yuruToplam(env, b.sahip));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
     env.DB.prepare('DELETE FROM yolcu WHERE id=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM mektup WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -437,6 +483,7 @@ export default {
         if (p === '/kervan') return kervanGet(env, req);
         if (p === '/mektuplar') return mektuplarGet(env, req);
         if (p === '/cizgiler') return cizgilerGet(env, req);
+        if (p === '/yuru') return yuruGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -451,6 +498,8 @@ export default {
         if (p === '/gorus') return gorusPost(env, req, b);
         if (p === '/is') return isPost(env, req, b);
         if (p === '/gece') return gecePost(env, req, b);
+        if (p === '/kaya') return kayaPost(env, req, b);
+        if (p === '/yuru') return yuruPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);
