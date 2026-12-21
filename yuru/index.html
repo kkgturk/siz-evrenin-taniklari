@@ -126,7 +126,7 @@ function ciz(t){son=t;
  const pts=konum(yol);$('yurunen').setAttribute('points',pts.map(p=>p.join(',')).join(' '));
  const u=pts[pts.length-1];$('deve').setAttribute('cx',u[0]);$('deve').setAttribute('cy',u[1]);
  const once=KONAK.filter(k=>k.km<=yol).pop(),sonra=KONAK.find(k=>k.km>yol);
- $('durum').innerHTML=(tur?`<b>${tur}.</b> kervan Medine’ye vardı. Şimdi yeni kervan yolda. `:'')+(sonra?`Kervan <b>${once.ad}</b>${once.den} çıktı. <b>${sonra.ad}</b>${sonra.e} ${km1(sonra.km-yol)} km kaldı.`:'Kervan Medine’de.');
+ $('durum').innerHTML=(tur?`<b>${tur}.</b> kervan Medine’ye vardı. Şimdi yeni kervan yolda. `:'')+(yol<0.5&&!tur?'Kervan Şam’da, yükler bağlı. İlk adımları bekliyor.':sonra?`Kervan <b>${once.ad}</b>${once.den} çıktı. <b>${sonra.ad}</b>${sonra.e} ${km1(sonra.km-yol)} km kaldı.`:'Kervan Medine’de.');
  $('s-okur').textContent=fmt(t.okur);$('s-km').textContent=fmt(km);$('s-bugun').textContent=km1(t.bugun*ADIM_M/1000);
  if(t.sen!=null)$('pay').textContent=t.sen?`Bu yolun ${km1(t.sen*ADIM_M/1000)} kilometresi senin adımların.`:'';
  const ul=$('konaklar');ul.innerHTML='';KONAK.forEach(k=>{const v=k.km<=yol||tur>0;const li=document.createElement('li');if(v)li.className='var';
