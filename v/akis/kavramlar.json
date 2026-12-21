@@ -292,5 +292,65 @@
   "kaynak": "TDV İslâm Ansiklopedisi, “Hokka”, “Kalem” ve “Mürekkep” maddeleri.",
   "id": "hokka-ve-kalem",
   "tarih": "2026-12-18"
+ },
+ {
+  "ad": "Süryanice",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Doğu Hristiyanlarının yazı ve ibadet dili; Aramicenin bir kolu.",
+  "govde": [
+   "Süryanice, Aramicenin Urfa (Edessa) çevresinde gelişen yazı dilidir. Milattan sonraki ilk yüzyıllardan itibaren Suriye, Mezopotamya ve İran’daki Hristiyanların kilise ve ilim dili oldu. Kendine özgü bir alfabesi vardır ve sağdan sola yazılır.",
+   "Emevî Şam’ında Arapça devletin dili olmaya başlasa da Süryanice hâlâ kiliselerde, manastırlarda ve kitap çevrelerinde yaşıyordu. Yunanca felsefe ve tıp eserlerinin önemli bir kısmı Arapçaya daha sonra Süryanice üzerinden geçecekti.",
+   "Romanın İkinci Bölüm’ünde Bekir, Şam’daki bir varrak dükkânında Süryanice bir parşömen alır ve bu dili sökmeye çalışır. Parşömende ne yazdığını roman açıklamaz; Bekir’in onunla ne yaptığı ise hikâyenin önemli bir yerinde karşınıza çıkar."
+  ],
+  "romanda": "Bekir alçak sesle söyledi: Süryanice ile Arapçanın yan yana yazıldığı bir metin gerekiyordu ona.",
+  "romanda_yer": "İkinci Bölüm, Şam",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Süryânîler” ve “Süryânîce” maddeleri.",
+  "id": "suryanice",
+  "tarih": "2026-12-21"
+ },
+ {
+  "ad": "Berid",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Devletin haber ve ulak teşkilatı; yol boyunca kurulmuş menzil konakları.",
+  "govde": [
+   "Berid, İslam devletlerinde merkez ile vilayetler arasında haber, mektup ve resmî emir taşıyan ulak teşkilatıdır. Ana yollar üzerinde belli aralıklarla konaklar kurulur, her konakta dinlenmiş binek hayvanları beklerdi. Ulak bir konağa varınca hayvanını değiştirip yoluna devam ederdi.",
+   "Kaynaklar bu teşkilatın İslam öncesinde Sâsânî ve Bizans yönetimlerinde de bulunduğunu, Emevîler döneminde Muâviye ve Abdülmelik b. Mervân zamanında düzenli bir yapıya kavuştuğunu kaydeder. Berid görevlileri yalnız mektup taşımaz, valilerin ve yolların durumunu da merkeze bildirirdi.",
+   "Romanda berid, Şam’dan Medine’ye uzanan yolculuğun hazırlığında anılır: kervan yola çıkmadan aylar önce, yol boyunca konaklar, sarnıçlar ve ambarlar hazırlanmıştır."
+  ],
+  "romanda": "Berid yolunun konakları hazırmış; her konakta kervanı bekleyen görevliler, su sarnıçları, ahırlar…",
+  "romanda_yer": "İkinci Bölüm, Şam",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Berîd” maddesi.",
+  "id": "berid",
+  "tarih": "2026-12-21"
+ },
+ {
+  "ad": "Şurta",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Halife ve valilerin emrindeki asayiş kuvveti; şehirde düzeni koruyan muhafızlar.",
+  "govde": [
+   "Şurta, erken İslam devletlerinde şehir içi düzeni sağlayan, suçluları yakalayan ve yöneticinin emirlerini uygulayan kuvvettir. Başındaki kişiye sâhibü’ş-şurta denirdi. Kaynaklar bu kurumun Hz. Ali döneminde belirginleştiğini, Emevîler zamanında başkentte ve vilayet merkezlerinde düzenli bir teşkilata dönüştüğünü kaydeder.",
+   "Şurta askerleri sefere çıkan ordudan ayrıydı; işleri çarşıda, camide, kalabalığın toplandığı yerlerde düzeni gözetmekti. Valinin yanında bulunur, kalabalık meclislerde kenarda beklerlerdi.",
+   "Romanda şurta neferleri Şam’daki büyük caminin avlusunda, Harezmî’nin sorgulandığı cuma kalabalığında görünür. Kimseyle konuşmazlar; roman onları revak gölgesinde, ellerinde sopalarla, yalnız duruşlarıyla anlatır."
+  ],
+  "romanda": "Kenarda, revak gölgesinde, sopalı iki şurta neferi duruyordu; kimseye bir şey demeden duruşlarıyla bile bir şey diyorlardı.",
+  "romanda_yer": "İkinci Bölüm, Şam",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Şurta” maddesi.",
+  "id": "surta",
+  "tarih": "2026-12-21"
+ },
+ {
+  "ad": "Kurrâ",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kur’an’ı ezbere bilen, doğru okuyan ve okutan kişiler; kârî kelimesinin çoğulu.",
+  "govde": [
+   "Kurrâ, Arapça “okuyan” anlamındaki kârî kelimesinin çoğuludur. İlk dönemde Kur’an’ı ezberleyip doğru okuyanlara, onu başkalarına öğretenlere bu ad verilirdi. Yazının az bilindiği bir çağda Kur’an’ın sağlam aktarımı büyük ölçüde onların hafızasına ve okuyuşuna dayanıyordu.",
+   "Emevîler döneminde Medine, Mekke, Şam, Basra ve Kûfe gibi şehirlerde kurrâ saygın bir topluluktu. Mescitlerde halkalar kurar, okuyuşlarını kendi hocalarından aldıkları zincirle aktarırlardı. Sonraki yüzyıllarda kıraat ilmi bu ustaların adları etrafında şekillendi.",
+   "Romanda kurrâ, Şam’daki büyük caminin avlusunda toplanan cuma kalabalığının ön safında, hocalarla ve kadılarla yan yana oturur."
+  ],
+  "romanda": "Ön safta hocalar, kurrâ, birkaç kadı çehresi; ortada talebeler, dışta ameleler, kadınlar, çocuklar.",
+  "romanda_yer": "İkinci Bölüm, Şam",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Kurrâ” ve “Kıraat” maddeleri.",
+  "id": "kurra",
+  "tarih": "2026-12-21"
  }
 ]
