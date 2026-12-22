@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Boyama · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png"><link rel="apple-touch-icon" href="/v/simge-180.png">
 <meta name="description" content="Romanın sahnelerinden karakalem çizimler: ekranda boyayın ya da indirip kâğıtta boyayın.">
 <link rel="canonical" href="https://evrenintaniklari.com/boyama/">
 <meta property="og:title" content="Romanın sahnelerini boyayın · Siz Evrenin Tanıkları"><meta property="og:image" content="https://evrenintaniklari.com/v/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -47,6 +48,7 @@ header a.b.ana{background:var(--altin);color:#1a140c}
 @media(max-width:700px){#arac{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;-webkit-overflow-scrolling:touch}#arac .ad{display:none}#arac button,#arac a{font-size:14px;padding:9px 12px}#renkler{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px}#renkler i{flex:none;width:34px;height:34px}#renkler label{white-space:nowrap}#kapat{order:-1}}
 #kat canvas,#kat img{position:absolute;left:0;top:0;width:100%;height:100%}
 #kat img{pointer-events:none}
+.res img{width:100%;height:100%;object-fit:contain;display:block}
 </style></head><body>
 <header><div class="ic"><a class="logo" href="/">EVRENİN TANIKLARI</a><a class="b" href="/">Ana sayfa</a><a class="b" href="/defter/">Kervan Defteri</a><a class="b ana" href="/#bekle">✦ İstek listesi</a></div></header>
 <div class="bas ic">
@@ -133,7 +135,7 @@ $('#kaydet').onclick=()=>{const t=document.createElement('canvas');t.width=W;t.h
 fetch('/v/akis/boyama.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(L=>{
  L=L.slice().sort((a,b)=>String(b.tarih||'').localeCompare(String(a.tarih||'')));
  if(!L.length){$('#liste').innerHTML='<p class="bos">İlk çizimler yakında burada.</p>';return}
- $('#liste').innerHTML=L.map((x,i)=>`<div class="kart" data-i="${i}"><div class="res" style="background-image:url('${esc(x.gorsel)}')"></div><div class="y"><b>${esc(x.baslik)}</b><span>${esc(x.sahne||'')}</span></div></div>`).join('');
+ $('#liste').innerHTML=L.map((x,i)=>`<div class="kart" data-i="${i}"><div class="res"><img loading="lazy" alt="" src="${esc(x.gorsel.replace(/^\/v\/boyama\/([^/]+)\.png$/,'/v/boyama/k/$1.webp'))}" onerror="this.onerror=null;this.src='${esc(x.gorsel)}'"></div><div class="y"><b>${esc(x.baslik)}</b><span>${esc(x.sahne||'')}</span></div></div>`).join('');
  $('#liste').onclick=e=>{const k=e.target.closest('.kart');if(k)ac(L[k.dataset.i])};
  const h=location.hash.slice(1);const x=L.find(z=>z.id===h);if(x)ac(x);
 });

@@ -377,7 +377,7 @@ $('epaylas').onclick = async () => {
 // ------------------------------------------------ SİL
 $('sil').onclick = async () => {
   if (!confirm('Bu cihazdan kervana, mektuplara ve duvara gönderdiğiniz her şey silinecek. Emin misiniz?')) return;
-  try { await api('/sil', { sahip: ben.id }); localStorage.removeItem('et-yolcu'); durum($('sdurum'), 'Verileriniz silindi.', 'i'); setTimeout(() => location.reload(), 1200); }
+  try { await api('/sil', { sahip: ben.id }); const yid = localStorage.getItem('et-yuru-id'); if (yid) { await api('/sil', { sahip: yid }); localStorage.removeItem('et-yuru-id') } localStorage.removeItem('et-yolcu'); localStorage.removeItem('et-gordun'); durum($('sdurum'), 'Verileriniz silindi.', 'i'); setTimeout(() => location.reload(), 1200); }
   catch (e) { durum($('sdurum'), e.message, 'h'); }
 };
 })();
