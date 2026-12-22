@@ -54,3 +54,4 @@ Kaynak: roman-v9.md satır numaraları. "Seçim" yazanlar romanda yok, tutarlıl
 ## Referans görselleri
 ref/<ad>.jpg (solda önden boy, sağda yüz yakın) ve ref/<ad>-sirt.jpg (arkadan boy, aynı kıyafet).
 UYUMSUZ ESKİ KLİPLER (yeniden kullanılmaz zaten): viral1 t05/t06 Bekir iki farklı yüz; t15 Vehb açık tenli gür sakallı (romana aykırı). Seçilen sürüm kullanıcı onayıyla kesinleşir.
+ONAY (22 Ara 16:52 İstanbul, kkg "uygun"): Bekir ve Ahmet KESİN (bekir, bekir-sirt, ahmet, ahmet-sirt). Diğerleri v1 olarak kullanılır, ayrı onay gelmedi.
