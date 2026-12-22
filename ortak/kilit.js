@@ -31,7 +31,7 @@ function kapi(){temizle();const kur=()=>{if(d.getElementById('kilit'))return;con
  <div class="h" id="kh"></div>
  <button id="kb">Gir</button><button class="ik" id="kd">Başka sayfa sor</button>
  <div class="b"><b>Kitabınız yok mu?</b><p>Roman yakında çıkıyor. Beklerken herkese açık sahneleri gezebilirsiniz.</p>
- <a href="/gok/#tarik">Şafağın göğü</a><a href="/soylenti/">Kesik baş söylentisi</a><a href="/haritalar/">Dört eski tomar</a>
+ <a href="/gok/#tarik">Şafağın göğü</a><a href="/soylenti/">Kesik baş söylentisi</a><a href="/haritalar/">Dört eski tomar</a><a href="/sus/">Siz susunca</a>
  <a class="i" href="/#bekle">✦ Kitap çıkınca haber verin</a></div></div>`;
  d.body.appendChild(g);if(!window.istekSay){const j=d.createElement('script');j.src='/ortak/istek.js';d.head.appendChild(j)}const inp=g.querySelector('#kc');
  const dene=async()=>{const n=inp.value.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zı]/g,'');
