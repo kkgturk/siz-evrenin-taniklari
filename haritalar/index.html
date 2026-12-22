@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eski haritalar · Siz Evrenin Tanıkları</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png"><link rel="apple-touch-icon" href="/v/simge-180.png">
 <meta name="description" content="Romanın dört haritası, eski tomarlar gibi: dokunun, açılsın. Hicret yolu, Şam’dan Medine’ye kervan yolu, Medine ve İki Yol.">
 <link rel="canonical" href="https://evrenintaniklari.com/haritalar/">
 <meta property="og:title" content="Eski haritalar · Siz Evrenin Tanıkları"><meta property="og:image" content="https://evrenintaniklari.com/haritalar/img/genel.webp"><meta name="twitter:card" content="summary_large_image">
@@ -61,6 +62,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,6
 <header><div class="ic"><a class="logo" href="/">EVRENİN TANIKLARI</a><a class="b" href="/deneyim/">Deneyimler</a><a class="b" href="/kitap/">Bu kitap nedir?</a></div></header>
 <div class="bas"><div class="ust">Romanın haritaları</div><h1>Dört eski tomar</h1><p>Kervanın, hicretin ve Medine’nin haritaları. Mührüne dokunun, tomar açılsın.</p></div>
 <div class="raf" id="raf"></div>
+<p style="text-align:center;padding:10px 20px 40px"><a href="/#bekle" data-istek="Haritalar sonu" style="display:inline-block;padding:11px 22px;border-radius:24px;background:#c9a46a;color:#1a140c;text-decoration:none">✦ Kitap çıkınca haber verin</a></p>
 <p class="not">Kitaptaki haritaların renkli, tezhipli eski harita üslubunda çizilmiş hâli; yer adları romandaki yazımla verildi. Kitapta tek renk olarak her bölümün açılışından sonra yer alır. Yolları sahne sahne yürümek için <a href="/yol/">devenin sırtında</a> ya da <a href="/gok/">yolun göğü</a>.</p>
 <div id="buyut"><button aria-label="Kapat">✕</button><img alt=""></div>
 <script>
@@ -89,5 +91,5 @@ let A;function ses(){try{A=A||new AudioContext();const n=A.sampleRate*1.4,b=A.cr
  for(let i=0;i<n;i++){const t=i/n;c[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),.6)*(.35+.65*Math.abs(Math.sin(t*37+Math.sin(t*11)*3)))*.5}
  const s=A.createBufferSource();s.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;const g=A.createGain();g.gain.value=.35;s.connect(f).connect(g).connect(A.destination);s.start()}catch(e){}}
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});t.click()},300)}
-</script><script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</script><script src="/ortak/istek.js" defer></script><script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
 </body></html>

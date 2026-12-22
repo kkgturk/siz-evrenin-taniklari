@@ -9,7 +9,8 @@ const acik=()=>localStorage.getItem(LS)===KH;
 if(acik()&&k===null)return;
 const st=d.createElement('style');st.textContent=`html.kilitli body>*:not(#kilit){visibility:hidden!important}
 #kilit{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#f8f1e3,#e9dcc3);color:#241c14;font-family:"EB Garamond",Georgia,serif}
-#kilit .k{max-width:440px;width:100%;text-align:center}
+#kilit *{box-sizing:border-box}
+#kilit{overflow:auto}#kilit .k{margin:auto;max-width:440px;width:100%;text-align:center}
 #kilit .y{font-size:34px;line-height:1;color:#127a78}
 #kilit h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;margin:.3em 0 .2em}
 #kilit p{font-size:17px;line-height:1.5;margin:.5em 0}
@@ -17,6 +18,7 @@ const st=d.createElement('style');st.textContent=`html.kilitli body>*:not(#kilit
 #kilit button{font:inherit;font-size:17px;border-radius:24px;padding:9px 20px;border:1px solid #127a78;background:#127a78;color:#fff;cursor:pointer}
 #kilit .ik{background:transparent;color:#127a78;border-color:#cdb995;margin-left:6px}
 #kilit .h{color:#a33;min-height:1.4em;font-size:15px}
+#kilit .b{margin-top:22px;padding-top:16px;border-top:1px solid #d8c9ad;font-size:16px}#kilit .b p{font-size:16px}#kilit .b a{display:inline-block;margin:4px;padding:7px 14px;border:1px solid #cdb995;border-radius:20px;color:#127a78;text-decoration:none;font-size:15px}#kilit .b a.i{background:#c9a46a;border-color:#c9a46a;color:#1a140c;margin-top:8px}
 #kilit .a{font-size:14px;color:#6b5a46;margin-top:18px}#kilit .a a{color:#127a78}`;
 d.head.appendChild(st);H.classList.add('kilitli');
 function ac(){localStorage.setItem(LS,KH);temizle();H.classList.remove('kilitli');const g=d.getElementById('kilit');if(g)g.remove();window.dispatchEvent(new Event('resize'))}
@@ -28,8 +30,10 @@ function kapi(){temizle();const kur=()=>{if(d.getElementById('kilit'))return;con
  <input id="kc" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="İlk kelime">
  <div class="h" id="kh"></div>
  <button id="kb">Gir</button><button class="ik" id="kd">Başka sayfa sor</button>
- <p class="a">Kitabı henüz edinmediniz mi? <a href="/">Romanı ve deneyimleri tanıyın</a>.</p></div>`;
- d.body.appendChild(g);const inp=g.querySelector('#kc');
+ <div class="b"><b>Kitabınız yok mu?</b><p>Roman yakında çıkıyor. Beklerken herkese açık sahneleri gezebilirsiniz.</p>
+ <a href="/gok/#tarik">Şafağın göğü</a><a href="/soylenti/">Kesik baş söylentisi</a><a href="/haritalar/">Dört eski tomar</a><a href="/sus/">Siz susunca</a><a href="/fisilti/">Kulaktan kulağa</a><a href="/goz-kulak/">Göz mü, kulak mı?</a>
+ <a class="i" href="/#bekle">✦ Kitap çıkınca haber verin</a></div></div>`;
+ d.body.appendChild(g);if(!window.istekSay){const j=d.createElement('script');j.src='/ortak/istek.js';d.head.appendChild(j)}const inp=g.querySelector('#kc');
  const dene=async()=>{const n=inp.value.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zı]/g,'');
   if(!n)return;const h=(await sha('s'+s[0]+':'+n)).slice(0,16);if(h===s[1])ac();else{g.querySelector('#kh').textContent='Olmadı. Sayfanın ilk satırındaki ilk kelimeyi yazın (başlık hariç).'}};
  g.querySelector('#kb').onclick=dene;inp.onkeydown=e=>{if(e.key==='Enter')dene()};

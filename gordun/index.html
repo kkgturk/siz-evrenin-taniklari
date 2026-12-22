@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8">
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sen ne gördün? · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta property="og:title" content="Sen ne gördün? · Siz Evrenin Tanıkları Susarsınız Söze"><meta property="og:description" content="Romanın düğüm sahnelerinde okura tek bir soru: Sen ne gördün? Önce siz yazarsınız, sonra yazarların notu ve temsilî okur cevapları açılır."><meta property="og:image" content="https://evrenintaniklari.com/v/og/gordun.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://evrenintaniklari.com/gordun/">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png"><link rel="apple-touch-icon" href="/v/simge-180.png">
 <meta name="description" content="Romanın düğüm sahnelerinde okura tek bir soru: Sen ne gördün? Önce siz yazarsınız, sonra yazarların notu ve öncü okurların cevapları açılır.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +42,7 @@ label{display:block;font-size:15px;color:var(--soft);margin:10px 0 4px}
 <div class="ust">Okurlar için</div>
 <h1>Sen ne gördün?</h1>
 <figure class="gercek"><img src="../gok/img/ufuk-tarik.webp" alt="Çölde gece ufku, yıldızlar" draggable="false"></figure>
-<p class="alt">Romanın bazı sahnelerinde söylenenden fazlası var. Burada açıklama yok, yalnız soru var. Okuduğunuz sahneyi açın, ne gördüğünüzü yazın. Yazdıktan sonra yazarların o sahne için kısa notu ve ön okuma yapan okurların cevapları açılır.</p>
+<p class="alt">Romanın bazı sahnelerinde söylenenden fazlası var. Burada açıklama yok, yalnız soru var. Okuduğunuz sahneyi açın, ne gördüğünüzü yazın. Yazdıktan sonra yazarların o sahne için kısa notu ve sınama okumasından temsilî okur cevapları açılır.</p>
 <p class="not">Sahneler sayfa numarasıyla sıralı; okumadığınız sayfayı açmayın, soru bile ipucu verir. Cevabınız yayımlanmaz, yalnız yazarlar okur. Kişisel verileriniz için <a href="/gizlilik/">aydınlatma metni</a>.</p>
 <div id="liste"></div>
 <p class="durum" id="genel"></p>
@@ -71,7 +74,7 @@ function ac(k,not){
  const el=document.querySelector(`[data-ac="${k}"]`);
  const o=ONCU.filter(x=>x.sahne===k);
  el.innerHTML=`<div class="yazar"><b>YAZARLARIN NOTU</b>${not?esc(not):'Yazarların bu sahne için notu yakında burada olacak.'}</div>`+
-  (o.length?`<div class="oncu"><h3>ÖN OKUMA YAPAN TEMSİLÎ OKURLAR NE GÖRDÜ?</h3>${o.map(x=>`<blockquote><cite>${esc(x.ad||x.profil)}</cite>${esc(x.metin)}</blockquote>`).join('')}</div>`:'');
+  (o.length?`<div class="oncu"><h3>SINAMA OKUMASI · TEMSİLÎ OKURLAR NE GÖRDÜ?</h3>${o.map(x=>`<blockquote><cite>${esc(x.ad||x.profil)}</cite>${esc(x.metin)}</blockquote>`).join('')}</div>`:'');
  el.classList.add('on');
 }
 fetch('oncu.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]).then(j=>{ONCU=j;for(const k in yazdim){const t=document.querySelector(`[data-m="${k}"]`);if(t){t.value=yazdim[k].metin||'';ac(k,yazdim[k].not);t.closest('.ic').classList.add('okundu')}}});

@@ -13,7 +13,9 @@ const loader=new THREE.TextureLoader();const mesh=[];
 function yuz(tex){const asp=tex.image.width/tex.image.height;const h=RAD*ARC/asp;const g=new THREE.CylinderGeometry(RAD,RAD,h,96,1,true,Math.PI-ARC/2,ARC);
  const me=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide}));me.scale.x=-1;me.userData.h=h;me.visible=false;return me}
 const _h=decodeURIComponent(location.hash.slice(1)),_b=Math.max(0,SAHNE.findIndex(s=>s.id&&s.id===_h));
-SAHNE.forEach((s,i)=>loader.load(s.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();mesh[i]=yuz(t);S.add(mesh[i]);if(i===_b)basla()}));
+// yalnız açılan sahne ile sıradaki yüklenir; ötekiler sırası gelince
+const _ist={};function yukle(i){const s=SAHNE[i];if(!s||_ist[i])return;_ist[i]=1;loader.load(s.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();mesh[i]=yuz(t);S.add(mesh[i]);if(i===_b)basla()},undefined,()=>{_ist[i]=0})}
+yukle(_b);
 // toz/zerre
 const TN=400,tp=new Float32Array(TN*3);for(let i=0;i<TN;i++){tp[i*3]=(Math.random()-.5)*8;tp[i*3+1]=(Math.random()-.5)*4;tp[i*3+2]=-Math.random()*8}
 const tozG=new THREE.BufferGeometry();tozG.setAttribute('position',new THREE.BufferAttribute(tp,3));
@@ -52,7 +54,7 @@ anl.addEventListener('timeupdate',()=>{if(anl.duration)dc.style.transform='scale
 anl.addEventListener('ended',()=>{dinle=false;bd.setAttribute('aria-pressed','false');bd.innerHTML='🎧 Yeniden dinleyin';dc.style.transform='scaleX(0)';ortamDuzey();yol=Math.min(yol,SURE-6)});
 // düğmeler
 let yuru=true,salla=false;
-$('byur').onclick=e=>{yuru=!yuru;e.target.textContent=yuru?'Yürü':'Dur';e.target.setAttribute('aria-pressed',yuru)};
+$('byur').onclick=e=>{yuru=!yuru;e.target.textContent=yuru?'❚❚ Dur':'▶ Yürü';e.target.setAttribute('aria-pressed',yuru)};
 $('bsalla').onclick=e=>{salla=!salla;e.target.setAttribute('aria-pressed',salla)};
 // ses: ilk dokunuşta açılır
 let ses=null;const bses=$('bses');
@@ -62,10 +64,10 @@ addEventListener('pointerdown',function ilk(e){if(e.target.closest&&e.target.clo
 // akış
 let cur=-1,yol=0,walkT=0;const perde=$('perde'),soz=$('soz'),nk=$('nokta');
 SAHNE.forEach((s,i)=>{const d=document.createElement('i');d.title=s.yer;d.onclick=()=>git(i);nk.append(d)});
-let zam=[];function git(i){if(!mesh[i]){setTimeout(()=>git(i),300);return}
+let zam=[];function git(i){yukle(i);if(!mesh[i]){setTimeout(()=>git(i),300);return}
  zam.forEach(clearTimeout);zam=[];$('son').style.display='none';
  perde.style.opacity=cur<0?0:.9;
- zam.push(setTimeout(()=>{mesh.forEach((m,k)=>{if(m)m.visible=k===i});cur=i;yol=0;yaw=0;pitch=0;
+ zam.push(setTimeout(()=>{mesh.forEach((m,k)=>{if(m)m.visible=k===i});cur=i;yukle(i+1);yol=0;yaw=0;pitch=0;
   perde.style.opacity=0;$('yer').textContent=(SAHNE[i].cag?SAHNE[i].cag+' · ':(C.altbaslik||''))+SAHNE[i].yer;
   [...nk.children].forEach((d,k)=>d.classList.toggle('on',k===i));
   soz.style.opacity=0;zam.push(setTimeout(()=>{$('sozq').textContent=SAHNE[i].soz;$('sozk').textContent=SAHNE[i].k+' · s. '+SAHNE[i].s;soz.style.opacity=1},1800));

@@ -1,0 +1,26 @@
+/* Tek ekranlık sahne sayfaları: oda, fisilti, cekic, safak, ardina, goz-kulak, direk */
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b0906;color:#f0e4cc;font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.5;font-variant-numeric:lining-nums}
+[hidden]{display:none!important}
+canvas,.zemin{position:fixed;inset:0;width:100%;height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.zemin{background:#0b0906 center/cover no-repeat;transition:opacity 1.6s}
+.ev{position:fixed;top:18px;left:20px;z-index:5;font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;color:#e0d0ad;text-decoration:none;text-shadow:0 1px 6px #000}
+main{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 22px calc(28px + env(safe-area-inset-bottom));overflow:auto;background:rgba(9,7,4,.72)}
+main::before,main::after{content:"";margin:auto}
+main.alt{background:linear-gradient(transparent 35%,rgba(9,7,4,.88) 72%)}main.alt::after{display:none}
+main.ac{background:none;pointer-events:none}main.ac>*{pointer-events:auto}
+main>*{flex:none}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,8.6vw,62px);line-height:1.08;margin:0 0 .4em;max-width:14em;text-wrap:balance}
+main p{max-width:31em;margin:0 0 1em;text-wrap:pretty}
+.kunye{font-size:15px;color:#cbb88f}.not{font-size:15px;color:#bfae8b}.hata{color:#f0a58c}
+blockquote{margin:0 0 1em;max-width:26em;font-family:"Cormorant Garamond",serif;font-size:clamp(23px,5.6vw,31px);line-height:1.28;text-wrap:balance}
+blockquote small{display:block;margin-top:.5em;font:15px "EB Garamond",serif;font-variant-numeric:lining-nums;color:#cbb88f}
+.dg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 20px;max-width:36em}
+button,.dg a,select{font:inherit;font-size:17px;min-height:46px;padding:10px 20px;border-radius:26px;border:1px solid #7d6b49;background:rgba(20,15,9,.72);color:#f0e4cc;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.dg .ana,button.ana{background:#c9a46a;border-color:#c9a46a;color:#1a140c}
+button[aria-pressed=true]{background:#e9d5a8;border-color:#e9d5a8;color:#1a140c}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #f0cf95;outline-offset:3px}
+#hal{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:4;text-align:center;padding:0 24px;font-size:18px;color:#efe0bd;text-shadow:0 1px 8px #000,0 0 3px #000;pointer-events:none}
+.cubuk{display:block;width:180px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,#e0bd80 var(--d,0%),rgba(120,100,70,.5) var(--d,0%))}
+.liste{list-style:none;padding:0;margin:0 0 1.2em;max-width:30em;width:100%}.liste li{padding:9px 0;border-top:1px solid #4a3e29}.liste li:last-child{border-bottom:1px solid #4a3e29}.liste small{display:block;color:#cbb88f;font-size:15px}
+@media(orientation:landscape){.zemin{background-size:auto 100%}.zemin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0906 calc(50% - 28vh),transparent calc(50% - 14vh),transparent calc(50% + 14vh),#0b0906 calc(50% + 28vh))}}
