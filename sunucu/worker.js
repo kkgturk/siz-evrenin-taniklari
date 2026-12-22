@@ -433,6 +433,48 @@ async function tarikPost(env, req, b) {
   return tarikGet(env, req);
 }
 
+// Kervanın nabzı: son bir saatin ortalama nabzı kervanın çanı olur
+async function nabizOzet(env) {
+  const r = await env.DB.prepare('SELECT AVG(bpm) AS ort, COUNT(*) AS n FROM nabiz WHERE zaman > ?').bind(Date.now() - 3600e3).first();
+  return { ort: r.ort, n: r.n };
+}
+async function nabizGet(env, req) { return J(env, req, await nabizOzet(env)); }
+async function nabizPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  const bpm = Math.round(+b.bpm);
+  if (!(bpm >= 40 && bpm <= 180)) return hata(env, req, 'nabız');
+  if (!await sinir(env, req, 'nabiz', 30)) return hata(env, req, 'Bugünlük yeter.', 429);
+  await env.DB.prepare('INSERT INTO nabiz(sahip,zaman,bpm) VALUES(?,?,?) ON CONFLICT(sahip) DO UPDATE SET zaman=excluded.zaman, bpm=excluded.bpm').bind(b.sahip, Date.now(), bpm).run();
+  return J(env, req, await nabizOzet(env));
+}
+
+// Gece nöbeti: kervan saatiyle (UTC+3) her saatin nöbetçisi ve bıraktığı tek kelime
+const KERVAN_SAAT = () => new Date(Date.now() + 3 * 3600e3).getUTCHours();
+async function nobetOzet(env) {
+  const r = await env.DB.prepare('SELECT saat, kelime, bolge, zaman FROM nobet WHERE gece=? ORDER BY zaman').bind(GECE()).all();
+  const saatler = {}; let onceki = null; const h = KERVAN_SAAT();
+  for (const x of r.results || []) {
+    saatler[x.saat] = (saatler[x.saat] || 0) + 1;
+    if (x.saat !== h || !onceki) onceki = { saat: x.saat, kelime: x.kelime, bolge: x.bolge };
+  }
+  return { gece: GECE(), saatler, onceki };
+}
+async function nobetGet(env, req) { return J(env, req, await nobetOzet(env)); }
+async function nobetPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'nobet', 12)) return hata(env, req, 'Bu gecelik yeter.', 429);
+  let kelime = String(b.kelime || '').trim().slice(0, 20);
+  if (kelime && !/^[\p{L}’'-]{2,20}$/u.test(kelime)) return hata(env, req, 'Yalnız tek bir kelime.');
+  if (kelime && KABA.test(kelime)) return hata(env, req, 'Bu kelime bırakılamıyor; başka bir kelime dene.');
+  if (kelime) {
+    const c = await yz(env, 'Bir okur sitesinde başka okurlara gösterilecek tek bir kelimeyi denetliyorsun. Küfür, hakaret, cinsellik, şiddet çağrısı, siyasi slogan, kişi adı, marka ya da reklam ise yalnız HAYIR yaz. Değilse yalnız EVET yaz.', 'Kelime: ' + kelime, 8);
+    if (!/EVET/i.test(c || '')) return hata(env, req, 'Bu kelime bırakılamıyor; başka bir kelime dene.');
+  }
+  const bolge = String(b.bolge || '').slice(0, 30);
+  await env.DB.prepare('INSERT INTO nobet(sahip,gece,saat,kelime,bolge,zaman) VALUES(?,?,?,?,?,?) ON CONFLICT(sahip,gece,saat) DO UPDATE SET kelime=excluded.kelime, bolge=excluded.bolge, zaman=excluded.zaman').bind(b.sahip, GECE(), KERVAN_SAAT(), kelime, bolge, Date.now()).run();
+  return J(env, req, await nobetOzet(env));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -441,7 +483,9 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -504,6 +548,8 @@ export default {
         if (p === '/cizgiler') return cizgilerGet(env, req);
         if (p === '/yuru') return yuruGet(env, req);
         if (p === '/tarik') return tarikGet(env, req);
+        if (p === '/nabiz') return nabizGet(env, req);
+        if (p === '/nobet') return nobetGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -521,6 +567,8 @@ export default {
         if (p === '/kaya') return kayaPost(env, req, b);
         if (p === '/yuru') return yuruPost(env, req, b);
         if (p === '/tarik') return tarikPost(env, req, b);
+        if (p === '/nabiz') return nabizPost(env, req, b);
+        if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

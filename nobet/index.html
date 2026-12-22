@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gece nöbeti · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Kervanın kandili gece boyunca okurdan okura geçer. Saatini tut, kandili sönmeden sıradakine bırak.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070605">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e7d2;--soft:#ab9c82;--alev:#f2b35a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070605;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:center/cover no-repeat}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,5,.05) 25%,rgba(7,6,5,.94) 74%)}
+.ic{position:relative;z-index:1;margin-top:auto;padding:64px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+button{background:var(--alev);color:#1a1005;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:none;color:var(--ink);border:1px solid rgba(241,231,210,.35)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#halka{width:min(80vw,330px);aspect-ratio:1;display:block;margin:0 auto 6px}
+.kart{background:rgba(16,12,8,.82);border:1px solid rgba(242,179,90,.25);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--alev);margin:0 0 6px}
+#devir b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:var(--alev)}
+#alev{position:absolute;pointer-events:none;mix-blend-mode:screen}
+#sayac{font-family:"Cormorant Garamond",serif;font-size:60px;font-weight:600;line-height:1;margin:0 0 6px}
+input,select{font:inherit;font-size:19px;padding:11px 14px;border-radius:12px;background:#120e09;color:var(--ink);border:1px solid rgba(241,231,210,.25);min-width:0}
+.satir{display:flex;gap:8px;flex-wrap:wrap}.satir input{flex:1}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto" style="background-image:url(img/kandil.webp)"></div>
+<div class="ic">
+<h1>Gece nöbeti</h1>
+<p>Kitabın 121. sayfasında kervan yola çıkarken herkes ışık taşır: kiminin elinde meşale, kiminin elinde kandil. Herkes emanetini teslim etmeye gelmiştir.</p>
+<p>Kervanın kandili şimdi okurların elinde. Gece boyunca biri ötekine verir. Saatini tut, kandil sönmeden sıradakine bırak.</p>
+<canvas id="halka"></canvas>
+<p id="halkanot" class="kucuk" style="text-align:center"></p>
+<div class="dugmeler"><button id="devral" type="button">Kandili devral</button></div>
+</div></section>
+
+<section class="ekran" id="nobet"><div class="foto" id="nfoto" style="background-image:url(img/nobetci.webp)"></div><canvas id="alev"></canvas>
+<div class="ic">
+<div class="kart" id="devir"></div>
+<div id="sayac">0:00</div>
+<p id="nnot">Bu sayfa açık kaldıkça kandil senin elinde yanar. Üç dakika tut; nöbetin o zaman sayılır.</p>
+<div class="dugmeler"><button id="birak" class="ikinci" type="button">Kandili bırak</button></div>
+</div></section>
+
+<section class="ekran" id="son"><div class="foto" style="background-image:url(img/nobetci.webp)"></div>
+<div class="ic">
+<div class="kart"><h2>NÖBETİN SAYILDI</h2><p id="sonmetin"></p></div>
+<div class="kart"><h2>SIRADAKİNE BİR KELİME</h2><p class="kucuk">Kandili senden sonra alacak okur yalnız bu kelimeyi görecek. Tek kelime.</p>
+<div class="satir"><input id="kelime" maxlength="20" autocomplete="off" placeholder="Bir kelime"><select id="bolge"></select></div>
+<p class="kucuk" id="knot" style="margin-top:8px"></p>
+<div class="dugmeler"><button id="gonder" type="button">Bırak</button><button id="atla" class="ikinci" type="button">Kelimesiz bırak</button></div></div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const SURE=(+Q.get('sure')||180)*1000;
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip)sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const BOLGE=['Söylemeyeyim','İstanbul','Ankara','İzmir','Bursa','Konya','Adana','Antalya','Kayseri','Gaziantep','Diyarbakır','Erzurum','Trabzon','Samsun','Van','Eskişehir','Balkanlar','Kafkasya','Orta Asya','Avrupa','Amerika','Arap yarımadası','Başka bir yer'];
+$('bolge').innerHTML=BOLGE.map((b,i)=>`<option value="${i?b:''}">${b}</option>`).join('');
+// Kervan saati: Medine saati (UTC+3). Gece öğlen 12'de başlar, ertesi öğlen biter.
+const kervanSaat=()=>new Date(Date.now()+3*3600e3).getUTCHours();
+const sira=h=>(h-12+24)%24; // halkada 12:00 başta
+let D=null,tutulan=0,bas=0,kilit=null,sayildi=false;
+async function yukle(){try{const r=await fetch(API+'/nobet');if(r.ok)D=await r.json()}catch(e){}
+ if(!D)D={saatler:{},onceki:null};ciz();
+ const tut=Object.keys(D.saatler).length,h=kervanSaat();
+ $('halkanot').textContent=(tut?`Bu gece kandil ${tut} saat elden ele geçti. `:'Bu gece kandili henüz kimse tutmadı. ')+`Kervan saatiyle şimdi ${String(h).padStart(2,'0')}:00 nöbeti.`+(D.saatler[h]?'':' Bu saat boş.')}
+const hc=$('halka'),hx=hc.getContext('2d');
+function ciz(){if(!$('giris').classList.contains('acik'))return;requestAnimationFrame(ciz);
+ const W=hc.clientWidth,r=Math.min(2,devicePixelRatio||1);if(hc.width!==W*r){hc.width=W*r;hc.height=W*r}hx.setTransform(r,0,0,r,0,0);hx.clearRect(0,0,W,W);
+ const c=W/2,R=c*.8,now=kervanSaat(),t=performance.now()/1000;
+ for(let h=0;h<24;h++){const s=sira(h),a=-Math.PI/2+(s+.5)/24*Math.PI*2,x=c+Math.cos(a)*R,y=c+Math.sin(a)*R,var_=D&&D.saatler[h];
+  const simdi=h===now,ac=var_?1:simdi?.5+.4*Math.sin(t*3):0;
+  if(ac>0){const g=hx.createRadialGradient(x,y,0,x,y,18);g.addColorStop(0,`rgba(255,214,140,${ac})`);g.addColorStop(.35,`rgba(242,150,60,${.6*ac})`);g.addColorStop(1,'rgba(242,120,40,0)');hx.fillStyle=g;hx.beginPath();hx.arc(x,y,18,0,6.28);hx.fill()}
+  hx.fillStyle=var_?'#ffe2a8':simdi?'#f2b35a':'rgba(241,231,210,.18)';hx.beginPath();hx.arc(x,y,var_||simdi?3.6:2.6,0,6.28);hx.fill();
+  if(h%3===0){hx.fillStyle='rgba(241,231,210,.55)';hx.font='13px "EB Garamond",serif';hx.textAlign='center';hx.textBaseline='middle';hx.fillText(String(h).padStart(2,'0'),c+Math.cos(a)*(R-26),c+Math.sin(a)*(R-26))}}
+ hx.fillStyle='rgba(241,231,210,.8)';hx.font='600 30px "Cormorant Garamond",serif';hx.textAlign='center';hx.fillText(`${Object.keys(D?D.saatler:{}).length} / 24`,c,c);
+ hx.font='14px "EB Garamond",serif';hx.fillStyle='rgba(241,231,210,.55)';hx.fillText('saat tutuldu',c,c+24)}
+
+$('devral').addEventListener('click',async()=>{const o=D&&D.onceki;
+ $('devir').innerHTML='';const h2=document.createElement('h2');h2.textContent='KANDİLİ SANA VEREN';$('devir').appendChild(h2);const p=document.createElement('p');
+ if(o){p.textContent=`${String(o.saat).padStart(2,'0')}:00 nöbetçisi${o.bolge?', '+o.bolge+' yöresinden':''}. Bıraktığı kelime:`;$('devir').appendChild(p);const b=document.createElement('b');b.textContent=o.kelime||'(kelime bırakmadı)';$('devir').appendChild(b)}
+ else{p.textContent='Bu gece kandili ilk yakan sensin. Şam’dan çıkan kervanın ilk ateşinden.';$('devir').appendChild(p)}
+ goster('nobet');bas=performance.now();sayildi=false;try{kilit=await navigator.wakeLock.request('screen')}catch(e){}alevBasla();adim()});
+function adim(){if(!$('nobet').classList.contains('acik'))return;const g=performance.now()-bas;
+ const s=Math.floor(g/1000);$('sayac').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ if(g>=SURE&&!sayildi){sayildi=true;bitti()}setTimeout(adim,250)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('nobet').classList.contains('acik')&&!sayildi){$('nnot').textContent='Sayfadan ayrıldın; kandil titredi. Geri döndüğünde nöbetin baştan başlar.';bas=performance.now()}
+ else if(!document.hidden&&kilit===null&&$('nobet').classList.contains('acik'))navigator.wakeLock?.request('screen').then(k=>kilit=k).catch(()=>{})});
+$('birak').addEventListener('click',()=>{if(kilit){kilit.release();kilit=null}goster('giris');yukle()});
+function bitti(){try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}if(kilit){kilit.release();kilit=null}
+ const h=kervanSaat();$('sonmetin').textContent=`Kervan saatiyle ${String(h).padStart(2,'0')}:00 nöbeti senin. Kandil sönmedi.`;goster('son');setTimeout(()=>$('kelime').focus(),300)}
+async function gonderKelime(k){$('knot').textContent='';
+ try{const r=await fetch(API+'/nobet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,saat:kervanSaat(),kelime:k,bolge:$('bolge').value})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){$('knot').textContent=j.hata||'Bırakılamadı, bir daha dene.';return}D=j}catch(e){$('knot').textContent='Sunucuya ulaşılamadı.';return}
+ goster('giris');ciz();yukle()}
+$('gonder').addEventListener('click',()=>{const k=$('kelime').value.trim();if(!/^[\p{L}’'-]{2,20}$/u.test(k)){$('knot').textContent='Yalnız tek bir kelime: harflerden oluşsun, 2 ile 20 harf.';return}gonderKelime(k)});
+$('atla').addEventListener('click',()=>gonderKelime(''));
+
+// Alev: fotoğraftaki kandilin üstünde yumuşak titreşen ışık
+const ac=$('alev'),ax=ac.getContext('2d');let alevVar=false;
+function alevBasla(){if(alevVar)return;alevVar=true;requestAnimationFrame(alevCiz)}
+function alevCiz(t){if(!$('nobet').classList.contains('acik')){alevVar=false;return}requestAnimationFrame(alevCiz);
+ const f=$('nfoto'),W=f.clientWidth,H=f.clientHeight,S=Math.max(W,H);ac.style.left='0';ac.style.top='0';ac.width=W;ac.height=H;ac.style.width=W+'px';ac.style.height=H+'px';
+ // görsel 'cover' ile ortalanır: kandil görselde (0.74,0.71) civarında
+ const x=W/2+(0.74-.5)*S,y=H/2+(0.71-.5)*S,fl=1+.12*Math.sin(t/70)+.08*Math.sin(t/23)+.05*Math.sin(t/11);
+ ax.clearRect(0,0,W,H);const g=ax.createRadialGradient(x,y,0,x,y,S*.22*fl);g.addColorStop(0,'rgba(255,200,120,.55)');g.addColorStop(.3,'rgba(255,150,60,.18)');g.addColorStop(1,'rgba(255,120,40,0)');ax.fillStyle=g;ax.fillRect(0,0,W,H)}
+yukle();
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
