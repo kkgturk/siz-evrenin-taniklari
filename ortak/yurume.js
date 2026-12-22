@@ -46,6 +46,9 @@ R.domElement.addEventListener('pointerdown',()=>{vkZ.forEach(clearTimeout);vkZ=[
 const dk=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function dinleDugme(i){const s=SAHNE[i];anl.pause();dinle=false;bd.setAttribute('aria-pressed','false');dc.style.transform='scaleX(0)';
  if(!s.anl){bd.classList.remove('var');return}bd.classList.add('var');bd.innerHTML='🎧 Bu kısmı sesli dinleyin <b>'+(s.anlSure?dk(s.anlSure):'')+'</b>'}
+// uzun alıntılarda düğme sözün üstüne binmesin
+function dinleYer(){bd.style.bottom=Math.max(0,innerHeight-soz.getBoundingClientRect().top+10)+'px'}
+addEventListener('resize',()=>{if($('sozq').textContent)dinleYer()});
 bd.onclick=e=>{e.stopPropagation();const s=SAHNE[cur];if(!s||!s.anl)return;
  if(dinle){anl.pause();dinle=false;bd.setAttribute('aria-pressed','false');bd.innerHTML='🎧 Kaldığı yerden dinleyin <b>'+dk(anl.currentTime)+' / '+dk(anl.duration||s.anlSure||0)+'</b>';ortamDuzey();return}
  if(!ses||!ses.acik)sesAc(true);ag();if(!anl.src.endsWith(s.anl))anl.src=s.anl;dinle=true;bd.setAttribute('aria-pressed','true');bd.innerHTML='❚❚ Okunuyor <b>'+$('sozk').textContent+'</b>';
@@ -70,7 +73,7 @@ let zam=[];function git(i){yukle(i);if(!mesh[i]){setTimeout(()=>git(i),300);retu
  zam.push(setTimeout(()=>{mesh.forEach((m,k)=>{if(m)m.visible=k===i});cur=i;yukle(i+1);yol=0;yaw=0;pitch=0;
   perde.style.opacity=0;$('yer').textContent=(SAHNE[i].cag?SAHNE[i].cag+' · ':(C.altbaslik||''))+SAHNE[i].yer;
   [...nk.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-  soz.style.opacity=0;zam.push(setTimeout(()=>{$('sozq').textContent=SAHNE[i].soz;$('sozk').textContent=SAHNE[i].k+' · s. '+SAHNE[i].s;soz.style.opacity=1},1800));
+  soz.style.opacity=0;zam.push(setTimeout(()=>{$('sozq').textContent=SAHNE[i].soz;$('sozk').textContent=SAHNE[i].k+' · s. '+SAHNE[i].s;soz.style.opacity=1;dinleYer()},1800));
   zam.push(setTimeout(()=>{if(cur===i&&!dinle)soz.style.opacity=0},SURE*1000-4500));
   if(ses)ortamSahne(i);vidSahne(i);dinleDugme(i);
   toz.material.opacity=SAHNE[i].toz??.35},cur<0?0:1300))}
