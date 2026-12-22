@@ -1,4 +1,4 @@
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b0906;color:#f0e4cc;font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.5}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b0906;color:#f0e4cc;font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.5;font-variant-numeric:lining-nums}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ev{position:fixed;top:18px;left:20px;z-index:3;font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;color:#cdbb98;text-decoration:none}
 main{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;transition:opacity 1s;overflow:auto}
@@ -12,3 +12,4 @@ button:focus-visible,a:focus-visible{outline:2px solid #f0cf95;outline-offset:3p
 #hal{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;text-align:center;color:#b3a382;font-size:16px;pointer-events:none}
 #igne{display:block;width:180px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,#e0bd80 var(--d,0%),#3a3020 var(--d,0%))}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#on{position:fixed;left:0;right:0;top:64px;margin:0 auto;z-index:2;max-width:27em;padding:0 26px;text-align:center;color:#d6c39b;font-size:18px;pointer-events:none;text-wrap:balance}#on[hidden]{display:none}
