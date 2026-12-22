@@ -415,6 +415,24 @@ async function yuruPost(env, req, b) {
   return J(env, req, await yuruToplam(env, b.sahip));
 }
 
+// Senin Târık'ın: gece başına (öğleden öğleye, UTC+3) hangi gök cismini kaç okur buldu
+const GECE = () => new Date(Date.now() + 3 * 3600e3 - 12 * 3600e3).toISOString().slice(0, 10);
+const TARIK_ADLAR = ['Utârid','Zühre','Merrîh','Müşterî','Zuhal','Şi‘râ','Süheyl','Simâk-i Râmih','Vâki‘','Ayyûk','Ricl','Gumeysâ','Yedü’l-Cevzâ','Tâir','Debarân','Kalbü’l-Akreb','Simâk-i A‘zel','Feth','Fem-i Hût','Zenebü’d-Dicâce','Kalbü’l-Esed'];
+async function tarikGet(env, req) {
+  const r = await env.DB.prepare('SELECT gok, COUNT(*) AS n FROM tarik WHERE gece=? GROUP BY gok').bind(GECE()).all();
+  const dagilim = {}; let bugun = 0;
+  for (const x of r.results || []) { dagilim[x.gok] = x.n; bugun += x.n; }
+  return J(env, req, { bugun, dagilim });
+}
+async function tarikPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!TARIK_ADLAR.includes(b.gok)) return hata(env, req, 'gök');
+  if (!await sinir(env, req, 'tarik', 20)) return hata(env, req, 'Bu gecelik yeter.', 429);
+  const en = Math.max(-90, Math.min(90, Math.round(+b.enlem || 0))), bo = Math.max(-180, Math.min(180, Math.round(+b.boylam || 0)));
+  await env.DB.prepare('INSERT INTO tarik(sahip,gece,gok,enlem,boylam) VALUES(?,?,?,?,?) ON CONFLICT(sahip,gece) DO UPDATE SET gok=excluded.gok, enlem=excluded.enlem, boylam=excluded.boylam').bind(b.sahip, GECE(), b.gok, en, bo).run();
+  return tarikGet(env, req);
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -422,7 +440,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM mektup WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM cizgi WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM gorus WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -484,6 +503,7 @@ export default {
         if (p === '/mektuplar') return mektuplarGet(env, req);
         if (p === '/cizgiler') return cizgilerGet(env, req);
         if (p === '/yuru') return yuruGet(env, req);
+        if (p === '/tarik') return tarikGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -500,6 +520,7 @@ export default {
         if (p === '/gece') return gecePost(env, req, b);
         if (p === '/kaya') return kayaPost(env, req, b);
         if (p === '/yuru') return yuruPost(env, req, b);
+        if (p === '/tarik') return tarikPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

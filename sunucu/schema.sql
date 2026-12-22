@@ -52,3 +52,5 @@ CREATE TABLE IF NOT EXISTS adim (
   adim INTEGER NOT NULL,
   PRIMARY KEY (sahip, gun)
 );
+
+CREATE TABLE IF NOT EXISTS tarik(sahip TEXT, gece TEXT, gok TEXT, enlem INTEGER, boylam INTEGER, PRIMARY KEY(sahip,gece));
