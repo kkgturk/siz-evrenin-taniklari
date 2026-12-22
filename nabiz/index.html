@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kervanın nabzı · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Parmağını kameraya koy: kalbinin vuruşu, okurların ortak ritmine, kervanın çanına katılsın.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0805">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2e8d6;--soft:#b4a58c;--alt:#e0a95a;--kan:#c8433a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0c0805;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:center/cover no-repeat}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,5,.05) 25%,rgba(12,8,5,.93) 75%)}
+.ic{position:relative;z-index:1;margin-top:auto;padding:64px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+button{background:var(--alt);color:#1a0f05;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:none;color:var(--ink);border:1px solid rgba(242,232,214,.35)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#olc .ic{margin:auto;text-align:center}
+#bpm{font-family:"Cormorant Garamond",serif;font-size:96px;line-height:1;font-weight:600;color:var(--ink)}
+#bpm small{display:block;font-size:17px;font-family:"EB Garamond",serif;color:var(--soft);font-weight:400;margin-top:16px}
+#dalga{width:100%;height:110px;display:block;margin:12px 0}
+#ilerle{height:4px;background:rgba(242,232,214,.12);border-radius:2px;overflow:hidden;margin:6px 0 14px}
+#ilerle i{display:block;height:100%;width:0;background:var(--kan);transition:width .3s}
+#vid{position:absolute;width:1px;height:1px;opacity:0}
+#halka{width:min(78vw,340px);aspect-ratio:1;margin:0 auto 8px;display:block}
+.kart{background:rgba(20,13,8,.8);border:1px solid rgba(224,169,90,.25);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--alt);margin:0 0 6px}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto" style="background-image:url(img/can.webp)"></div>
+<div class="ic">
+<h1>Kervanın nabzı</h1>
+<p>Kitabın 108. sayfasında bir el göğse gider ve kalbin üstünde bir vuruş durur. Kimse ne dendiğini duymaz.</p>
+<p>Senin kalbin şimdi ne kadar hızlı? Parmağını telefonun arka kamerasına, ışığın da üstüne gelecek biçimde hafifçe koy. Vuruşların, bu saat yürüyen bütün okurlarınkiyle birleşip kervanın çanını çalacak.</p>
+<div class="dugmeler"><button id="basla" type="button">Parmağımı koydum</button><button id="elle" class="ikinci" type="button">Bileğimden sayacağım</button></div>
+<p class="kucuk" style="margin-top:12px">Görüntü telefonundan çıkmaz; yalnız dakikadaki vuruş sayın ortak ritme gider. Bu bir sağlık ölçümü değildir.</p>
+</div></section>
+
+<section class="ekran" id="olc"><video id="vid" playsinline muted></video>
+<div class="ic"><div id="bpm">–<small id="durum">Parmağını kameraya koy</small></div>
+<canvas id="dalga"></canvas><div id="ilerle"><i></i></div>
+<p class="kucuk" id="olcnot">Kıpırdama, bastırma. Yirmi saniye sürer.</p>
+<div class="dugmeler" style="justify-content:center"><button id="vazgec" class="ikinci" type="button">Vazgeç</button></div></div></section>
+
+<section class="ekran" id="elsay"><div class="ic" style="margin:auto;text-align:center">
+<h1>Bileğinden say</h1><p>İki parmağını bileğinin iç yanına koy. Her vuruşta aşağıdaki daireye dokun; on vuruş yeter.</p>
+<button id="vurus" type="button" style="width:180px;height:180px;border-radius:50%;font-size:22px;margin:10px auto;display:block">Vuruş</button>
+<p id="elnot" class="kucuk">0 / 10</p></div></section>
+
+<section class="ekran" id="sonuc"><div class="ic" style="margin:auto">
+<canvas id="halka"></canvas>
+<div class="kart"><h2>SENİN KALBİN</h2><p id="sen"></p></div>
+<div class="kart"><h2>KERVANIN ÇANI</h2><p id="ortak"></p></div>
+<div class="dugmeler"><button id="dinle" type="button">Çanı dinle</button><button id="paylas" class="ikinci" type="button">Kartını al</button><button id="tekrar" class="ikinci" type="button">Yeniden ölç</button></div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip)sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let akis=null,ornek=[],olcuyor=false,benim=0,kervan=null,ses=null;
+
+// --- kamera ile ölçüm (parmak ucundaki kan akışının ışığı değiştirmesi)
+$('basla').addEventListener('click',async()=>{goster('olc');ornek=[];
+ try{akis=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:320},height:{ideal:240}},audio:false})}
+ catch(e){$('durum').textContent='Kamera açılamadı. Bileğinden sayabilirsin.';setTimeout(()=>elBasla(),1600);return}
+ const v=$('vid');v.srcObject=akis;await v.play().catch(()=>{});
+ try{const tr=akis.getVideoTracks()[0];await tr.applyConstraints({advanced:[{torch:true}]})}catch(e){}
+ olcuyor=true;oku()});
+$('vazgec').addEventListener('click',()=>{dur();goster('giris')});
+function dur(){olcuyor=false;if(akis){akis.getTracks().forEach(t=>t.stop());akis=null}}
+const kc=document.createElement('canvas');kc.width=40;kc.height=30;const kx=kc.getContext('2d',{willReadFrequently:true});
+function oku(){if(!olcuyor)return;requestAnimationFrame(oku);const v=$('vid');if(v.readyState<2)return;
+ kx.drawImage(v,0,0,40,30);const d=kx.getImageData(0,0,40,30).data;let r=0,g=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1]}r/=1200;g/=1200;
+ isle(performance.now(),r,g)}
+// örneklerden nabız: kayan ortalamadan arındır, öz ilinti ile 40–180 aralığında en güçlü periyodu bul
+function isle(t,r,g){const parmak=r>90&&r>g*1.6;
+ if(!parmak){ornek=[];$('durum').textContent='Parmağını kameranın ve ışığın üstüne koy';$('ilerle').firstElementChild.style.width='0';cizDalga([]);return}
+ ornek.push([t,r]);while(ornek.length&&t-ornek[0][0]>22000)ornek.shift();
+ const sure=(t-ornek[0][0])/1000;$('ilerle').firstElementChild.style.width=Math.min(100,sure/20*100)+'%';
+ const s=duzelt(ornek);cizDalga(s.slice(-150));
+ if(sure>6){const b=nabiz(s);if(b){$('bpm').firstChild.nodeValue=b;$('durum').textContent='vuruş / dakika'}}
+ if(sure>=20){const b=nabiz(s);dur();if(b)bitir(b);else{$('durum').textContent='Okunamadı, yeniden deneyelim';setTimeout(()=>$('basla').click(),1400)}}}
+function duzelt(o){// 30 Hz'e yeniden örnekle, eğilimi çıkar
+ const t0=o[0][0],t1=o[o.length-1][0],n=Math.floor((t1-t0)/33.3),out=[];let j=0;
+ for(let i=0;i<n;i++){const t=t0+i*33.3;while(j<o.length-2&&o[j+1][0]<t)j++;const a=o[j],b=o[j+1]||a,f=(t-a[0])/((b[0]-a[0])||1);out.push(a[1]+(b[1]-a[1])*f)}
+ const y=[];for(let i=0;i<out.length;i++){let s=0,c=0;for(let k=Math.max(0,i-15);k<=Math.min(out.length-1,i+15);k++){s+=out[k];c++}y.push(-(out[i]-s/c))}
+ const z=y.map((v,i)=>(y[i-1]??v)*.25+v*.5+(y[i+1]??v)*.25);return z}
+function nabiz(s){if(s.length<150)return null;const n=s.length,m=s.reduce((a,b)=>a+b,0)/n,x=s.map(v=>v-m);
+ let e=0;for(const v of x)e+=v*v;if(e<=0)return null;let en=0,enL=0;
+ for(let L=10;L<=45;L++){let c=0;for(let i=0;i+L<n;i++)c+=x[i]*x[i+L];c/=e;if(c>en){en=c;enL=L}}
+ if(en<.25)return null;// ince ayar: komşu gecikmelerle parabol
+ let c=[enL-1,enL,enL+1].map(L=>{let a=0;for(let i=0;i+L<n;i++)a+=x[i]*x[i+L];return a});const p=(c[0]-c[2])/(2*(c[0]-2*c[1]+c[2])||1);
+ return Math.round(60/((enL+p)*.0333))}
+const dc=$('dalga'),dx=dc.getContext('2d');
+function cizDalga(s){const W=dc.clientWidth,H=dc.clientHeight,r=Math.min(2,devicePixelRatio||1);if(dc.width!==W*r){dc.width=W*r;dc.height=H*r}dx.setTransform(r,0,0,r,0,0);dx.clearRect(0,0,W,H);
+ if(s.length<2)return;const mn=Math.min(...s),mx=Math.max(...s)||1;dx.strokeStyle='#c8433a';dx.lineWidth=2.4;dx.beginPath();
+ s.forEach((v,i)=>{const X=i/(s.length-1)*W,Y=H-8-(v-mn)/((mx-mn)||1)*(H-16);i?dx.lineTo(X,Y):dx.moveTo(X,Y)});dx.stroke()}
+
+// --- bilekten elle sayma
+$('elle').addEventListener('click',elBasla);
+let vur=[];function elBasla(){dur();vur=[];$('elnot').textContent='0 / 10';goster('elsay')}
+$('vurus').addEventListener('pointerdown',()=>{vur.push(performance.now());try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}$('elnot').textContent=vur.length+' / 10';
+ if(vur.length>=10){const ar=[];for(let i=1;i<vur.length;i++)ar.push(vur[i]-vur[i-1]);ar.sort((a,b)=>a-b);const med=ar[Math.floor(ar.length/2)];bitir(Math.round(60000/med))}});
+
+// --- sonuç ve ortak ritim
+async function bitir(b){b=Math.max(40,Math.min(180,b));benim=b;goster('sonuc');
+ $('sen').textContent=`Kalbin dakikada ${b} kez vuruyor. Okuduğun her sayfada bu sayı biraz değişir.`;
+ let j=null;try{const r=await fetch(API+'/nabiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,bpm:b})});if(r.ok)j=await r.json()}catch(e){}
+ kervan=j&&j.ort?Math.round(j.ort):b;const n=j?j.n:1;
+ const fark=b-kervan;
+ $('ortak').textContent=n>1?`Son bir saatte ${n} okurun kalbi ölçüldü; kervanın çanı onların ortalamasıyla, dakikada ${kervan} kez çalıyor. `+(Math.abs(fark)<3?'Senin kalbin çanla aynı adımda.':fark>0?`Sen çandan ${fark} vuruş öndesin; kervanın önünde yürüyorsun.`:`Sen çandan ${-fark} vuruş geridesin; kervanın ardından geliyorsun.`):`Bu saatte kalbini kervana katan ilk okur sensin. Çan şimdilik senin ritminle çalıyor: dakikada ${b}.`;
+ halka()}
+const hc=$('halka'),hx=hc.getContext('2d');let hBas=performance.now();
+function halka(){if(!$('sonuc').classList.contains('acik'))return;requestAnimationFrame(halka);
+ const W=hc.clientWidth,r=Math.min(2,devicePixelRatio||1);if(hc.width!==W*r){hc.width=W*r;hc.height=W*r}hx.setTransform(r,0,0,r,0,0);hx.clearRect(0,0,W,W);
+ const t=(performance.now()-hBas)/1000,c=W/2;
+ const darbe=(bpm,t)=>{const f=(t*bpm/60)%1;return Math.exp(-f*7)};
+ const k=darbe(kervan,t),s=darbe(benim,t);
+ hx.strokeStyle=`rgba(224,169,90,${.35+.6*k})`;hx.lineWidth=3+6*k;hx.beginPath();hx.arc(c,c,c*.78+k*8,0,6.28);hx.stroke();
+ hx.fillStyle=`rgba(200,67,58,${.25+.6*s})`;hx.beginPath();hx.arc(c,c,c*.36+s*10,0,6.28);hx.fill();
+ hx.fillStyle='#f2e8d6';hx.textAlign='center';hx.font='600 54px "Cormorant Garamond",serif';hx.fillText(benim,c,c+8);
+ hx.font='15px "EB Garamond",serif';hx.fillStyle='#b4a58c';hx.fillText('senin kalbin',c,c+32);hx.fillText(`kervanın çanı · ${kervan}`,c,c*1.86)}
+
+// Çan: çok kısmi sesli bronz vuruş + yumuşak kalp atışı; 60 sn
+$('dinle').addEventListener('click',()=>{try{ses=ses||new (window.AudioContext||window.webkitAudioContext)();ses.resume()}catch(e){return}
+ const t0=ses.currentTime+.1,sure=60;
+ for(let t=0;t<sure;t+=60/kervan)can(t0+t);for(let t=0;t<sure;t+=60/benim)kalp(t0+t);
+ $('dinle').textContent='Dinleniyor…';hBas=performance.now()-100;setTimeout(()=>$('dinle').textContent='Çanı dinle',sure*1000)});
+function can(t){const k=[[1,.22],[2.76,.12],[5.4,.06],[8.93,.03]],g0=ses.createGain();g0.gain.value=.5;g0.connect(ses.destination);
+ for(const [m,a] of k){const o=ses.createOscillator(),g=ses.createGain();o.frequency.value=392*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+2.2/m**.5);o.connect(g).connect(g0);o.start(t);o.stop(t+2.4)}}
+function kalp(t){for(const [d,f] of [[0,62],[.16,52]]){const o=ses.createOscillator(),g=ses.createGain();o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*.6,t+d+.15);
+ g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(ses.destination);o.start(t+d);o.stop(t+d+.2)}}
+$('tekrar').addEventListener('click',()=>goster('giris'));
+$('paylas').addEventListener('click',async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ const im=new Image();im.src='img/can.webp';await im.decode().catch(()=>{});x.drawImage(im,-135,0,1350,1350);
+ const g=x.createLinearGradient(0,450,0,1350);g.addColorStop(0,'rgba(12,8,5,0)');g.addColorStop(1,'rgba(12,8,5,.96)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ await document.fonts.ready;x.fillStyle='#e0a95a';x.font='500 30px Cinzel, serif';x.fillText('KERVANIN NABZI',80,860);
+ x.fillStyle='#f2e8d6';x.font='600 150px "Cormorant Garamond", serif';x.fillText(String(benim),76,1010);
+ x.font='40px "EB Garamond", serif';x.fillText('Kalbim kervanın çanına katıldı.',80,1085);x.fillStyle='#b4a58c';x.font='32px "EB Garamond", serif';x.fillText(`Çan bu saat dakikada ${kervan} kez çalıyor.`,80,1140);
+ x.fillStyle='#f2e8d6';x.font='500 26px Cinzel, serif';x.fillText('✦ EVRENİN TANIKLARI · evrenintaniklari.com',80,1260);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([b],'nabiz.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Kervanın nabzı'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nabiz.jpg';a.click()}});
+// deneme: ?deneme=72 ile sahte ölçüm
+if(Q.get('deneme'))window.DENEME=()=>bitir(+Q.get('deneme')||76);
+window.ISLE=isle;
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>

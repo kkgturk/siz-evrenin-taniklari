@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Senin Târık’ın · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Bu gece senin göğünde karanlığı delen en parlak yıldızı bul. Telefonunu göğe kaldır, kılavuz seni ona götürsün.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eef0f4;--soft:#9ea7b8;--yildiz:#ffe9b0;--alt:#d4ac5c}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05070d;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.1) 30%,rgba(5,7,13,.92) 78%)}
+.ic{position:relative;z-index:1;margin-top:auto;padding:64px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+button{background:var(--yildiz);color:#14100a;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:none;color:var(--ink);border:1px solid rgba(238,240,244,.35)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;background:#111622;color:var(--ink);border:1px solid rgba(238,240,244,.25)}
+/* kılavuz */
+#kilavuz{background:#05070d;overflow:hidden}
+#kam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;display:none}
+#gc{position:absolute;inset:0;width:100%;height:100%}
+#kbilgi{position:absolute;left:0;right:0;bottom:0;padding:16px 20px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(5,7,13,.95),rgba(5,7,13,0));text-align:center}
+#kbilgi b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:var(--yildiz);display:block}
+#yon{font-size:20px;margin:4px 0 10px}
+#kust{position:absolute;top:calc(48px + env(safe-area-inset-top));left:16px;right:16px;text-align:center;font-size:17px;color:var(--soft)}
+/* sonuç */
+.kart{background:rgba(10,14,24,.78);border:1px solid rgba(255,233,176,.25);border-radius:16px;padding:18px;margin:0 0 12px;backdrop-filter:blur(6px)}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--alt);margin:0 0 8px}
+#ad{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600;color:var(--yildiz);line-height:1.05;margin:0 0 4px}
+#ortak li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(238,240,244,.08);font-size:17px}
+#ortak{list-style:none;padding:0;margin:8px 0 0}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto" style="background-image:url(img/yolcu.webp)"></div>
+<div class="ic">
+<h1>Senin Târık’ın</h1>
+<p>Kitabın 38. sayfasında Tarık, adının ne demek olduğunu öğrenir: karanlıkları delip gelen parlak yıldız.</p>
+<p>Bu gece senin göğünde karanlığı delen yıldız hangisi? Dışarı çık, telefonunu göğe kaldır. Kılavuz seni ona götürecek.</p>
+<div class="dugmeler"><button id="basla" type="button">Göğe çık</button></div>
+<p class="kucuk" id="gnot" style="margin-top:12px">Göğü hesaplamak için konumun gerekir. Konumun telefonundan çıkmaz; ortak sayıya yalnız gök cisminin adı ve kaba bölgen (tam sayı enlem ve boylam) gider.</p>
+<div id="sehir" style="display:none"><p class="kucuk">Konum verilmedi. Bulunduğun yere yakın şehri seç:</p>
+<div class="dugmeler"><select id="sehirsec"></select><button id="sehirtamam" class="ikinci" type="button">Tamam</button></div></div>
+</div></section>
+
+<section class="ekran" id="bekle"><div class="foto" style="background-image:url(img/safak.webp)"></div>
+<div class="ic"><h1>Gök henüz aydınlık</h1><p id="bmetin"></p>
+<div class="dugmeler"><button id="bkapa" class="ikinci" type="button">Tamam</button></div></div></section>
+
+<section class="ekran" id="kilavuz"><video id="kam" playsinline muted></video><canvas id="gc"></canvas>
+<div id="kust">Telefonunu yüzünün önünde dik tut ve ekranın arkasından göğe bak.</div>
+<div id="kbilgi"><b id="khedef"></b><div id="yon"></div>
+<div class="dugmeler" style="justify-content:center"><button id="kamac" class="ikinci" type="button">Kamerayı aç</button><button id="buldum" class="ikinci" type="button">Gördüm</button></div></div></section>
+
+<section class="ekran" id="sonuc"><div class="foto" style="background-image:url(img/gok.webp)"></div>
+<div class="ic">
+<div class="kart"><h2>SENİN TÂRIK’IN</h2><div id="ad"></div><p id="adalt" class="kucuk"></p><p id="nerede"></p></div>
+<div class="kart"><h2>KERVANIN GÖĞÜNDE</h2><p id="kervan"></p></div>
+<div class="kart"><h2>MEDİNE</h2><p id="medine"></p></div>
+<div class="kart"><h2>BU GECE</h2><p id="ortaksay"></p><ul id="ortak"></ul></div>
+<div class="dugmeler"><button id="paylas" type="button">Kartını al</button><button id="yeniden" class="ikinci" type="button">Yeniden bak</button></div>
+</div></section>
+
+<script src="gok.js"></script>
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+const SEHIR=[['İstanbul',41.01,28.98],['Ankara',39.93,32.86],['İzmir',38.42,27.14],['Bursa',40.19,29.06],['Konya',37.87,32.48],['Adana',37,35.32],['Antalya',36.9,30.7],['Diyarbakır',37.91,40.23],['Erzurum',39.9,41.27],['Trabzon',41,39.72],['Samsun',41.29,36.33],['Kayseri',38.72,35.48],['Gaziantep',37.07,37.38],['Van',38.5,43.38],['Berlin',52.52,13.4],['Amsterdam',52.37,4.9],['Londra',51.5,-.12],['Saraybosna',43.86,18.41],['Bakü',40.41,49.87],['Medine',24.47,39.61]];
+$('sehirsec').innerHTML=SEHIR.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+// Kervan yolu: konakların km'si ve gerçek konumu (Birlikte Medine'ye ile aynı yol)
+const YOL=[['Şam',0,33.51,36.29],['Busrâ',110,32.52,36.48],['Maân',430,30.19,35.73],['Tebük',650,28.38,36.57],['Hicr',960,26.79,37.95],['Vâdi’l-Kurâ',1010,26.6,38.1],['Harre',1270,24.75,39.62],['Medine',1330,24.47,39.61]];
+let konum=null,hedef=null,izin=false,yon=null,egim=null,tutma=0,sonT=0,bulundu=false,sahip;
+try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const saat=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const sayi=n=>Math.round(n).toLocaleString('tr-TR');
+
+async function izinIste(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')izin=(await DeviceOrientationEvent.requestPermission())==='granted';else izin=true}catch(e){izin=false}}
+$('basla').addEventListener('click',async()=>{await izinIste();
+ if(Q.get('deneme')){konum=[41.01,28.98];return hesapla()}
+ if(!navigator.geolocation){$('sehir').style.display='block';return}
+ $('basla').textContent='Gök hesaplanıyor…';
+ navigator.geolocation.getCurrentPosition(p=>{konum=[p.coords.latitude,p.coords.longitude];hesapla()},()=>{$('sehir').style.display='block';$('basla').textContent='Göğe çık'},{timeout:12000,maximumAge:600000})});
+$('sehirtamam').addEventListener('click',()=>{const s=SEHIR[$('sehirsec').value];konum=[s[1],s[2]];hesapla()});
+$('bkapa').addEventListener('click',()=>{goster('giris');$('basla').textContent='Göğe çık'});
+
+function simdi(){const s=Q.get('saat');if(!s)return Date.now();const [h,m]=s.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return +d}
+function hesapla(){const t=simdi(),r=GOK.tarik(t,konum[0],konum[1]);
+ if(r.yok||!r.ad){const s=GOK.sonraki(t,konum[0],konum[1]);
+  $('bmetin').textContent=s?`Yıldızlar ancak güneş iyice batınca görünür. Bu akşam saat ${saat(s.t)}’den sonra çık: göğünde ilk karanlığı delen ${s.ad} olacak, ${GOK.yonAd(s.az)} yönünde, ufkun ${Math.round(s.alt)} derece üstünde.`:'Bu konumda bu gece yeterince karanlık olmuyor.';
+  return goster('bekle')}
+ hedef=r;bulundu=false;tutma=0;$('khedef').textContent=r.ad;goster('kilavuz');basla()}
+
+// Yön ve eğim: telefonun arkasının baktığı yer
+function yonOku(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+ if(h==null)return;if(e.beta==null)return;
+ // telefon dikken (beta~90) arka yüz ufka bakar; geriye yatırdıkça yukarı bakar
+ const el=e.beta-90;
+ // yön yumuşatma (açı farkıyla)
+ if(yon==null)yon=h;else{let d=((h-yon+540)%360)-180;yon=(yon+d*.2+360)%360}
+ egim=egim==null?el:egim*.8+el*.2}
+let dinliyor=false;
+function basla(){if(!dinliyor){dinliyor=true;addEventListener('deviceorientationabsolute',yonOku,true);addEventListener('deviceorientation',yonOku,true)}
+ setTimeout(()=>{if(yon==null&&!bulundu)$('kust').textContent='Bu cihaz pusula bildirmiyor. Aşağıdaki tarife göre göğe bak, gördüğünde “Gördüm”e bas.'},4000);
+ requestAnimationFrame(ciz)}
+$('kamac').addEventListener('click',async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('kam');v.srcObject=s;v.style.display='block';await v.play();$('kamac').style.display='none'}catch(e){$('kamac').textContent='Kamera açılamadı'}});
+$('buldum').addEventListener('click',()=>bul());
+
+const cv=$('gc'),cx=cv.getContext('2d'),YILDIZLAR=Array.from({length:140},()=>[Math.random()*360,Math.random()*90,Math.random()]);
+function ciz(t){if(!document.getElementById('kilavuz').classList.contains('acik'))return;requestAnimationFrame(ciz);
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const FOV=62,ppd=W/FOV,y0=yon??hedef.az,e0=egim??hedef.alt;
+ const ekran=(az,alt)=>{const d=((az-y0+540)%360)-180;return [W/2+d*ppd,H*.45-(alt-e0)*ppd]};
+ // arka plan yıldızları (gerçek değil, yalnız hareket hissi)
+ if($('kam').style.display!=='block')for(const s of YILDIZLAR){const [x,y]=ekran(s[0],s[1]);if(x<0||x>W||y<0||y>H)continue;cx.fillStyle=`rgba(255,255,255,${.25+.5*s[2]})`;cx.fillRect(x,y,1.2,1.2)}
+ // ufuk çizgisi
+ const [,uy]=ekran(y0,0);if(uy>0&&uy<H){cx.strokeStyle='rgba(212,172,92,.35)';cx.setLineDash([6,8]);cx.beginPath();cx.moveTo(0,uy);cx.lineTo(W,uy);cx.stroke();cx.setLineDash([])}
+ // nişangâh
+ cx.strokeStyle='rgba(238,240,244,.5)';cx.lineWidth=1.5;cx.beginPath();cx.arc(W/2,H*.45,34,0,6.28);cx.stroke();
+ const [hx,hy]=ekran(hedef.az,hedef.alt),dAz=((hedef.az-y0+540)%360)-180,dAl=hedef.alt-e0;
+ const gor=hx>-20&&hx<W+20&&hy>-20&&hy<H+20,par=.5+.5*Math.sin(t/300);
+ if(gor){const g=cx.createRadialGradient(hx,hy,0,hx,hy,40);g.addColorStop(0,'rgba(255,240,200,.95)');g.addColorStop(.15,'rgba(255,225,150,.55)');g.addColorStop(1,'rgba(255,210,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(hx,hy,40,0,6.28);cx.fill();
+  cx.strokeStyle=`rgba(255,233,176,${.5+.4*par})`;cx.beginPath();cx.arc(hx,hy,18+6*par,0,6.28);cx.stroke()}
+ else{const a=Math.atan2(hy-H*.45,hx-W/2),r=Math.min(W,H)*.36;const ax=W/2+Math.cos(a)*r,ay=H*.45+Math.sin(a)*r;
+  cx.save();cx.translate(ax,ay);cx.rotate(a);cx.fillStyle='rgba(255,233,176,.9)';cx.beginPath();cx.moveTo(22,0);cx.lineTo(-10,-14);cx.lineTo(-4,0);cx.lineTo(-10,14);cx.closePath();cx.fill();cx.restore()}
+ let s;
+ if(yon==null)s=`${GOK.yonAd(hedef.az)} yönüne dön, ufkun ${Math.round(hedef.alt)} derece üstüne bak. Ufuktan tepeye 90 derecedir; uzattığın yumruğun eni yaklaşık 10 derece.`;
+ else if(Math.abs(dAz)>8)s=dAz>0?`Sağa dön · ${Math.round(Math.abs(dAz))}°`:`Sola dön · ${Math.round(Math.abs(dAz))}°`;
+ else if(Math.abs(dAl)>8)s=dAl>0?`Biraz daha yukarı · ${Math.round(dAl)}°`:`Biraz aşağı · ${Math.round(-dAl)}°`;
+ else s='Orada. Telefonu indir, gözünle bak: en parlak olan o.';
+ if($('yon').textContent!==s)$('yon').textContent=s;
+ if(yon!=null&&Math.abs(dAz)<8&&Math.abs(dAl)<8){tutma+=t-(sonT||t);if(tutma>2200&&!bulundu)bul()}else tutma=0;sonT=t}
+
+async function bul(){if(bulundu)return;bulundu=true;try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+ const k=$('kam');if(k.srcObject){k.srcObject.getTracks().forEach(x=>x.stop());k.srcObject=null;k.style.display='none';$('kamac').style.display='';$('kamac').textContent='Kamerayı aç'}
+ const h=hedef;$('ad').textContent=h.ad;
+ $('adalt').textContent=h.tur==='gezegen'?`Bugün ${h.bilinen} dediğimiz gezegen. Yıldız değil, ama gecenin ilk parlayanı çoğu kez odur.`:`Bugün ${h.bilinen} diye bilinen yıldız.`;
+ $('nerede').textContent=`Saat ${saat(simdi())}’de, ${GOK.yonAd(h.az)} yönünde, ufkun ${Math.round(h.alt)} derece üstünde. Göğünde ondan parlağı yok.`;
+ // Medine
+ const m=GOK.kerteriz(konum[0],konum[1],24.467,39.611);
+ $('medine').textContent=m.km<15?'Medine’desin.':`Medine buradan ${sayi(m.km)} kilometre, ${GOK.yonAd(m.az)} yönünde. Kervan gecede 44 kilometre yürürdü: senin yerinden yaklaşık ${sayi(m.km/44)} gece.`;
+ // kervanın göğü
+ let km=null;try{const r=await fetch(API+'/yuru');if(r.ok){const j=await r.json();km=(j.adim*.75/1000)%1330}}catch(e){}
+ if(km!=null){let i=0;while(i<YOL.length-2&&km>=YOL[i+1][1])i++;const a=YOL[i],b=YOL[i+1],f=(km-a[1])/(b[1]-a[1]);
+  const lat=a[2]+(b[2]-a[2])*f,lon=a[3]+(b[3]-a[3])*f,G=GOK.gokler(simdi(),lat,lon).hepsi.find(c=>c.ad===h.ad);
+  const yer=km<1?'Şam’da yükünü bağlamış bekliyor':f<.05?`${a[0]} konağında`:`${a[0]} ile ${b[0]} arasında`;
+  $('kervan').textContent=`Okurların adımlarıyla yürüyen kervan şu an ${yer}. `+(G&&G.alt>0?`Aynı anda oradan bakan biri de onu görüyor: ${GOK.yonAd(G.az)} yönünde, ${Math.round(G.alt)} derece yüksekte.`:'Oradan bakan biri onu şu an göremiyor; orada ufkun altında.')}
+ else $('kervan').textContent='Kervanın yerine şu an ulaşılamadı.';
+ goster('sonuc');
+ // ortak sayı
+ try{await fetch(API+'/tarik',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,gok:h.ad,enlem:Math.round(konum[0]),boylam:Math.round(konum[1])})})}catch(e){}
+ try{const r=await fetch(API+'/tarik');if(r.ok){const j=await r.json();$('ortaksay').textContent=j.bugun>1?`Bu gece ${sayi(j.bugun)} okur kendi göğünde kendi Târık’ını buldu. Kimininki başka çıktı:`:'Bu gece kendi Târık’ını bulan ilk okur sensin.';
+  $('ortak').innerHTML='';Object.entries(j.dagilim||{}).sort((a,b)=>b[1]-a[1]).forEach(([ad,n])=>{const li=document.createElement('li');const x=document.createElement('span');x.textContent=ad;const y=document.createElement('span');y.textContent=sayi(n)+' okur';li.append(x,y);$('ortak').appendChild(li)})}}catch(e){$('ortaksay').textContent='Ortak sayıya şu an ulaşılamadı.'}}
+$('yeniden').addEventListener('click',()=>hesapla());
+
+// Paylaşım kartı (1080x1350)
+$('paylas').addEventListener('click',async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ const im=new Image();im.src='img/gok.webp';await im.decode().catch(()=>{});x.drawImage(im,-135,0,1350,1350);
+ const g=x.createLinearGradient(0,500,0,1350);g.addColorStop(0,'rgba(5,7,13,0)');g.addColorStop(1,'rgba(5,7,13,.95)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ await document.fonts.ready;x.fillStyle='#d4ac5c';x.font='500 30px Cinzel, serif';x.fillText('SENİN TÂRIK’IN',80,900);
+ x.fillStyle='#ffe9b0';x.font='600 110px "Cormorant Garamond", serif';x.fillText($('ad').textContent,76,1010);
+ x.fillStyle='#eef0f4';x.font='38px "EB Garamond", serif';const tarih=new Date(simdi()).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+ x.fillText(`${tarih} gecesi, ${GOK.yonAd(hedef.az)} göğünde`,80,1080);x.fillStyle='#9ea7b8';x.font='30px "EB Garamond", serif';
+ x.fillText('karanlıkları delip gelen parlak yıldız',80,1140);x.fillStyle='#eef0f4';x.font='500 26px Cinzel, serif';x.fillText('✦ EVRENİN TANIKLARI · evrenintaniklari.com',80,1260);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([b],'tarik.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Senin Târık’ın'})}catch(e){}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tarik.jpg';a.click()}});
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
