@@ -475,6 +475,36 @@ async function nobetPost(env, req, b) {
   return J(env, req, await nobetOzet(env));
 }
 
+// ---------------- Arkandan su dökeyim (s.121) ----------------
+async function suOzet(env) {
+  const r = await env.DB.prepare('SELECT COUNT(*) n FROM su WHERE gun=?').bind(GUN()).first();
+  const t = await env.DB.prepare('SELECT COUNT(*) n FROM su').first();
+  return { bugun: r ? r.n : 0, toplam: t ? t.n : 0 };
+}
+async function suGet(env, req, url) {
+  const id = url.searchParams.get('d');
+  if (!id) return J(env, req, await suOzet(env));
+  if (!/^[a-z0-9]{8}$/.test(id)) return hata(env, req, 'yok', 404);
+  const r = await env.DB.prepare('SELECT kime, soz, zaman FROM su WHERE id=?').bind(id).first();
+  if (!r) return hata(env, req, 'yok', 404);
+  return J(env, req, r);
+}
+async function suPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'su', 10)) return hata(env, req, 'Bugünlük yeter.', 429);
+  const kime = String(b.kime || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+  const soz = String(b.soz || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (/https?:|www\.|@/i.test(kime + soz)) return hata(env, req, 'Bağlantı ya da adres yazılamıyor.');
+  if (KABA.test(kime + ' ' + soz)) return hata(env, req, 'Bu söz yazılamıyor; başka türlü söyle.');
+  if (kime || soz) {
+    const c = await yz(env, 'Bir okur, yola çıkan birinin arkasından su döküp ona kısa bir iyi dilek bırakıyor. Metin başka birine gösterilecek. Küfür, hakaret, alay, cinsellik, şiddet, siyasi slogan, reklam varsa yalnız HAYIR yaz. Değilse yalnız EVET yaz.', 'Kime: ' + kime + '\nSöz: ' + soz, 8);
+    if (!/EVET/i.test(c || '')) return hata(env, req, 'Bu söz yazılamıyor; başka türlü söyle.');
+  }
+  const id = [...crypto.getRandomValues(new Uint8Array(8))].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
+  await env.DB.prepare('INSERT INTO su(id,sahip,kime,soz,gun,zaman) VALUES(?,?,?,?,?,?)').bind(id, b.sahip, kime, soz, GUN(), Date.now()).run();
+  return J(env, req, { id, ...await suOzet(env) });
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -485,7 +515,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM su WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -550,6 +581,7 @@ export default {
         if (p === '/tarik') return tarikGet(env, req);
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
+        if (p === '/su') return suGet(env, req, u);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -569,6 +601,7 @@ export default {
         if (p === '/tarik') return tarikPost(env, req, b);
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
+        if (p === '/su') return suPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

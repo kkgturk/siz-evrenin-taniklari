@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arkandan su dökeyim · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Yola çıkan birinin arkasından su dök. Telefonun tasın olur; üç kez serp, ona bir söz bırak.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070605">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e7d2;--soft:#ab9c82;--su:#8fc6d8;--alev:#f2b35a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070605;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:4;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative;overflow:hidden}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:center/cover no-repeat}
+.koyu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,5,.15) 20%,rgba(7,6,5,.95) 70%)}
+.ic{position:relative;z-index:2;margin-top:auto;padding:64px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--su);font-style:italic;font-size:18px;line-height:1.5}
+button{background:var(--su);color:#08161b;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:none;color:var(--ink);border:1px solid rgba(241,231,210,.35)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+input{font:inherit;font-size:19px;padding:11px 14px;border-radius:12px;background:#0d0b09;color:var(--ink);border:1px solid rgba(241,231,210,.25);width:100%;margin:0 0 10px}
+label{display:block;font-size:15px;color:var(--soft);margin:0 0 4px}
+#dok{touch-action:none}
+#tuval{position:absolute;inset:0;z-index:1;pointer-events:none}
+#yonerge{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(180deg,rgba(7,6,5,0),rgba(7,6,5,.85) 45%)}
+#tas{font-size:15px;letter-spacing:.3em;color:var(--su);margin-bottom:6px}
+#ysatir{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.2;margin:0 0 10px;min-height:2.4em}
+.kart{background:rgba(12,10,8,.84);border:1px solid rgba(143,198,216,.25);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--su);margin:0 0 6px}
+#sayi b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--su)}
+#onizle{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+#hata{color:#e59a8a;min-height:1.3em;font-size:15px}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto koyu" style="background-image:url(img/esik.webp)"></div>
+<div class="ic">
+<h1>Arkandan su dökeyim</h1>
+<p>Kitabın 121. sayfasında Bekir kervana gitmek için eşikten atlar. Annesi arkasından su döker, dualar mırıldanır:</p>
+<blockquote>“İki kez serpti üçüncüyü serperken Meryem ayakları çıplak olduğu halde yola atladı…”</blockquote>
+<p>Senin hayatında da yola çıkan biri var: uzağa taşınan, askere, sınava, ameliyata, yeni bir işe giden. Telefonun tasın olsun. Üç kez serp, ona bir söz bırak; arkasından su döküldüğünü bilsin.</p>
+<label for="kime">Kimin arkasından? (isteğe bağlı)</label>
+<input id="kime" maxlength="30" placeholder="ör. Annem, Deniz, oğlum, kervan" autocomplete="off">
+<div class="dugmeler"><button id="al" type="button">Tası eline al</button></div>
+<p class="kucuk" id="bugun" style="margin-top:12px"></p>
+</div></section>
+
+<section class="ekran" id="dok"><div class="foto" id="dfoto" style="background-image:url(img/esik.webp)"></div><canvas id="tuval"></canvas>
+<div id="yonerge">
+<div id="tas">●&nbsp;●&nbsp;●</div>
+<p id="ysatir">Telefonu tas gibi iki elinle tut.<br>Öne doğru bir kez savur.</p>
+<div class="dugmeler" style="justify-content:center"><button id="serp" class="ikinci" type="button">Elimle serp</button></div>
+</div></section>
+
+<section class="ekran" id="son"><div class="foto koyu" id="sfoto" style="background-image:url(img/esik.webp)"></div>
+<div class="ic">
+<div class="kart" id="sayi"><h2>EŞİK ISLANDI</h2><p id="sonmetin"></p></div>
+<div class="kart"><h2>ARKASINDAN NE DEDİN?</h2>
+<p class="kucuk">Ona gidecek bağlantıda bu söz yazacak. Kısa olsun.</p>
+<input id="soz" maxlength="80" placeholder="Yolun açık olsun, dönüşün kolay." autocomplete="off">
+<div id="hata"></div>
+<div class="dugmeler"><button id="gonder" type="button">Ona gönder</button></div>
+</div>
+<div class="kart" id="paylas" hidden><h2>ONA GİDECEK OLAN</h2>
+<img id="onizle" alt="Arkandan su döktüm kartı">
+<div class="dugmeler"><button id="paylasBtn" type="button">Paylaş</button><button id="indir" class="ikinci" type="button">Kartı indir</button><button id="kopya" class="ikinci" type="button">Bağlantıyı kopyala</button></div>
+<p class="kucuk" id="baglanti" style="word-break:break-all;margin-top:10px"></p>
+</div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+let ozet=null,kime='',sayac=0,kilitli=false,sonId=null;
+
+fetch(API+'/su').then(r=>r.ok?r.json():null).then(d=>{ozet=d;if(d&&d.bugun)$('bugun').textContent=`Bugün ${d.bugun} okur birinin arkasından su döktü.`}).catch(()=>{});
+
+// ---- ses: kendi suyunun sesi (gürültü + damlalar), kayıt yok
+let AC=null;
+function ses(guc){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,n=AC.sampleRate*1.2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);
+ const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(500,t+.9);f.Q.value=.6;
+ const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55*guc,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.1);s.connect(f).connect(g).connect(AC.destination);s.start(t+.12);
+ for(let k=0;k<9;k++){const o=AC.createOscillator(),og=AC.createGain(),tt=t+.35+Math.random()*.7,fr=1300+Math.random()*2200;o.type='sine';o.frequency.setValueAtTime(fr,tt);o.frequency.exponentialRampToValueAtTime(fr*1.6,tt+.05);
+  og.gain.setValueAtTime(0,tt);og.gain.linearRampToValueAtTime(.05*guc,tt+.004);og.gain.exponentialRampToValueAtTime(.0005,tt+.07);o.connect(og).connect(AC.destination);o.start(tt);o.stop(tt+.09)}
+}catch(e){}}
+
+// ---- görsel: tastan kalkan su, eşikte kalan ıslaklık
+const cv=$('tuval'),cx=cv.getContext('2d');let W=0,H=0,S=0,ox=0,oy=0,iw=1024,ih=724,P=[],islak=[],dongu=false;
+function boyut(){const f=$('dfoto');W=f.clientWidth;H=f.clientHeight;const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(r,0,0,r,0,0);
+ S=Math.max(W/iw,H/ih);ox=(W-iw*S)/2;oy=(H-ih*S)/2}
+const G=(x,y)=>[ox+x*iw*S,oy+y*ih*S];   // görsel oranından ekrana
+addEventListener('resize',boyut);
+function serpGorsel(guc){const [bx,by]=G(.5,.34);const n=Math.round(150*guc);
+ for(let i=0;i<n;i++){const hx=.28+Math.random()*.44,hy=.62+Math.random()*.33,[tx,ty]=G(hx,hy),T=38+Math.random()*26;
+  P.push({x:bx+(Math.random()-.5)*W*.12,y:by,sx:bx,sy:by,tx,ty,t:0,T,h:H*(.18+Math.random()*.22),r:1+Math.random()*2.6,d:Math.random()*8|0})}
+ if(!dongu){dongu=true;requestAnimationFrame(ciz)}}
+function ciz(){cx.clearRect(0,0,W,H);
+ // ıslaklık: koyulaşan taş + ay ışığında parıltı
+ for(const w of islak){w.a=Math.min(w.a+.03,w.m);const g=cx.createRadialGradient(w.x,w.y,0,w.x,w.y,w.r);g.addColorStop(0,`rgba(4,7,10,${.78*w.a})`);g.addColorStop(.7,`rgba(4,7,10,${.45*w.a})`);g.addColorStop(1,'rgba(6,10,14,0)');
+  cx.fillStyle=g;cx.beginPath();cx.ellipse(w.x,w.y,w.r,w.r*.42,0,0,7);cx.fill();
+  for(const p of w.p){cx.fillStyle=`rgba(225,240,255,${w.a*(.35+.35*Math.sin(performance.now()/300+p[2]))})`;cx.fillRect(w.x+p[0],w.y+p[1],1.4,1.4)}}
+ let canli=false;
+ for(const p of P){if(p.t>p.T)continue;canli=true;p.t++;const k=p.t/p.T;p.x=p.sx+(p.tx-p.sx)*k;p.y=p.sy+(p.ty-p.sy)*k-p.h*4*k*(1-k);
+  cx.fillStyle=`rgba(200,228,240,${.85-.4*k})`;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*1.8,0,0,7);cx.fill();
+  if(p.t>p.T&&p.d<4){islak.push({x:p.tx,y:p.ty,r:S*iw*(.018+Math.random()*.04),a:0,m:.8+Math.random()*.2,p:Array.from({length:5},()=>[(Math.random()-.5)*30,(Math.random()-.5)*10,Math.random()*6])})}}
+ P=P.filter(p=>p.t<=p.T);
+ if(canli||islak.length)requestAnimationFrame(ciz);else dongu=false}
+
+// ---- serpme: savurma (ivme) ya da elle
+function serp(guc=1){if(kilitli||sayac>=3)return;kilitli=true;sayac++;guc=Math.max(.6,Math.min(1.3,guc));
+ ses(guc);serpGorsel(guc);try{navigator.vibrate&&navigator.vibrate([30,40,20])}catch(e){}
+ $('tas').innerHTML=['●','●','●'].map((c,i)=>i<3-sayac?'●':'○').join('&nbsp;');
+ const satir=['Bir.<br>Bir kez daha savur.','İki.<br>Üçüncüyü serperken dua et.','Üç.<br>Eşik ıslandı.'];
+ $('ysatir').innerHTML=satir[sayac-1];
+ setTimeout(()=>{kilitli=false;if(sayac>=3)bitir()},sayac>=3?2600:900)}
+let sonA=0;
+function hareket(e){const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null;let m;
+ if(a)m=Math.hypot(a.x||0,a.y||0,a.z||0);else{const g=e.accelerationIncludingGravity;if(!g)return;m=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.81)}
+ const t=performance.now();if(m>13&&t-sonA>900){sonA=t;serp(m/20)}}
+$('al').addEventListener('click',async()=>{kime=$('kime').value.trim();
+ try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission()}catch(e){}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+ addEventListener('devicemotion',hareket);goster('dok');boyut()});
+$('serp').addEventListener('click',()=>serp(1));
+$('dok').addEventListener('pointerdown',e=>{if(e.target.id!=='serp'&&!matchMedia('(pointer:coarse)').matches)serp(1)});
+
+function bitir(){removeEventListener('devicemotion',hareket);
+ // ıslak eşiği son ekrana taşı
+ try{const r=devicePixelRatio||1,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(cv,0,0,W,H);
+  $('sfoto').style.backgroundImage=`url(${c.toDataURL()}),url(img/esik.webp)`}catch(e){}
+ const n=ozet&&ozet.bugun?ozet.bugun:0;
+ $('sonmetin').innerHTML=(kime?`<b>${kime.replace(/[<>&]/g,'')}</b> yola çıktı; arkasından üç kez su döktün.`:'Arkasından üç kez su döktün.')+(n?` Bugün senden önce <b>${n}</b> okur da birinin arkasından döktü.`:' Bugün ilk döken sensin.');
+ goster('son')}
+
+// ---- gönder, kart
+$('gonder').addEventListener('click',async()=>{const soz=$('soz').value.trim();$('hata').textContent='';$('gonder').disabled=true;
+ try{const r=await fetch(API+'/su',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,kime,soz})}),d=await r.json();
+  if(!r.ok){$('hata').textContent=d.hata||'Olmadı, bir daha dene.';$('gonder').disabled=false;return}
+  sonId=d.id;await kart(soz);$('paylas').hidden=false;$('paylas').scrollIntoView({behavior:'smooth'})}
+ catch(e){$('hata').textContent='Sunucuya ulaşılamadı.';$('gonder').disabled=false}});
+const link=()=>location.origin+'/su/al/?d='+sonId;
+let kartBlob=null;
+async function kart(soz){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ const im=new Image();im.src='img/esik.webp';await im.decode();const s=Math.max(1080/im.width,1350/im.height);x.drawImage(im,(1080-im.width*s)/2,(1350-im.height*s)/2,im.width*s,im.height*s);
+ // ıslaklığı karta işle
+ const sx=1080/W,sy=1350/H;x.save();x.scale(Math.max(sx,sy),Math.max(sx,sy));x.drawImage(cv,0,0,W,H);x.restore();
+ const g=x.createLinearGradient(0,620,0,1350);g.addColorStop(0,'rgba(7,6,5,0)');g.addColorStop(.45,'rgba(7,6,5,.88)');g.addColorStop(1,'rgba(7,6,5,.97)');x.fillStyle=g;x.fillRect(0,600,1080,750);
+ await document.fonts.load('600 80px "Cormorant Garamond"');await document.fonts.load('italic 44px "EB Garamond"');
+ x.fillStyle='#8fc6d8';x.font='500 30px Cinzel, serif';x.fillText(kime?(kime.toLocaleUpperCase('tr')+' İÇİN'):'YOLA ÇIKAN İÇİN',80,960);
+ x.fillStyle='#f1e7d2';x.font='600 84px "Cormorant Garamond", serif';x.fillText('Arkandan su döktüm.',80,1055);
+ x.font='italic 44px "EB Garamond", serif';const sat=sar(x,soz||'Yolun açık, dönüşün kolay olsun.',920);sat.slice(0,2).forEach((l,i)=>x.fillText(l,80,1130+i*56));
+ x.fillStyle='#ab9c82';x.font='26px "EB Garamond", serif';x.fillText('Siz Evrenin Tanıkları Susarsınız Söze · evrenintaniklari.com',80,1290);
+ kartBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));$('onizle').src=URL.createObjectURL(kartBlob);$('baglanti').textContent=link()}
+function sar(x,t,w){const k=t.split(' '),o=[];let l='';for(const s of k){const d=l?l+' '+s:s;if(x.measureText(d).width>w&&l){o.push(l);l=s}else l=d}if(l)o.push(l);return o}
+$('paylasBtn').addEventListener('click',async()=>{const f=new File([kartBlob],'arkandan-su.jpg',{type:'image/jpeg'}),t=(kime?kime+', ':'')+'arkandan su döktüm.';
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:t+' '+link()});else if(navigator.share)await navigator.share({text:t,url:link()});else{await navigator.clipboard.writeText(link());$('baglanti').textContent='Bağlantı kopyalandı: '+link()}}catch(e){}});
+$('indir').addEventListener('click',()=>{const a=document.createElement('a');a.href=$('onizle').src;a.download='arkandan-su.jpg';a.click()});
+$('kopya').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link());$('kopya').textContent='Kopyalandı'}catch(e){}});
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>

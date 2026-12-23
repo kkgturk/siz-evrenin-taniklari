@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arkandan su döküldü · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Biri yola çıkarken arkandan su döktü.">
+<meta property="og:title" content="Arkandan su döküldü">
+<meta property="og:description" content="Biri yola çıkarken arkandan üç kez su döktü ve sana bir söz bıraktı.">
+<meta property="og:image" content="https://evrenintaniklari.com/su/img/kalkis.webp">
+<meta name="theme-color" content="#070605">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e7d2;--soft:#ab9c82;--su:#8fc6d8}
+*{box-sizing:border-box}
+html,body{margin:0;background:#070605;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+main{min-height:100svh;display:flex;flex-direction:column;position:relative}
+.foto{position:absolute;inset:0;background:url(../img/kalkis.webp) center/cover no-repeat;animation:yak 24s ease-out both}
+@keyframes yak{from{transform:scale(1.12)}to{transform:scale(1)}}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,5,.1) 25%,rgba(7,6,5,.95) 68%)}
+.ic{position:relative;z-index:1;margin-top:auto;padding:64px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+.ust{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;color:var(--su);margin:0 0 8px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,9vw,54px);line-height:1.05;margin:0 0 12px}
+#soz{font-style:italic;font-size:24px;line-height:1.4;margin:0 0 16px;border-left:2px solid var(--su);padding-left:14px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+a.d{display:inline-block;background:var(--su);color:#08161b;border-radius:26px;padding:13px 22px;font-size:18px;text-decoration:none}
+a.d.ikinci{background:none;color:var(--ink);border:1px solid rgba(241,231,210,.35)}
+</style></head><body>
+<header><a href="/">✦ EVRENİN TANIKLARI</a></header>
+<main><div class="foto"></div>
+<div class="ic">
+<div class="ust" id="ust">YOLA ÇIKANA</div>
+<h1>Arkandan su döküldü.</h1>
+<div id="soz" hidden></div>
+<p id="zaman" class="kucuk"></p>
+<p>Eskiden yola çıkanın ardından eşiğe su serpilirdi: yolu su gibi aksın, su gibi gidip dönsün diye. Biri bunu senin için yaptı.</p>
+<p class="kucuk">Bu adet, yakında çıkacak <i>Siz Evrenin Tanıkları Susarsınız Söze</i> romanında, Şam’dan Medine’ye kalkan bir kervanın gecesinde geçer. Kitabın sayfalarındaki karekodlar okuru sahnenin içine götürür.</p>
+<div class="dugmeler"><a class="d" href="/#bekle" data-istek>Kitap çıkınca haber verin</a><a class="d ikinci" href="/">Kitabı tanı</a></div>
+</div></main>
+<script>
+{const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',d=Q.get('d');
+if(d&&/^[a-z0-9]{8}$/.test(d))fetch(API+'/su?d='+d).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;
+ if(v.kime)document.getElementById('ust').textContent=v.kime.toLocaleUpperCase('tr')+' İÇİN';
+ if(v.soz){const s=document.getElementById('soz');s.textContent='“'+v.soz+'”';s.hidden=false}
+ const dk=Math.round((Date.now()-v.zaman)/60000),z=dk<2?'az önce':dk<60?dk+' dakika önce':dk<1440?Math.round(dk/60)+' saat önce':Math.round(dk/1440)+' gün önce';
+ document.getElementById('zaman').textContent='Su '+z+' döküldü.'}).catch(()=>{});}
+</script>
+<script src="/ortak/istek.js"></script><script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
