@@ -337,5 +337,140 @@
   "kaynak": "TDV İslâm Ansiklopedisi, “Kurrâ” ve “Kıraat” maddeleri.",
   "id": "kurra",
   "tarih": "2026-12-21"
+ },
+ {
+  "ad": "Ümmî",
+  "bolum": "Birinci Bölüm",
+  "kisa": "Okuma yazma bilmeyen; Kur’an’da Hz. Peygamber için de kullanılan bir sıfat.",
+  "govde": [
+   "Ümmî kelimesi Arapçada okuma yazma bilmeyen, yazılı bir kitap geleneğinden gelmeyen kişi için kullanılır. Kur’an’da Hz. Peygamber “ümmî nebî” diye anılır; müfessirlerin çoğu bunu onun okuyup yazmayı öğrenmemiş olmasıyla açıklar.",
+   "Kelime, kitap ehli sayılan Yahudi ve Hristiyanların karşısında, kendilerine daha önce kitap gelmemiş Araplar için de kullanılmıştır. Bu anlamda ümmîlik bir eksiklik değil, sözün yazıdan önce ezber ve dinleme yoluyla yaşadığı bir dünyanın adıdır.",
+   "Romanın Birinci Bölüm’ünde hicret yolundaki yolcular, işittikleri ayetlerin karşısında kendilerini ümmî sayar. Kelime romanda bilmemekten çok, büyük bir sözün karşısında durmanın biçimi olarak geçer."
+  ],
+  "romanda": "Hepimiz bu sözlerin karşısında ümmiyiz Tarık.",
+  "romanda_yer": "Birinci Bölüm, hicret yolu",
+  "kaynak": "Kur’an, A‘râf 7/157; TDV İslâm Ansiklopedisi, “Ümmî” maddesi.",
+  "id": "ummi",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Mehir",
+  "bolum": "Birinci Bölüm",
+  "kisa": "Evlilikte erkeğin kadına verdiği, kadının kendi malı sayılan değer.",
+  "govde": [
+   "Mehir, İslam hukukunda evlenirken erkeğin kadına vermeyi üstlendiği mal ya da değerdir. Kadının babasına ya da ailesine değil, doğrudan kadının kendisine aittir. Kur’an mehrin kadınlara gönül hoşluğuyla verilmesini emreder.",
+   "Mehrin miktarı için kesin bir sınır konmamıştır. Kaynaklarda bir yüzük, bir miktar arpa, ezberlenmiş birkaç sure ya da bir hayvan mehir olarak anılır; önemli olan tarafların razı olmasıdır.",
+   "Romanın Birinci Bölüm’ünde Tarık’ın Mekke’den getirdiği yaşlı deve, el değiştire değiştire sonunda Ümmü Kays’ın mehri olur. Bir yolculuğun bineği, bir evliliğin sözüne dönüşür."
+  ],
+  "romanda": "Resulullah, “Kızın mehri ne olsun?” diye sordu.",
+  "romanda_yer": "Birinci Bölüm, Medine",
+  "kaynak": "Kur’an, Nisâ 4/4; TDV İslâm Ansiklopedisi, “Mehir” maddesi.",
+  "id": "mehir",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Seniyyetü’l-Vedâ",
+  "bolum": "Üçüncü Bölüm",
+  "kisa": "Medine’nin kuzeyinde, yolcuların uğurlandığı ve dönenlerin karşılandığı tepe geçidi.",
+  "govde": [
+   "Seniyyetü’l-Vedâ, “veda geçidi” demektir. Medine’den kuzeye, Şam yoluna çıkan yolun üzerindeki bu sırtta, yola çıkanlar uğurlanır, dönenler karşılanırdı. Adının bu uğurlamalardan geldiği söylenir.",
+   "Buhârî’de geçen bir rivayete göre, Tebük seferinden dönüşte Medineliler, çocuklarla birlikte bu geçide çıkıp dönenleri karşıladı. Kaynaklarda geçidin yeri üzerine farklı görüşler de vardır.",
+   "Romanda kervanlar Medine’den bu sırttan ayrılır. Bekir de kendi yolunun bittiği yeri burada görür: giden kervanın arkasından bakar, sonra şehre döner."
+  ],
+  "romanda": "Kervan sabah namazından sonra Seniyyetü’l-Vedâ’nın sırtında toplanıyordu.",
+  "romanda_yer": "Üçüncü Bölüm, Medine",
+  "kaynak": "Buhârî, Meğâzî 82 (Sâib b. Yezîd rivayeti); TDV İslâm Ansiklopedisi, “Seniyyetü’l-Vedâ” maddesi.",
+  "id": "seniyyetu-l-veda",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Kılavuz (delîl)",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Kervanı çölde yıldızla, izle, suyla yönlendiren yol bilici.",
+  "govde": [
+   "Arapçada kılavuza delîl ya da hâdî denir. Çölde yol, haritadan değil kılavuzun hafızasından geçer: hangi kuyunun hangi mevsimde su verdiği, hangi vadide gece konaklanacağı, şafağın hangi yıldızdan sonra söktüğü onun bilgisidir.",
+   "Buhârî’deki rivayete göre hicrette de bir kılavuz tutuldu. Abdullah b. Ureykıt henüz Müslüman değildi ama yolu iyi bildiği ve güvenilir olduğu için develer ona emanet edildi; üç gün sonra Sevr Mağarası’nda buluşuldu. Rivayette onun için “yolları iyi bilen usta kılavuz” denir.",
+   "Romanın İkinci Bölüm’ünde kervan, bir gece yürüyüşünden sonra tam bir dere yatağının kıyısında durur. Bekir bunu tesadüf sanır; Vehb ona kılavuzun yalancı fecre aldanmadığını anlatır."
+  ],
+  "romanda": "Delil, kılavuz dediğin, fecri de suyu da adım adım bilir.",
+  "romanda_yer": "İkinci Bölüm, kervan yolu",
+  "kaynak": "Buhârî, Menâkıbü’l-Ensâr 45; TDV İslâm Ansiklopedisi, “Abdullah b. Ureykıt” ve “Delîl” maddeleri.",
+  "id": "kilavuz-delil",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Yalancı fecir, sadık fecir",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Gecenin sonunda ufukta beliren iki ayrı aydınlık: biri söner, öbürü sabaha döner.",
+  "govde": [
+   "Arapçada sabahın ilk aydınlığına fecir denir. Gecenin son saatlerinde önce doğu ufkundan göğe doğru dikine uzanan soluk bir beyazlık görülür; bir süre sonra kaybolur ve gök yeniden kararır. Buna fecr-i kâzib, yani yalancı fecir denir. Ardından ufkun boyunca enine yayılan ve giderek artan aydınlık gelir: fecr-i sâdık, sadık fecir.",
+   "Ayrım ibadet için önemlidir: sabah namazının vakti ve orucun başlangıcı sadık fecirle girer. Müslim’in Sahîh’indeki bir rivayette, ufka dikine uzanan beyazlığın kimseyi sahurdan alıkoymaması, ufka yayılan aydınlığın beklenmesi söylenir. Bugün yalancı fecrin, güneş ışığının gezegenler arası tozdan yansımasıyla oluşan burç ışığı olduğu düşünülür.",
+   "Romanın İkinci Bölüm’ünde kervan gece yürürken bir ara durur gibi olur; Bekir’e bunun yalancı fecir olduğunu Vehb anlatır. Kervan, sabahı kılavuzun gözüyle bekler."
+  ],
+  "romanda": "Dikine vuran aydınlık yalandır, söner; enine yayılan gerçektir, büyür.",
+  "romanda_yer": "İkinci Bölüm, kervan yolu",
+  "kaynak": "Müslim, Sıyâm 43 (Semure b. Cündeb rivayeti); TDV İslâm Ansiklopedisi, “Fecir” maddesi.",
+  "id": "yalanci-fecir-sadik-fecir",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Kırba",
+  "bolum": "Birinci Bölüm",
+  "kisa": "Hayvan derisinden dikilmiş su tulumu; çöl yolculuğunun en kıymetli yükü.",
+  "govde": [
+   "Kırba, çoğunlukla keçi derisinden dikilen, ağzı bağlanan bir su kabıdır. Deri, içindeki suyun bir kısmını dışarı sızdırır; yüzeyde buharlaşan nem suyu serin tutar. Bu yüzden güneş altında taşınan kırbanın suyu, toprak testiden ya da madeni kaptan daha serin kalabilir.",
+   "Çöl yolunda bir yolcunun ne kadar ilerleyebileceğini çoğu zaman kırbası belirlerdi. Kuyular, sarnıçlar ve menziller arasındaki uzaklık, kırbaların kaç gün yeteceğine göre hesaplanırdı. Kuyu başında kırba doldurmak için sıraya girilir, su paylaşmak bir yol edebi sayılırdı.",
+   "Romanın her bölümünde kırba elden ele geçer: Birinci Bölüm’de Tarık yola iki büyük kırbayla çıkar ve suyunu arkadaşlarıyla bölüşür; İkinci Bölüm’de Bekir kuyu sırasına girer; Üçüncü Bölüm’de yaşlı Mahmud, mahallenin çocuklarının kırbalarını doldurur."
+  ],
+  "romanda": "Evin en serin yerindeki kilerden yanına iki sa’ kadar kuru hurma, bir sa’ kadar kavrulmuş un ve iki büyük su kırbası aldı.",
+  "romanda_yer": "Birinci Bölüm, Mekke",
+  "kaynak": "TDV İslâm Ansiklopedisi, “Kırbe” ve “Su” maddeleri; çöl kervan yolları üzerine genel kaynaklar.",
+  "id": "kirba",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Halka (ders halkası)",
+  "bolum": "Üçüncü Bölüm",
+  "kisa": "Bir hocanın etrafında daire olup oturan dinleyiciler; erken dönem ilminin dersliği.",
+  "govde": [
+   "İlk dönemde ilim çoğunlukla mescitte, bir hocanın etrafında halka olup oturularak öğrenilirdi. Hoca bir sütuna yaslanır, dinleyenler onun çevresinde daire kurardı. Bir şehirde kimin halkasının kalabalık olduğu, o şehirde kimin sözüne güvenildiğini de gösterirdi.",
+   "Buhârî, ilim kitabında bir halkaya gelen üç kişiyi anlatan bir rivayete yer verir: biri halkada boş bir yer bulup oturur, biri utanıp arkaya oturur, üçüncüsü dönüp gider. Halkaya katılmak, dinlemeye razı olmak demekti.",
+   "Romanın son bölümünde Medine’nin halkaları, Şam’dan gelen talebelerle birlikte yeniden düzenlenir; kimi talebe yeni kurulan heyetlere katılır, kimi kendi halkasında kalır."
+  ],
+  "romanda": "Dileyeniniz bu heyetlerin içerisinde yer alır, talebelere yol gösterir, dileyeniniz kendi halkalarına devam eder.",
+  "romanda_yer": "Üçüncü Bölüm, Mescid-i Nebevî",
+  "kaynak": "Buhârî, İlim 8 (Ebû Vâkıd el-Leysî rivayeti); TDV İslâm Ansiklopedisi, “Halka” maddesi.",
+  "id": "halka-ders-halkasi",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Mühür",
+  "bolum": "İkinci Bölüm",
+  "kisa": "Bir yazının, bir yükün ya da bir sandığın kimden geldiğini ve açılmadığını gösteren iz.",
+  "govde": [
+   "Buhârî’deki rivayete göre Peygamber, hükümdarlara mektup göndermek istediğinde mühürsüz mektupların okunmadığı söylenince gümüş bir yüzük yaptırdı; üzerine “Muhammed Resûlullah” kazındı. Bu yüzüğü ondan sonra Hz. Ebû Bekir, Hz. Ömer ve Hz. Osman kullandı; Hz. Osman’ın elinden Erîs Kuyusu’na düştü ve bir daha bulunamadı.",
+   "Devlet büyüdükçe mühür bir daireye dönüştü. Kaynaklara göre Muâviye, bir mektubun yolda değiştirilmesi üzerine mühür divanını kurdu: giden her yazının bir sureti alınır, asıl metin iple bağlanıp mumla mühürlenirdi. Emevî kâtipleri erzaktan sandıklara kadar her şeyi böyle kayda geçirirdi.",
+   "Romanın İkinci Bölüm’ünde Şam’dan çıkan kervanın yükleri mühürlenir; mozaik taşları taşıyan sandıklar da yolda bir kâtibin gözetiminde açılır. Yüklerin mühürlendiği akşam Bekir de defterde artık yolcudur."
+  ],
+  "romanda": "Hayvan burada kalır, yükler mühürlenir.",
+  "romanda_yer": "İkinci Bölüm, Şam",
+  "kaynak": "Buhârî, Libâs 50–51; Belâzürî ve Taberî’de mühür divanı rivayetleri; TDV İslâm Ansiklopedisi, “Mühür” ve “Hâtem” maddeleri.",
+  "id": "muhur",
+  "tarih": "2026-12-23"
+ },
+ {
+  "ad": "Medine’nin yedi fakihi",
+  "bolum": "Üçüncü Bölüm",
+  "kisa": "Sahabe kuşağından sonra Medine’de fetva veren tâbiîn âlimlerinin en tanınmış yedisi.",
+  "govde": [
+   "Sahabenin çoğu vefat ettikten sonra Medine’de dinî meselelerde sözüne başvurulan âlimlerden yedisi “fukahâ-i seb‘a”, yani yedi fakih diye anılır. Saîd b. el-Müseyyib, Urve b. Zübeyr, Kâsım b. Muhammed, Hârice b. Zeyd, Ebû Bekr b. Abdurrahman, Ubeydullah b. Abdullah ve Süleyman b. Yesâr bu adla en sık sayılanlardır; yedinci isim için kaynaklarda farklı görüşler vardır.",
+   "Bu âlimler sahabeden duyduklarını toplayıp aktaran kuşaktı. Medine valisi olan Ömer b. Abdülazîz’in danıştığı fakihlerin önemli bir kısmı onlardı; İbn Şihab ez-Zührî de bilgisinin büyük kısmını onlardan aldı.",
+   "Romanın Üçüncü Bölüm’ünde mescidin genişletilmesi tartışılırken Saîd, Urve, Kâsım ve Ebû Bekr meclistedir. Biri sert itiraz eder, biri araya girer, biri ölçüyü sorar; son söz için gözler yaşlı Mahmud’a döner."
+  ],
+  "romanda": "Nereye kadar genişleyecek mescit, ne ile genişleyecek?",
+  "romanda_yer": "Üçüncü Bölüm, Mescid-i Nebevî",
+  "kaynak": "İbn Sa‘d, et-Tabakâtü’l-kübrâ; Zehebî, Siyeru a‘lâmi’n-nübelâ; TDV İslâm Ansiklopedisi, “Fukahâ-i Seb‘a” maddesi.",
+  "id": "medine-nin-yedi-fakihi",
+  "tarih": "2026-12-23"
  }
 ]
