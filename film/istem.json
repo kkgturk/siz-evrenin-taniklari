@@ -1,0 +1,1307 @@
+{
+"P1": {
+"r": [],
+"i": "A wild beehive in a cleft of a golden desert cliff, honey glistening and slowly dripping, hundreds of bees in warm sunlight, large empty dark rock area on the right side",
+"m": "bees hum and circle, honey drips slowly, light glitters"
+},
+"P2": {
+"r": [],
+"i": "A long perspective of plain stone doorways one inside another leading ever deeper toward a small warm light, deep blue shadows, no people",
+"m": "very slow glide forward through the doorways toward the light"
+},
+"P3": {
+"r": [],
+"i": "A camel caravan disappearing in mist far below between huge blue mountains, a lone empty rock ledge in the foreground, dusk",
+"m": "mist rolls over, the caravan fades away, wind bends dry grass"
+},
+"O1": {
+"r": [],
+"i": "Vast empty desert at night under an immense sky full of stars, one piercingly bright star low over the horizon, wind-carved dunes in deep lapis blue, no people",
+"m": "sand drifts over the dune crests, stars shimmer softly, very slow push forward"
+},
+"O2": {
+"r": [],
+"i": "Night fair in ancient Arabia, crowd of listeners seen from behind around a fire, a distant poet gesturing on a rock, a soothsayer throwing arrows on a cloth, smoke rising into a dark sky",
+"m": "fire flickers, smoke curls upward, the poet's arm moves, the crowd sways slightly"
+},
+"A01": {
+"r": [
+"TARIK"
+],
+"i": "Courtyard of a mud-brick house in ancient Mecca, late afternoon, a young man seen strictly from behind hurrying in through a wooden door, dust and mud trailing on the clean floor",
+"m": "he strides in away from camera, dust swirls in the light shaft behind him"
+},
+"A02": {
+"r": [],
+"i": "View from a dark mud-brick room through a small doorway to a sunlit ancient Mecca lane, an old camel walking past, children's shadows running on a flat roof edge",
+"m": "camel plods across the doorway, small shadows run along the roof line, dust floats"
+},
+"A03": {
+"r": [],
+"i": "Close view of a young man's hands holding a worn empty leather travel pouch in a dim storeroom, clay jars and date baskets around, only hands and forearms visible, no face",
+"m": "fingers tighten on the pouch, light dims slightly as a cloud passes"
+},
+"A04": {
+"r": [],
+"i": "A plain wooden door ajar in a mud-brick wall of ancient Mecca, warm soft daylight falling through the gap onto an empty threshold and several pairs of sandals left outside, no people at all",
+"m": "the light through the door gap slowly widens on the floor, dust motes drift, a curtain breathes"
+},
+"A05": {
+"r": [
+"TARIK"
+],
+"i": "Seen from behind through a doorway: backs of a few young men in plain robes standing close together in a shadowed mud-brick room lit by one window, no faces, nobody else visible",
+"m": "the men in the back stiffen and lower their heads, light glows on the wall"
+},
+"A06": {
+"r": [],
+"i": "An old merchant's balance scale with two empty copper pans standing on a window sill in a mud-brick room, view of a stony valley town and sky beyond",
+"m": "the empty pans swing gently and come to rest in balance"
+},
+"A07": {
+"r": [],
+"i": "Close view of hands packing dried dates, a small bag of roasted flour and two large leather waterskins into a leather sack on a mat, a woman's shadow on the wall behind",
+"m": "hands put dates into the sack and tie a cord, the woman's shadow lowers its head"
+},
+"A08": {
+"r": [
+"TBABA"
+],
+"i": "A big hearty Arab merchant in his fifties with a grey-black beard and maroon cloak standing in the courtyard doorway, laughing with his head tilted back, sunlight behind him",
+"m": "he laughs heartily, shoulders shaking, dust glitters around him"
+},
+"A09": {
+"r": [
+"TBABA"
+],
+"i": "The big merchant father in maroon cloak holding out a sheathed straight Arab sword toward the camera, sunlit courtyard behind, a weeping woman far in a corner seen from behind",
+"m": "he extends the sheathed sword forward, his smile fading for an instant"
+},
+"A10": {
+"r": [
+"DEVE1",
+"TBABA"
+],
+"i": "A very large old fawn-coloured camel with a funny half-smiling mouth and gentle heavy-lidded eyes being led out of a small stone pen in an ancient Mecca lane",
+"m": "the camel lumbers out toward the camera, chewing, blinking slowly"
+},
+"A11": {
+"r": [
+"TARIK",
+"TBABA",
+"DEVE1"
+],
+"i": "Crowded narrow lane of ancient Mecca, seen from behind: the big father in maroon cloak walking in front with a sword, three young travelers in plain robes and the old camel following, townspeople lining the walls",
+"m": "the group walks away through the crowd, people turn their heads, awnings flap"
+},
+"A12": {
+"r": [
+"TBABA"
+],
+"i": "The father in maroon cloak walking proudly through a crowded ancient Mecca lane, chin raised, market people staring, some mocking, some proud",
+"m": "he strides forward calling out, people part before him"
+},
+"A13": {
+"r": [],
+"i": "Faces of ancient Mecca market people lined along a lane: a mocking merchant, an old man frowning, a woman veiled looking with pride, a boy on a wall",
+"m": "people laugh, whisper and shake their heads as dust passes"
+},
+"A14": {
+"r": [
+"TBABA",
+"TARIK"
+],
+"i": "Edge of ancient Mecca at sunset, the father in maroon cloak raising his drawn sword before a silent crowd, three travelers and the old camel seen from behind on the desert side",
+"m": "he lifts the sword high, cloak whipping in the wind, crowd shrinks back"
+},
+"A15": {
+"r": [
+"TBABA"
+],
+"i": "The father in maroon cloak walking away alone back toward the town gate at dusk, seen from behind, long shadow, crowd parted",
+"m": "he walks away steadily without looking back, dust closing behind him"
+},
+"A16": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Wide shot: three tiny travelers seen from behind and one old camel entering an endless desert at blue dusk, the town a thin silhouette far behind",
+"m": "they walk slowly away, footprints forming, wind moves the sand"
+},
+"A17": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Three travelers and the old camel as small silhouettes on a dune ridge against a huge orange sun and purple sky",
+"m": "silhouettes walk along the ridge, heat shimmer around the sun"
+},
+"A18": {
+"r": [
+"TARIK"
+],
+"i": "Three travelers seen from behind walking in cold blue desert night, one of them with bowed head, breath visible, footprints in moonlit sand",
+"m": "they walk on, cloaks moving, the middle one bows his head lower"
+},
+"A19": {
+"r": [
+"TARIK"
+],
+"i": "Moonlit desert, one traveler seen from behind throwing his arms wide open to the sky, two companions behind him, stars bursting bright",
+"m": "he spreads his arms and spins once with his back to camera, sand sprays"
+},
+"A20": {
+"r": [
+"DEVE1",
+"TARIK"
+],
+"i": "The big old fawn camel startled and galloping comically across moonlit dunes, reins flying loose",
+"m": "camel gallops awkwardly across frame, reins whipping, sand flying"
+},
+"A21": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Wide moonlit dune, three tiny figures seen from behind stumbling in deep sand after a running camel, full moon",
+"m": "tiny figures run and tumble down the dune, the camel far ahead"
+},
+"A22": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "High wide view of moonlit desert, three small figures seen from behind standing in prayer in one row, the camel kneeling in front of them, immense stars",
+"m": "wind moves their robes, stars slowly brighten, the camel breathes"
+},
+"A23": {
+"r": [],
+"i": "A woman in a deep red travelling cloak seen from behind on a camel leaving an ancient stone town at dawn, small family caravan, long shadows",
+"m": "the caravan moves away, her red cloak lifts in the wind, she does not turn back"
+},
+"A24": {
+"r": [],
+"i": "Extreme low stars almost touching the sand, three sleeping bundles covered with cloaks in a rock hollow, camel lying beside, faces hidden",
+"m": "stars drift lower, cloaks rise and fall with breathing, an ember glow appears on the horizon"
+},
+"A25": {
+"r": [],
+"i": "Nightmare: enormous black mountains smoking against a blood-red sky, ash falling like snow on a dark plain",
+"m": "smoke billows, ash falls thickly, the ground trembles"
+},
+"A26": {
+"r": [
+"DEVE1",
+"TARIK"
+],
+"i": "Dream: a rider seen from behind clinging to the old camel racing between walls of flame, fireballs arcing from a volcano",
+"m": "camel gallops away, fireballs crash, sparks fill the air"
+},
+"A27": {
+"r": [],
+"i": "Dream: crude ancient stone idols, blocky and faceless, floating and tilting in a river of fire, red sky",
+"m": "stone idols drift and turn in the flames, cracking and sinking"
+},
+"A28": {
+"r": [
+"DEVE1"
+],
+"i": "Dream: the fire has turned into calm clear turquoise water at dawn, the old camel splashing its feet joyfully, last flames fading into mist",
+"m": "camel splashes playfully, ripples spread, mist lifts, sunlight grows"
+},
+"A29": {
+"r": [],
+"i": "Morning in a rocky desert hollow, close view of a hand touching strange ash-grey soil on the ground, sunlight, cloak edge, no face",
+"m": "fingers lift the grey ash soil, it crumbles and blows away"
+},
+"A30": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Two travelers seen from behind walking side by side in a golden evening valley with the old camel, a third far ahead, cliffs glowing",
+"m": "they walk slowly, one raises his hand toward the open sky"
+},
+"A31": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Bright moonlit night, a tall dark rock with three worn primitive incised female idol figures, a steep path rising beside it to a tiny torn tent on a cliff top, travelers seen from behind below",
+"m": "moon clouds pass, light slides over the carvings, the far tent cloth flutters"
+},
+"A32": {
+"r": [
+"DEVE1",
+"TARIK"
+],
+"i": "Steep moonlit mountain path beside an abyss, the old camel stubbornly stepping backwards, a man seen from behind pulling the reins, pebbles falling",
+"m": "camel backs up, hooves slip, stones fall into the abyss"
+},
+"A33": {
+"r": [],
+"i": "Moonlight: an old man in a dirty greyish white robe with a long beard leaning motionless against a rock, eyes closed peacefully, hands folded over a wooden staff, scattered parchment sheets beside him",
+"m": "parchment corners flutter in the wind, his beard moves, he stays perfectly still"
+},
+"A34": {
+"r": [],
+"i": "Close view of a young hand reaching slowly toward an old still man's cheek in moonlight, the staff between, rocks behind",
+"m": "the hand touches and pulls back trembling, moonlight pales"
+},
+"A35": {
+"r": [],
+"i": "Close view of hands holding a rough brown parchment sheet with faded unreadable smudged marks, moonlight, three heads leaning in seen only from behind as dark shapes",
+"m": "the parchment trembles in the wind, hands steady it"
+},
+"A36": {
+"r": [
+"TARIK"
+],
+"i": "Three travelers seen from behind carrying a wrapped body up a steep dark path in rising wind, black clouds covering the moon",
+"m": "they climb laboriously, cloaks whipping, dust blowing"
+},
+"A37": {
+"r": [
+"TARIK"
+],
+"i": "Heavy rain at night, tiny torn white tent on three poles at the very edge of a cliff top, three struggling dark figures approaching from behind with their burden, lightning",
+"m": "rain lashes, tent cloth snaps, lightning flashes over the abyss"
+},
+"A38": {
+"r": [],
+"i": "Inside a dim torn tent lit by one stub of candle, close view of muddy hands digging hard soil together, a sword stuck in the earth",
+"m": "hands plunge into the soil and lift it in rhythm, candle flickers, rain drips"
+},
+"A39": {
+"r": [],
+"i": "Inside the tent, a fresh low earth mound with a wooden staff laid on it, a small fire burning old parchments beside, rain visible outside",
+"m": "parchments curl and burn, sparks rise, light moves over the mound"
+},
+"A40": {
+"r": [],
+"i": "Stormy dawn over the cliff-top white tent, rain thinning, the first pale light on endless mountains",
+"m": "clouds drift apart, rain eases, light spreads across the peaks"
+},
+"A41": {
+"r": [
+"TARIK"
+],
+"i": "Three figures seen from behind praying in a row inside the open white tent at first light, one bright star visible in the sky through the tent opening",
+"m": "robes stir, the star outside glows brighter"
+},
+"A42": {
+"r": [],
+"i": "One brilliant piercing star in a dark blue pre-dawn sky above black mountain silhouettes, delicate rays",
+"m": "the star pulses with piercing light, thin clouds pass"
+},
+"A43": {
+"r": [
+"DEVE1"
+],
+"i": "View from inside the tent: a huge strange shadow on the white cloth, then the big old camel's gentle smiling face peeking through the tent opening in morning light",
+"m": "the shadow moves, the camel's head pushes through the flap chewing happily"
+},
+"A44": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "By a clear oasis pond under black mountains, the old camel kneeling, one traveler seen from behind with a drawn sword gleaming, another with his back turned, tense space between",
+"m": "sword slides out flashing, birds burst from the pond, the camel flinches"
+},
+"A45": {
+"r": [
+"TARIK"
+],
+"i": "Three travelers seen from behind as silhouettes by the pond, the middle one with both arms flung wide between the other two, black volcanic mountains echoing",
+"m": "the middle figure's cloak billows, ripples race over the pond"
+},
+"A46": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Close from behind: one traveler's hand resting on another's shoulder, the old camel waiting beside, warm evening light",
+"m": "the hand pats the shoulder, the camel turns its head and blinks"
+},
+"A47": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "Night arrival: one rider on the old camel and two walkers seen from behind, ahead an oasis town of mud-brick houses among date palms with tiny lights and people on flat roofs",
+"m": "they move toward the town, palms sway, small lamps flicker on roofs"
+},
+"A48": {
+"r": [],
+"i": "Night, small tents among date palms, view from inside a tent up at the cloth ceiling with moonlight and palm leaf shadows",
+"m": "palm shadows sway across the cloth, moonlight slowly shifts"
+},
+"A49": {
+"r": [],
+"i": "Joyful morning in an oasis town, children running with frame drums and palm branches, dust and sunlight, people streaming out of mud-brick houses, seen from behind",
+"m": "children run past beating frame drums, palm branches wave"
+},
+"A50": {
+"r": [
+"TARIK",
+"DEVE1"
+],
+"i": "A river of people in their best clothes flowing out between date gardens, seen from above and behind, one man pulling a big old camel against the current",
+"m": "crowd flows forward, dust rises, the camel plods along"
+},
+"A51": {
+"r": [],
+"i": "Backs of a huge joyful crowd on a palm-lined road, all looking toward a brilliant soft sunlight beyond the hill, raised hands, no central figure visible",
+"m": "hands wave, palm branches sway, the light ahead grows warm"
+},
+"A52": {
+"r": [],
+"i": "A noble riderless reddish-white she-camel with a simple saddle standing in an empty open plot among mud-brick houses and palms, crowd far around seen from behind",
+"m": "the camel turns slowly once and kneels down on the empty ground"
+},
+"A53": {
+"r": [
+"DEVE1"
+],
+"i": "The old smiling camel standing at the low doorway of a two-storey mud-brick house with thick palm trunk beams, people waiting in rings seen from behind",
+"m": "camel sniffs at the doorway, people whisper and make way"
+},
+"A54": {
+"r": [],
+"i": "Interior doorway of a mud-brick house, warm soft light on a palm-trunk wall and an empty mat, a clay cup of water, no people visible",
+"m": "light breathes on the wall, dust motes drift, the water in the cup trembles"
+},
+"A55": {
+"r": [],
+"i": "Close view from behind of a bowed head and shoulders of a dusty traveler in a doorway, flooded by warm light coming from in front of him, no other person visible",
+"m": "the bowed head slowly rises, the light on the edges of his cloak grows"
+},
+"A56": {
+"r": [
+"DEVE1"
+],
+"i": "Close portrait of the old camel at the door, mouth open in what looks exactly like a laugh, sunny lane behind",
+"m": "camel throws its head up and laughs, lips flapping"
+},
+"A57": {
+"r": [
+"DEVE1"
+],
+"i": "An elderly man in a cream robe seen from behind running with open arms toward the old camel kneeling in a sunny lane, crowd cheering seen from behind",
+"m": "he hugs the camel's neck, the crowd raises hands"
+},
+"A58": {
+"r": [
+"DEVE1"
+],
+"i": "Evening over an oasis town with date palms, the old camel lying content under one tall young palm tree beside a red cloak hung on a low wall, first bright star",
+"m": "palm leaves sway, the star appears, the camel closes its eyes"
+},
+"B01": {
+"r": [
+"BEKIR"
+],
+"i": "Inside a Damascus scroll seller's shop in 707: tall wooden shelves stacked with rolled papyrus and parchment, Bekir holding a thin small unbound old parchment booklet close to his face, a shaft of light with dust",
+"m": "he slowly smells the booklet and smiles faintly, dust glows in the light"
+},
+"B02": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "Ahmet grinning and counting gold coins on a wooden counter before a worried old shopkeeper, Bekir beside him embarrassed holding the thin booklet, scroll shelves behind",
+"m": "Ahmet slides coins forward and shrugs, the shopkeeper throws up his hands"
+},
+"B03": {
+"r": [],
+"i": "Huge construction site of the great mosque of Damascus in 707 within an old Roman temple precinct: marble columns, giant wooden pulleys, ropes, scaffolds, clouds of white lime dust, crowd covering their mouths",
+"m": "a marble block swings on ropes, lime dust bursts, people cough and wave"
+},
+"B04": {
+"r": [
+"BEKIR",
+"AHMET"
+],
+"i": "A Damascus tailor's shop: an old thin tailor stretching a knotted measuring string across Bekir's shoulders, Ahmet laughing in the background among folded cloth bales",
+"m": "the tailor pulls the string tight and nods, Ahmet laughs"
+},
+"B05": {
+"r": [
+"BEKIR",
+"VEHB"
+],
+"i": "Noon over Damascus: an ancient square Roman stone corner tower with a tiny man on its top with hands to his ears calling to prayer, workers below stopping, dust settling, Bekir and Vehb looking up from behind",
+"m": "dust slowly settles, pigeons circle the tower, workers lay down tools"
+},
+"B06": {
+"r": [
+"BEKIR",
+"VEHB"
+],
+"i": "Rows of men seen from behind praying shoulder to shoulder on bare earth in an unfinished roofless marble building: scribes, merchants, workers, Vehb beside Bekir in the same row",
+"m": "all rows bow together, dust rises from the earth in sunlight"
+},
+"B07": {
+"r": [
+"ABDULLAH",
+"TARKAN"
+],
+"i": "Dark blacksmith workshop glowing orange: Abdullah hammering a sickle blade on the anvil, Tarkan pumping big leather bellows behind him",
+"m": "hammer strikes twice hard then taps the anvil, sparks fly, bellows breathe"
+},
+"B08": {
+"r": [
+"ABDULLAH",
+"BEKIR"
+],
+"i": "Bekir standing at the threshold of the smoky forge, his father Abdullah straightening up from the anvil, steam rising, looking at him measuringly",
+"m": "steam rises between father and son, Abdullah wipes his brow and looks"
+},
+"B08b": {
+"r": [
+"MERYEM",
+"BEKIR"
+],
+"i": "Morning in the family courtyard: Meryem holding up a tiny round black pebble in her open palm to Bekir who is drying his face, a tray of lentils on the ground, hens",
+"m": "Meryem lifts the pebble closer with a serious face, Bekir bends and takes it"
+},
+"B09": {
+"r": [
+"ANNE",
+"MERYEM",
+"BEKIR"
+],
+"i": "Family courtyard in Damascus with a grapevine: mother Anne kneading dough, little Meryem beside her, father Abdullah in the forge doorway behind, warm light",
+"m": "Anne calls toward the doorway smiling, Meryem looks up, vine leaves move"
+},
+"B10": {
+"r": [
+"SIHAB"
+],
+"i": "Large marble hall of an old Roman mansion used as a school, dozens of students rising to their feet, the scholar Sihab seen from behind entering between marble columns",
+"m": "students stand up in a wave, the scholar walks in slowly away from camera"
+},
+"B11": {
+"r": [
+"SIHAB"
+],
+"i": "View over the shoulder of the scholar Sihab from behind facing rows of attentive young students seated on the marble floor with writing boards",
+"m": "he raises one hand calmly, students lean forward"
+},
+"B12": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir suddenly standing alone among seated students in the marble hall, startled, all heads turned toward him",
+"m": "he jumps to his feet, heads turn one by one toward him"
+},
+"B13": {
+"r": [
+"BEKIR"
+],
+"i": "Close view of Bekir's burning red face, eyes lowered, blurred staring students around, a faint reflection of forge sparks at the edges",
+"m": "his face reddens, his jaw tightens, faint sparks drift across the frame"
+},
+"B14": {
+"r": [
+"SIHAB",
+"BEKIR"
+],
+"i": "The scholar Sihab seen from behind with one hand slightly raised, Bekir facing him across the hall lifting his eyes, light falling from a high window",
+"m": "Bekir slowly lifts his head, his shoulders relax, light warms"
+},
+"B15": {
+"r": [
+"CEBELE",
+"ABDULLAH",
+"AHMET",
+"BEKIR"
+],
+"i": "Night family dinner on the courtyard floor under a grapevine around a big copper tray with steaming food: Cebele, Abdullah, Ahmet, Bekir, a clay oil lamp on the ground",
+"m": "steam rises, people reach for bread, the lamp flame wavers"
+},
+"B16": {
+"r": [
+"CEBELE"
+],
+"i": "Cebele poking glowing embers with small tongs by night, his face lit from below, listeners in shadow",
+"m": "he stirs the embers, a log breaks apart scattering sparks"
+},
+"B17": {
+"r": [
+"CEBELE",
+"ABDULLAH"
+],
+"i": "Cebele pointing toward Abdullah with a big hand and laughing under the grapevine, embers glowing, two young men listening from behind",
+"m": "he laughs and shrugs, dry vine leaves fall and he crumbles one in his fingers"
+},
+"B18": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir alone in a tiny windowless dark room by one candle, bending over the thin old parchment booklet covered with tiny blurred illegible ink marks",
+"m": "he leans closer, candle flame trembles, his shadow grows on the wall"
+},
+"B19": {
+"r": [
+"HAREZMI"
+],
+"i": "Harezmi sitting at the foot of an ancient marble column in the unfinished mosque courtyard, a loose curious crowd around him, morning dust light",
+"m": "he speaks softly with half-closed eyes, his thin hand floats in the air"
+},
+"B20": {
+"r": [
+"HAREZMI"
+],
+"i": "Crowd laughing and walking away from Harezmi who remains seated alone by the column, not looking at them",
+"m": "people leave laughing, dust follows them, the old man looks up at the sky"
+},
+"B21": {
+"r": [
+"HAREZMI",
+"BEKIR"
+],
+"i": "Harezmi alone by the column biting a large date and smiling to himself like a child, Bekir watching from a distance behind him",
+"m": "he chews slowly, turns the date in his fingers and smiles"
+},
+"B22": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "Steamy ancient Roman bathhouse, Ahmet and Bekir wrapped in long bath cloths up to the shoulders sitting on a marble bench, light rays from small round holes above, Ahmet gesturing proudly",
+"m": "steam swirls through light rays, Ahmet spreads his arms wide"
+},
+"B23": {
+"r": [
+"YUHANNA",
+"SERGIYOS",
+"BEKIR"
+],
+"i": "A courtyard house in Damascus: Yuhanna telling a story with raised hand, Sergiyos smiling with cups, Bekir listening with shining eyes",
+"m": "Yuhanna's hand draws a huge tent in the air, Bekir leans forward"
+},
+"B24": {
+"r": [],
+"i": "Storybook vision: a vast green steppe with an enormous silk tent held by golden poles, endless herds of horses and riders under a big sky, stylised like a miniature",
+"m": "silk tent billows, herds of horses flow across the steppe like water"
+},
+"B25": {
+"r": [
+"YUHANNA",
+"BEKIR"
+],
+"i": "Yuhanna handing a thin parchment booklet wrapped in plain cloth to Bekir, who receives it with both hands, evening courtyard",
+"m": "the cloth bundle passes from hand to hand, vine shadows move"
+},
+"B26": {
+"r": [
+"SIHAB",
+"HAREZMI"
+],
+"i": "Packed silent courtyard under scaffolds with long ruler-straight shadows, the scholar Sihab seen from behind sitting facing Harezmi at the column",
+"m": "scaffold shadows creep over the crowd, Harezmi lowers his head"
+},
+"B27": {
+"r": [
+"HAREZMI"
+],
+"i": "Close portrait of Harezmi with eyes closed, soft green light reflected on his wrinkled face",
+"m": "his eyelids tremble, green light passes over his face like leaves"
+},
+"B28": {
+"r": [
+"SIHAB"
+],
+"i": "The scholar Sihab standing up, seen from behind, addressing a murmuring crowd in the unfinished marble courtyard",
+"m": "he rises brushing dust from his robe, the crowd stirs"
+},
+"B29": {
+"r": [
+"SIHAB",
+"HAREZMI"
+],
+"i": "Harezmi whispering into the ear of the scholar Sihab, who bends down with his back to the camera so his face is hidden by his turban, the frozen crowd behind",
+"m": "the old man's lips move at the turban's edge, nobody else moves, dust hangs"
+},
+"B30": {
+"r": [
+"SIHAB",
+"HAREZMI"
+],
+"i": "Close view of a scholar's hand in a black and cream sleeve resting on the old man's thin shoulder, no scholar's face visible, soft light",
+"m": "the hand leaves the shoulder and moves slowly out of frame toward his own chest"
+},
+"B31": {
+"r": [
+"DEVE2",
+"ABDULLAH",
+"MERYEM",
+"TARKAN"
+],
+"i": "Narrow Damascus lane before the blacksmith's door: an official with a reddish camel, proud Abdullah standing tall, Meryem jumping in Tarkan's arms, neighbours watching",
+"m": "the camel lowers its head, Meryem claps, Abdullah straightens his back"
+},
+"B32": {
+"r": [
+"ABDULLAH",
+"BEKIR"
+],
+"i": "Father and son Abdullah and Bekir standing on a small stone bridge outside honey-coloured city walls at sunset, looking down at the river among orchards",
+"m": "river flows with golden reflections, a stork flies over the walls"
+},
+"B33": {
+"r": [
+"TARKAN",
+"MERYEM",
+"ABDULLAH"
+],
+"i": "Last supper in the dim family room: Tarkan sitting rigid with one hand inside his tunic, Meryem beside him wrapping something small in cloth, father near the door",
+"m": "lamp light trembles, Meryem's hands wrap and unwrap, Tarkan stares down"
+},
+"B34": {
+"r": [
+"BEKIR",
+"ANNE",
+"ABDULLAH"
+],
+"i": "Night doorway: Bekir leaping over the wooden threshold with his satchel, mother Anne pouring water from a clay jug on the ground behind him, father smiling",
+"m": "water arcs through lamplight, Bekir lands in the lane laughing nervously"
+},
+"B35": {
+"r": [
+"MERYEM",
+"BEKIR"
+],
+"i": "Little barefoot Meryem, wet with splashed water, placing a small smooth black pebble into Bekir's open palm, he kneels in front of her in a night lane",
+"m": "she presses the pebble into his hand and hugs him, drops of water fall"
+},
+"B36": {
+"r": [
+"TARKAN",
+"BEKIR"
+],
+"i": "Torch light at the caravan ground: Tarkan silently tucking a small wooden-handled knife in a plain sheath into Bekir's sash, both looking down",
+"m": "his hand pushes the knife into the sash and stays a moment, torches flare"
+},
+"B37": {
+"r": [
+"ABDULLAH",
+"INAL"
+],
+"i": "By torch light Abdullah speaking face to face with the Turkish guard captain Inal, both faces opening with recognition, crowd and camels around",
+"m": "both men lean closer, Inal's stern face softens, torches flicker"
+},
+"B38": {
+"r": [
+"TARKAN",
+"BEKIR"
+],
+"i": "Two brothers Tarkan and Bekir standing side by side in torchlight, watching from outside, their father and the guard blurred in the foreground",
+"m": "the brothers glance at each other, smoke passes between"
+},
+"B39": {
+"r": [
+"ABDULLAH",
+"TARKAN"
+],
+"i": "View from a moving camel's back looking behind: Abdullah and Tarkan standing side by side with folded arms behind torches, growing small in the night crowd",
+"m": "they recede and shrink, torches blur, the crowd closes in front of them"
+},
+"B40": {
+"r": [
+"DEVE2"
+],
+"i": "Full moon over an immense long camel caravan leaving a walled city of small lights through orchards, seen from high above",
+"m": "the caravan flows like a dark river under the moon, lights fade behind"
+},
+"B41": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "Bekir riding his reddish camel at night with eyes half closed, a line of camels before and behind in moonlight",
+"m": "camels sway in one rhythm, his head nods gently with the song"
+},
+"B42": {
+"r": [
+"BEKIR",
+"AHMET"
+],
+"i": "Bekir and Ahmet sitting side by side seen from behind on a wide plain by a stream, a gigantic red sunrise filling the horizon, kneeling camels",
+"m": "the sun rises and floods the plain, camels lift their heads"
+},
+"B43": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "Comic scene: Bekir lost and turning around among hundreds of nearly identical camels and riders in the morning, scratching his turban",
+"m": "he spins around confused as camels pass on both sides, one nudges him"
+},
+"B44": {
+"r": [
+"SIHAB"
+],
+"i": "Desert lesson under a big lone tree: students in a half circle writing on parchment on their knees, the scholar Sihab seen from behind leaning on the trunk",
+"m": "reed pens race across the sheets, tree shade moves, sand blows"
+},
+"B45": {
+"r": [
+"SIHAB"
+],
+"i": "Close view of a parchment sheet burning in a small fire on the sand, an ashamed young student in the background, scholar's black robe edge at the side",
+"m": "the parchment curls into flame and black flakes rise into the sky"
+},
+"B46": {
+"r": [
+"MIZACCI",
+"AHMET",
+"VEHB",
+"BEKIR"
+],
+"i": "Four riders on camels side by side at dusk: smiling Mizacci pointing at Bekir, amused Ahmet, puzzled Vehb",
+"m": "camels sway, Mizacci lifts a finger and smiles slyly"
+},
+"B47": {
+"r": [
+"HALIFE",
+"BEKIR",
+"AHMET"
+],
+"i": "Old man Halife riding a thin camel in the desert at sunset, speaking boldly to Bekir and Ahmet who look around anxiously",
+"m": "his cloak blows, he raises his hand to the sky, Bekir glances back nervously"
+},
+"B48": {
+"r": [
+"BEKIR"
+],
+"i": "Dusk in the desert, crowd seen from behind gathered around a grieving man kneeling beside an old pilgrim covered with a white cloth, caravan waiting",
+"m": "the kneeling man's shoulders shake, cloth edges move in wind"
+},
+"B49": {
+"r": [],
+"i": "A small lonely grave mound of stones in an endless desert at night, the long caravan already moving away toward the horizon, stars",
+"m": "the caravan disappears slowly, wind draws sand over the stones"
+},
+"B50": {
+"r": [],
+"i": "Storybook miniature style: a crowd of people with raised hands at the foot of a huge mountain before dawn, a tiny lone figure far away on the slope seen from behind",
+"m": "the crowd sways, dawn light creeps down the mountain"
+},
+"B51": {
+"r": [],
+"i": "Storybook miniature style: the huge mountain splits open with glowing cracks, stylised spirals of fire against an indigo sky, empty valley below",
+"m": "the mountain cracks with light, flame spirals rise and fade to ash"
+},
+"B52": {
+"r": [
+"REYHAN",
+"VEHB"
+],
+"i": "Under a cloth awning in the desert camp, Reyhan seen from behind beside water jars, travellers receiving water, Vehb proudly turning an empty waterskin upside down",
+"m": "water pours into bowls, her crimson-purple veil moves, Vehb shakes out the last drop"
+},
+"B53": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir at dawn asleep on his camel's saddle with an ink smudge on his cheek, waking up, thin parchment booklet held against his chest",
+"m": "he wakes, touches his cheek and stares at his inky fingers"
+},
+"B54": {
+"r": [
+"INAL",
+"BEKIR",
+"AHMET"
+],
+"i": "Inal on his dark bay horse leading Bekir and Ahmet on horseback into the middle of a company of Turkic mounted guards with felt caps and lamellar armor, desert",
+"m": "horses toss their heads, guards turn and study Bekir"
+},
+"B55": {
+"r": [
+"BUGA"
+],
+"i": "Buga on horseback telling a story with big gestures, guards roaring with laughter around him, Bekir blushing",
+"m": "Buga waves his arm, everyone laughs, horses snort"
+},
+"B56": {
+"r": [
+"BEKIR",
+"BUGA"
+],
+"i": "Comic close shot: Bekir on horseback with his face twisted after drinking from a wooden bowl of white fermented milk, Buga laughing beside him",
+"m": "he grimaces, shivers and coughs, the guards laugh"
+},
+"B57": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "High view looking straight down from the sky on a lone sleepy young rider with white turban and brown cloak on a reddish camel in a long caravan on empty sand, long shadows",
+"m": "the view drifts slowly upward while the rider sways below"
+},
+"B58": {
+"r": [
+"BEKIR"
+],
+"i": "Extreme close view of Bekir's hazel almond-shaped eye, in the pupil the tiny reflection of a caravan and a rider",
+"m": "the eye blinks slowly, the tiny caravan moves in the reflection"
+},
+"B59": {
+"r": [
+"BEKIR",
+"AHMET"
+],
+"i": "Inside a night tent, Bekir speaking with a pained face, Ahmet looking away sharply, another student frozen, oil lamp on the ground between them",
+"m": "lamp flame shrinks, shadows close in on the tent wall"
+},
+"B60": {
+"r": [
+"HALIFE"
+],
+"i": "The old man Halife standing completely alone in an immense desert, his bundle beside him, seen from behind, the caravan a thin line vanishing at the horizon",
+"m": "wind pulls his cloak, the caravan line dissolves in haze, he looks up to the sky"
+},
+"B61": {
+"r": [
+"REYHAN"
+],
+"i": "A sick camp at night: tents with feverish men lying under blankets, Reyhan seen from behind carrying a water jar between them, greenish mist",
+"m": "mist creeps between the tents, she bends to give water"
+},
+"B62": {
+"r": [],
+"i": "A great feast in the desert at a caravan halt, long cloths on the ground full of food, hundreds of seated guests seen from behind listening to a storyteller standing in the middle, awnings",
+"m": "the storyteller sweeps his arm, listeners lean in, awnings flap"
+},
+"B63": {
+"r": [],
+"i": "Storybook miniature style: a golden desert city cut open to show clay water pipes under it, a foolish smiling builder with a saw at a protruding pipe",
+"m": "the fool saws the pipe, the pipe trembles"
+},
+"B64": {
+"r": [],
+"i": "Storybook miniature style: water bursting everywhere from the golden city, kings and envoys with turbans swept off, stylised blue waves in the desert",
+"m": "stylised waves rush through the streets, turbans float by"
+},
+"B65": {
+"r": [
+"BEKIR"
+],
+"i": "Pre-dawn palm oasis village welcoming the caravan: a modest girl in a long green dress and headscarf holding up a bowl of milk to Bekir on his kneeling camel, children with waterskins",
+"m": "he takes the bowl, forgets to drink, children run around"
+},
+"B66": {
+"r": [
+"SIHAB"
+],
+"i": "The scholar Sihab seen from behind standing on the flat roof of a small mud mosque speaking to a crowd among palms at sunrise",
+"m": "his robe blows, the crowd below raises hands"
+},
+"B67": {
+"r": [],
+"i": "Caravan passing silently at dusk through a valley of huge sandstone rocks with plain stepped carved facades and dark empty doorways, riders with bowed heads seen from behind",
+"m": "the caravan hurries through, dust and shadows slide over the empty doorways"
+},
+"B68": {
+"r": [
+"BEKIR"
+],
+"i": "Dream: Bekir standing in a ring of robed faceless figures on a high peak above clouds under a dim black sun, seen from behind",
+"m": "clouds boil below, the ring slowly tightens"
+},
+"B69": {
+"r": [
+"BEKIR"
+],
+"i": "Dream: close on Bekir's frightened sweating face lit by a blinding white light from in front, parchment pages in his hands, letters sliding off like ants",
+"m": "light intensifies, ink marks run off the pages, he shakes his head"
+},
+"B70": {
+"r": [
+"BEKIR"
+],
+"i": "Dream: Bekir falling through dark clouds, turban unwinding into the sky, parchment pages swirling around him",
+"m": "he falls away from camera, the turban cloth streams, pages whirl"
+},
+"B71": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "Bekir crouching between black volcanic rocks on a hill, clutching the thin parchment booklet, looking over his shoulder, a horseman far below",
+"m": "he startles and looks back, pages flutter in his hands"
+},
+"B72": {
+"r": [
+"BEKIR"
+],
+"i": "Close view of Bekir's scratched hands laying the thin parchment booklet in a small hole in hard dark earth, a small knife beside",
+"m": "hands push earth over the booklet until it disappears"
+},
+"B73": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir drawing a strange simple sign like a bird or a snake with a stick dipped in ink on a black rock already carrying older similar carved signs, sunset",
+"m": "the stick draws the last curve, he smiles in surprise at the older signs"
+},
+"B74": {
+"r": [
+"BEKIR",
+"AHMET"
+],
+"i": "Comic scene in a camp: Bekir sitting stiffly with crossed legs and a desperate smile, a bowl of red sherbet in one hand, a tray of watermelon slices offered to him, Ahmet talking happily beside him",
+"m": "he squirms, water drips from the watermelon, Ahmet keeps talking"
+},
+"B75": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "The caravan at night under an overwhelming sea of stars, riders sitting upright in silence, black lava stones along the road",
+"m": "stars glide slowly, camels step softly"
+},
+"B76": {
+"r": [],
+"i": "Dawn over a long red-brown rocky mountain beyond a dark plain, one single brilliant star left in the paling sky, caravan silhouettes with hands raised",
+"m": "red light spreads along the ridge, the star shines on, hands lift"
+},
+"B77": {
+"r": [
+"BEKIR",
+"DEVE2"
+],
+"i": "The whole caravan of camels breaking into a joyful run downhill in golden morning haze, Bekir clinging to his reddish camel",
+"m": "camels run, necks stretched, dust glows, Bekir holds on laughing"
+},
+"B78": {
+"r": [],
+"i": "A low town of mud-brick houses among endless date palms appearing in golden mist between black lava hills, no domes, no towers",
+"m": "mist opens, palms sway, birds rise"
+},
+"B79": {
+"r": [
+"INAL"
+],
+"i": "A line of townsmen with bows, swords and slings blocking the road before the palm town, seen from far, dust, mounted guards galloping toward them from behind",
+"m": "guards gallop forward, the line of townsmen tightens, dust rises"
+},
+"B80": {
+"r": [
+"BEKIR",
+"INAL"
+],
+"i": "Close on Bekir's shocked face, in front of him blurred raised swords of mounted guards flashing in the sun",
+"m": "swords flash up one after another, his smile dies"
+},
+"C01": {
+"r": [],
+"i": "First-person view of someone lying in a small cave looking up: four laughing children leaning over the camera, one with puffed cheeks spraying water, dawn light at the cave mouth, water drops on the lens",
+"m": "the child sprays water toward the camera, they giggle and jump back"
+},
+"C02": {
+"r": [],
+"i": "First-person view from a rocky hill at dawn over a low mud-brick palm town, a huge camel caravan approaching, a line of armed townsmen before the town, a wooden walking staff at the edge of frame",
+"m": "view moves gently forward, dust rises from the caravan"
+},
+"C03": {
+"r": [
+"INAL"
+],
+"i": "First-person view walking between rearing horses and drawn swords, Inal reining his horse at the last moment and looking down surprised at the viewer, dust",
+"m": "horses rear and part to both sides, swords lower one by one"
+},
+"C04": {
+"r": [
+"SIHAB"
+],
+"i": "First-person view of running armed townsmen suddenly stopping and lowering their bows and heads before the viewer, town gate and palms behind, low morning light",
+"m": "the running men stop, lower their weapons, dust settles"
+},
+"C05": {
+"r": [],
+"i": "Interior of a humble ancient mosque: sun-dried mud-brick walls, rows of palm-trunk columns, roof of palm branches, hundreds of sun spots on the earthen floor, no people",
+"m": "sun spots shimmer and move over the floor as palm leaves stir"
+},
+"C06": {
+"r": [],
+"i": "First-person view of two groups of seated men in a mud-brick courtyard facing each other, townsmen in plain robes on the right, officials in fine robes on the left, all looking at the viewer from a distance, faces small",
+"m": "men lower their eyes on both sides, a palm leaf falls between them"
+},
+"C07": {
+"r": [
+"HALID"
+],
+"i": "A cool shaded courtyard with one huge very old date palm in the middle, a sturdy man in a brown and white striped mantle seen from behind placing a bowl of soup on a mat",
+"m": "palm shade sways on the mud wall, steam rises from the bowl"
+},
+"C08": {
+"r": [],
+"i": "A cheerful procession of children with leather waterskins and one donkey loaded with waterskins walking through a palm town lane, seen from behind in first-person view",
+"m": "children skip ahead, waterskins swing, the donkey trots"
+},
+"C09": {
+"r": [
+"BEKIR",
+"AHMET"
+],
+"i": "First-person view of sick weary travelers sitting in the shade of camels receiving water from children, looking at the viewer with tears in their eyes, black mountains behind",
+"m": "a man drinks and weeps, another looks up at the mountains"
+},
+"C11": {
+"r": [],
+"i": "A council of elderly scholars seen from behind sitting in a circle in a mud-brick room, an official with rolled building plans in the middle, long silence",
+"m": "light through a small window moves across the bowed turbans"
+},
+"C12": {
+"r": [],
+"i": "First-person view of an aged pair of hands offering a clay bowl of milk to a shabby beggar sitting in a narrow lane, only the viewer's sleeves visible",
+"m": "the beggar takes the bowl with both hands and drinks quickly"
+},
+"C13": {
+"r": [],
+"i": "First-person soul flight: the palm-branch ceiling of a dim mud room becoming transparent like gauze, evening sky and rooftops seen through it",
+"m": "the view rises smoothly through the dissolving palm roof into the sky"
+},
+"C14": {
+"r": [],
+"i": "Bird's-eye view over an ancient mud-brick palm town at golden hour, box-like flat roofs, narrow lanes, endless date groves, black lava hills",
+"m": "the view glides high over the roofs, birds cross below, clouds part"
+},
+"C15": {
+"r": [],
+"i": "Aerial view of a stone mosque building melting and shrinking into a small humble mud-brick enclosure with a palm-branch roof, glowing with warm light, no people",
+"m": "stones soften into mud brick, the building shrinks, light grows from inside"
+},
+"C16": {
+"r": [
+"BEKIR"
+],
+"i": "Aerial view down on a dense crowd of travelers entering a town, only Bekir's face lifted upward looking straight at the viewer, everyone else looking ahead",
+"m": "the crowd flows past while Bekir stands still looking up"
+},
+"C17": {
+"r": [],
+"i": "A paradise-like garden without sun, water flowing over clear stones, huge fruit trees, everything softly lit from within, far dreamlike pavilions on the horizon, no people",
+"m": "clear water flows toward the viewer, leaves glow and breathe"
+},
+"C18": {
+"r": [],
+"i": "First-person view of an aged hand holding a golden gleaming stone that crumbles into dust, beside small plain dark pebbles in clear water",
+"m": "the golden stone crumbles between the fingers, dull pebbles stay whole"
+},
+"C19": {
+"r": [
+"HALID"
+],
+"i": "A row of very small humble mud-plastered rooms with low doors, each covered with a black goat-hair curtain, beside a sunny earthen courtyard, no people",
+"m": "black curtains sway one after another in the wind"
+},
+"C20": {
+"r": [],
+"i": "Demolition: a camel pulling a rope tied to the top of a small old mud wall, workers with picks, a mourning crowd seen from behind",
+"m": "the camel steps forward, the wall leans and collapses, dust swallows everything"
+},
+"C21": {
+"r": [],
+"i": "After the dust: a tiny square outline of a room on the earth, a heap of soil and dry palm branches, a black curtain folded in a corner, a broken clay jug",
+"m": "dust thins, one palm leaf rolls over the empty square"
+},
+"C22": {
+"r": [],
+"i": "Among a silent crowd: a veiled woman seen from behind pressing her scarf to her mouth, close view of an old man's hands holding a lump of dried mud",
+"m": "her shoulders shake, the mud crumbles slowly through his fingers"
+},
+"C23": {
+"r": [
+"HALID"
+],
+"i": "First-person view looking down at a man in a brown and white striped mantle weeping with his head on the viewer's knees, seen from behind and above, aged hand on his headcloth, oil lamp light",
+"m": "the aged hand strokes his headcloth, his back trembles"
+},
+"C24": {
+"r": [
+"BEKIR"
+],
+"i": "First-person view of a big circle of students with writing boards beside new marble columns by night lamps, many shrugging and rolling up their parchment, only Bekir in the back standing still and watching",
+"m": "students turn away and rise, Bekir remains, lamp light on his face"
+},
+"C25": {
+"r": [],
+"i": "Wide view of the palm town changing: great new stone and marble walls with scaffolds rising above low mud houses, date harvest in the foreground, caravans on the road",
+"m": "clouds race, scaffolds and walls grow higher, harvest baskets fill"
+},
+"C26": {
+"r": [],
+"i": "A small boy placing his palm on a huge new white marble column in sunlight, looking curious, half of the column in shadow",
+"m": "he moves his hand from shadow to the sunlit side and smiles"
+},
+"C27": {
+"r": [
+"SIHAB",
+"BEKIR"
+],
+"i": "Scholar Sihab seen from behind teaching a circle of students in an unroofed marble arcade, reed pens moving, workers raising a column with ropes in the background",
+"m": "pens rise and fall together, dust sprinkles from above, students cover their ink"
+},
+"C28": {
+"r": [],
+"i": "Extreme close view of a reed pen writing a dark ink line of abstract illegible strokes on parchment, fine marble dust falling on the wet ink",
+"m": "the pen glides and lifts, dust settles on the wet ink"
+},
+"C29": {
+"r": [],
+"i": "Child-height first-person memory: a sunlit old well with a leather bucket in a palm garden, bright water drops flying through the air toward the viewer, no people",
+"m": "water drops fly in slow motion glittering with sunlight"
+},
+"C30": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "First-person view on a palm-lined path: Ahmet pressing eagerly toward the viewer with open hands, Bekir behind trying to pull him back by the sleeve, an old veiled woman at the side",
+"m": "Ahmet steps closer insisting, Bekir pulls his sleeve"
+},
+"C31": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "First-person view falling backward: the sky, palm crowns, and the frightened faces of Bekir and Ahmet reaching their hands toward the viewer",
+"m": "view tilts back toward the sky, hands reach out, light whitens"
+},
+"C32": {
+"r": [],
+"i": "A dark one-room house, a sleeping feverish small child on a mat covered with a blanket, face peaceful, a thin soft blue light around, an old grandmother seen from behind",
+"m": "the blue light breathes slowly, the child's hand relaxes"
+},
+"C33": {
+"r": [
+"SIHAB",
+"BEKIR"
+],
+"i": "Bekir pleading with bowed head and hand on his chest before the scholar Sihab seen from behind, Ahmet beside him astonished, marble arcade",
+"m": "Bekir's hand presses his chest, the scholar stands still, dust in sunlight"
+},
+"C34": {
+"r": [
+"AHMET",
+"BEKIR",
+"VEHB"
+],
+"i": "Dawn farewell on a ridge above the palm town: Ahmet tying a load on his kneeling camel, Bekir holding an empty waterskin, Vehb retying the knots",
+"m": "Ahmet pulls the last rope and turns, Bekir smiles sadly"
+},
+"C35": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "Close two-shot: Ahmet asking gently, Bekir looking down at the empty waterskin in his hands, camels behind in the dawn",
+"m": "Bekir moves the waterskin from one hand to the other, Ahmet nods slowly"
+},
+"C36": {
+"r": [
+"VEHB",
+"AHMET"
+],
+"i": "Bekir alone on the ridge seen from behind, the caravan curving away beside a long red-brown mountain, one tiny figure waving back",
+"m": "the caravan disappears behind the mountain, wind moves his cloak"
+},
+"C37": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir sweeping a huge empty marble courtyard with a palm-leaf broom at dawn, long shadows of new columns",
+"m": "the broom moves slowly, dust glows, pigeons walk aside"
+},
+"C38": {
+"r": [
+"BEKIR"
+],
+"i": "First-person view from a mat in a dim mud room: Bekir kneeling beside the viewer, tears on his smiling face, an aged hand in his two hands, lamp in a wall niche",
+"m": "he bows over the aged hand and smiles through tears"
+},
+"C39": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir hanging a cloth over a small window in a mud room to soften the sun, a bowl of soup beside a mat, warm stripes of light",
+"m": "the cloth unfolds, the light turns soft amber"
+},
+"C40": {
+"r": [
+"BEKIR"
+],
+"i": "First-person view: Bekir leaning the palm broom on the wall, speaking shyly to the viewer in the doorway light",
+"m": "he speaks a word, laughs softly, looks away"
+},
+"C41": {
+"r": [
+"BEKIR"
+],
+"i": "Vision: on a dark wall the shadow of a blacksmith raising his hammer in orange forge light, Bekir's silhouette watching it from the side",
+"m": "the shadow hammer falls twice and pauses, sparks turn into stars"
+},
+"C42": {
+"r": [
+"BEKIR"
+],
+"i": "First-person view from a donkey's back: Bekir walking ahead leading the donkey by the halter through date gardens and wells, seen from behind",
+"m": "the donkey's ears bob, Bekir walks on, light flickers through palms"
+},
+"C43": {
+"r": [
+"BEKIR"
+],
+"i": "An old closed wooden door of an abandoned mud house beside a dry stony valley, Bekir standing before it seen from behind holding the donkey's halter, evening",
+"m": "dry leaves blow past the closed door, the light goes down"
+},
+"C44": {
+"r": [
+"BEKIR"
+],
+"i": "First-person view: Bekir sitting cross-legged beside the mat listening like a child with chin on his hands, afternoon light turning red on the wall, a big palm shadow",
+"m": "the palm shadow slides across the wall, his eyes widen"
+},
+"C45": {
+"r": [
+"DEVE1"
+],
+"i": "Dreamy memory: the big old fawn camel laughing under the moon on a dune with three tiny travelers seen from behind, edges of the picture dissolving like wet ink on parchment",
+"m": "the camel laughs and shakes its head, ink edges ripple"
+},
+"C46": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir writing eagerly on parchment by the window at dawn, reed pen in hand, tears and smile, marks too small to read",
+"m": "the pen runs, he wipes his eye with his sleeve and writes on"
+},
+"C47": {
+"r": [],
+"i": "A copper basin of still clear water on the threshold of a mud room, reflecting morning sky and palm leaves, an empty walking staff leaning on the wall, no people",
+"m": "a single ripple spreads in the water and becomes still"
+},
+"C48": {
+"r": [],
+"i": "First-person ascent through bright palm leaves into an endless luminous morning sky, water drops glittering upward like stars",
+"m": "view rises through leaves, drops of light float upward"
+},
+"C49": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir standing alone among black lava stones at night looking up at an immense starry sky, a small pebble and a palm broom in his hands, seen from behind",
+"m": "stars slowly wheel above him, his cloak stirs"
+},
+"C50": {
+"r": [],
+"i": "One piercing bright star over an empty desert and the dark crown of one old date palm, immense calm night sky",
+"m": "the star glows brighter, palm leaves barely move, very slow push forward"
+}
+}
