@@ -475,6 +475,22 @@ async function nobetPost(env, req, b) {
   return J(env, req, await nobetOzet(env));
 }
 
+// ---------------- Kaç ateş yanıyordu (s.121) ----------------
+async function atesOzet(env, sahip) {
+  const r = await env.DB.prepare('SELECT sahip, isi FROM ates WHERE zaman > ? ORDER BY zaman DESC LIMIT 80').bind(Date.now() - 45000).all();
+  const b = await env.DB.prepare('SELECT COUNT(*) n FROM ates WHERE gun=?').bind(GUN()).first();
+  const atesler = (r.results || []).filter(x => x.sahip !== sahip).map(x => Math.round(x.isi * 100) / 100);
+  return { atesler, simdi: atesler.length, bugun: b ? b.n : 0 };
+}
+async function atesGet(env, req, u) { return J(env, req, await atesOzet(env, u.searchParams.get('sahip') || '')); }
+async function atesPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'ates', 900)) return hata(env, req, 'Bu gecelik yeter.', 429);
+  const isi = Math.max(0, Math.min(1, +b.isi || 0));
+  await env.DB.prepare('INSERT INTO ates(sahip,isi,zaman,gun) VALUES(?,?,?,?) ON CONFLICT(sahip) DO UPDATE SET isi=excluded.isi, zaman=excluded.zaman, gun=excluded.gun').bind(b.sahip, isi, Date.now(), GUN()).run();
+  return J(env, req, await atesOzet(env, b.sahip));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -485,7 +501,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM adim WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -550,6 +567,7 @@ export default {
         if (p === '/tarik') return tarikGet(env, req);
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
+        if (p === '/ates') return atesGet(env, req, u);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -569,6 +587,7 @@ export default {
         if (p === '/tarik') return tarikPost(env, req, b);
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
+        if (p === '/ates') return atesPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

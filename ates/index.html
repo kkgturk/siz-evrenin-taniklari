@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaç ateş yanıyordu · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Nefesinle bir ateş yak. Şu an sayfada olan bütün okurların ateşleri aynı gecede yanar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e7d2;--soft:#ab9c82;--alev:#f2a24a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05070b;color:var(--ink);font-family:"EB Garamond",serif;overflow:hidden;height:100%}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+#sahne{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#kamp{position:absolute;inset:0;background:url(img/kamp.webp) center 38%/cover no-repeat}
+#ocak{position:absolute;left:50%;bottom:-1vh;width:min(104vw,640px);transform:translateX(-50%);
+ -webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 54%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 54%,#000 55%,transparent 100%);
+ filter:brightness(.55)}
+#tuval{position:absolute;inset:0;pointer-events:none}
+.ust{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(48px + env(safe-area-inset-top)) 20px 30px;max-width:560px;margin:0 auto;
+ background:linear-gradient(180deg,rgba(5,7,11,.85),rgba(5,7,11,.55) 70%,rgba(5,7,11,0));transition:opacity 1.2s}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,9vw,50px);line-height:1.05;margin:0 0 8px}
+p{font-size:18px;line-height:1.45;margin:0 0 10px}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--alev);font-style:italic;font-size:17px;line-height:1.45}
+.alt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 20px calc(18px + env(safe-area-inset-bottom));text-align:center}
+#bilgi{position:absolute;left:0;right:0;top:calc(40px + env(safe-area-inset-top));z-index:3;text-align:center;padding:0 20px;opacity:0;transition:opacity 1.2s}
+.yakildi #bilgi{opacity:1}
+button{background:var(--alev);color:#1d0f03;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:rgba(5,7,11,.5);color:var(--ink);border:1px solid rgba(241,231,210,.35)}
+#sayac{font-family:"Cormorant Garamond",serif;font-size:22px;margin:0 0 4px;text-shadow:0 1px 8px #000}
+#sayac b{font-size:34px;color:var(--alev);font-weight:600}
+#ipucu{font-size:16px;color:var(--soft);margin:0 0 12px;min-height:1.4em;text-shadow:0 1px 6px #000}
+#ufle{display:none}
+.yakildi .ust,.yakildi #ilk{opacity:0;pointer-events:none}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+<div id="sahne">
+ <div id="kamp"></div>
+ <img id="ocak" src="img/ocak.webp" alt="">
+ <canvas id="tuval"></canvas>
+ <div class="ust">
+  <h1>Kaç ateş yanıyordu</h1>
+  <p>Kitabın 121. sayfasında kervan kalkmadan önce Tarkan kalabalığı süzer, sayabildiğini sayar:</p>
+  <blockquote>“Kaç deve vardı, kaç ateş yanıyordu…”</blockquote>
+  <p>Bu gece ateşler okurların nefesiyle yanıyor. Ocağındaki köze yavaşça üfle. Şu an bu sayfada kim varsa ateşi bu ovada yanar; üflemeyi bırakan köze döner.</p>
+ </div>
+ <div id="bilgi"><div id="sayac"></div><div id="ipucu"></div></div>
+ <div class="alt">
+  <p id="ilk" class="kucuk" style="text-shadow:0 1px 6px #000"></p>
+  <button id="yak" type="button">Ocağın başına otur</button>
+  <button id="ufle" class="ikinci" type="button">Basılı tut, üfle</button>
+ </div>
+</div>
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+
+let isi=.06,ufluyor=false,elle=false,basladi=false,enCok=0,digerleri=[],bugun=0,sonGonder=0,yandiSay=false;
+const cv=$('tuval'),cx=cv.getContext('2d');let W,H,R;
+function boyut(){R=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(R,0,0,R,0,0)}
+addEventListener('resize',boyut);boyut();
+
+// ---- ovadaki ateşler: her okura sabit bir yer (sıra numarasından), uzaktakiler küçük
+const yer=i=>{const a=Math.sin(i*12.9898+4.1)*43758.5453,b=Math.sin(i*78.233+1.7)*12543.123;const u=a-Math.floor(a),v=b-Math.floor(b);return{u:.06+u*.88,v:Math.pow(v,1.6)}};
+function ovaY(v){// kamp görseli: ufuk ~%47, ocak görselinin üstü ~%62
+ const ufuk=H*.475,yakin=H*.62;return ufuk+(yakin-ufuk)*v}
+
+// ---- ses: çıtırtı ve uğultu (mikrofon sese verilmez, kayıt yok)
+let AC=null,ugul=null,ugulG=null;
+function sesKur(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(ugul)return;
+ const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let s=0;for(let i=0;i<n;i++){s=s*.97+(Math.random()*2-1)*.03;d[i]=s*6}
+ ugul=AC.createBufferSource();ugul.buffer=b;ugul.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=380;ugulG=AC.createGain();ugulG.gain.value=0;ugul.connect(f).connect(ugulG).connect(AC.destination);ugul.start()}
+function citir(){if(!AC)return;const t=AC.currentTime,n=Math.floor(AC.sampleRate*.03),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1200+Math.random()*2500;
+ const g=AC.createGain();g.gain.value=(.08+Math.random()*.25)*Math.min(1,isi*1.4);s.connect(f).connect(g).connect(AC.destination);s.start(t)}
+
+// ---- mikrofon: alçak frekanslarda geniş, sürekli enerji = üfleme
+let an=null,veri=null,taban=null,olc=[];
+async function mikrofon(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ const src=AC.createMediaStreamSource(st);an=AC.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.3;src.connect(an);veri=new Uint8Array(an.frequencyBinCount);return true}catch(e){return false}}
+function nefes(){if(!an)return 0;an.getByteFrequencyData(veri);const hz=AC.sampleRate/an.fftSize;let lo=0,hi=0,nl=0,nh=0;
+ for(let i=1;i<veri.length;i++){const f=i*hz;if(f<700){lo+=veri[i];nl++}else if(f<4000){hi+=veri[i];nh++}}lo/=nl;hi/=nh;
+ if(taban===null){olc.push(lo);if(olc.length>40){taban=olc.sort((a,b)=>a-b)[20]}return 0}
+ return Math.max(0,Math.min(1,(lo-taban-22)/45))*(hi>lo*.25?1:.6)}
+
+// ---- alev parçacıkları
+let P=[],K=[];
+function ocakMerkez(){const r=$('ocak').getBoundingClientRect();return[r.left+r.width*.5,r.top+r.height*.56,r.width]}
+function ciz(t){requestAnimationFrame(ciz);const dt=Math.min(.05,(t-(ciz.s||t))/1000);ciz.s=t;
+ const nf=Math.max(nefes(),elle?.8:0);ufluyor=nf>.15;
+ if(basladi){if(ufluyor)isi=Math.min(1,isi+nf*.45*dt);else isi=Math.max(.04,isi-.011*dt)}
+ enCok=Math.max(enCok,isi);
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ // ovadaki öbür okurların ateşleri
+ digerleri.forEach((h,i)=>{const p=yer(i+1),x=p.u*W,y=ovaY(p.v),s=(1.2+p.v*5.5)*(.4+h*.9),fl=1+.18*Math.sin(t/90+i*3)+.1*Math.sin(t/37+i);
+  let g=cx.createRadialGradient(x,y,0,x,y,s*5*fl);g.addColorStop(0,`rgba(255,150,60,${.22*h})`);g.addColorStop(1,'rgba(255,110,30,0)');cx.fillStyle=g;cx.fillRect(x-s*5,y-s*5,s*10,s*10);
+  cx.fillStyle=`rgba(255,120,40,${.35*h})`;cx.beginPath();cx.ellipse(x,y+s*.2,s*1.3,s*.35,0,0,7);cx.fill();
+  cx.fillStyle=`rgba(255,${150+60*h|0},70,${.5+.4*h})`;cx.beginPath();cx.ellipse(x,y-s*.7*fl,s*.38,s*1.1*fl,0,0,7);cx.fill();cx.fillStyle=`rgba(255,235,170,${.5*h})`;cx.beginPath();cx.ellipse(x,y-s*.45,s*.16,s*.45,0,0,7);cx.fill()});
+ // kendi ocağın
+ const [ox,oy,ow]=ocakMerkez(),sc=ow/700;
+ const gl=cx.createRadialGradient(ox,oy,0,ox,oy,ow*(.25+.55*isi));gl.addColorStop(0,`rgba(255,140,50,${.15+.5*isi})`);gl.addColorStop(1,'rgba(255,90,20,0)');cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+ $('ocak').style.filter=`brightness(${.5+.75*isi}) saturate(${1+.3*isi})`;
+ const dogum=P.length>420?0:Math.round((5+isi*24)*(ufluyor?1.3:1));
+ for(let i=0;i<dogum;i++)P.push({x:ox+(Math.random()-.5)*ow*(.05+.09*isi),y:oy+(Math.random()-.5)*ow*.03,vx:(Math.random()-.5)*20*sc,vy:-(70+Math.random()*120)*sc*(.4+isi*1.5),o:1,r:(3+Math.random()*6)*sc*(.6+isi*1.2),l:.35+Math.random()*.55*(.3+isi)});
+ if(isi>.3&&Math.random()<isi*.25)K.push({x:ox+(Math.random()-.5)*ow*.1,y:oy-ow*.05,vx:(Math.random()-.5)*50*sc,vy:-(120+Math.random()*160)*sc,o:1});
+ for(const p of P){p.l-=dt;p.x+=p.vx*dt+Math.sin(t/200+p.y*.05)*.4;p.y+=p.vy*dt;p.r*=1-dt*.9;const a=Math.max(0,p.l)*.7*(.35+isi*.65);
+  const c=p.l>.45?'255,200,110':p.l>.22?'255,130,45':'190,55,15';const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(${c},${Math.min(.9,a)})`);g.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=g;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*2.1,0,0,7);cx.fill()}
+ const tb=cx.createRadialGradient(ox,oy,0,ox,oy,ow*(.05+.08*isi));tb.addColorStop(0,`rgba(255,215,130,${.25+.55*isi})`);tb.addColorStop(1,'rgba(255,120,40,0)');cx.fillStyle=tb;cx.beginPath();cx.ellipse(ox,oy,ow*(.06+.09*isi),ow*(.03+.04*isi),0,0,7);cx.fill();
+ P=P.filter(p=>p.l>0&&p.r>.5);
+ for(const k of K){k.x+=k.vx*dt+Math.sin(t/120+k.y)*.6;k.y+=k.vy*dt;k.o-=dt*.7;cx.fillStyle=`rgba(255,200,120,${Math.max(0,k.o)})`;cx.fillRect(k.x,k.y,1.6,1.6)}
+ K=K.filter(k=>k.o>0);
+ cx.globalCompositeOperation='source-over';
+ // ses
+ if(ugulG)ugulG.gain.setTargetAtTime(.05+.5*isi*isi,AC.currentTime,.3);
+ if(AC&&Math.random()<dt*(1+isi*14))citir();
+ durum();
+ if(basladi&&(t-sonGonder>15000||(!yandiSay&&isi>.5))){sonGonder=t;if(isi>.5)yandiSay=true;gonder()}}
+requestAnimationFrame(ciz);
+
+function durum(){const n=digerleri.length+(basladi&&isi>.25?1:0);
+ $('sayac').innerHTML=n?`Şu an <b>${n}</b> ateş yanıyor`:(basladi?'Ovada henüz senden başka ateş yok':'');
+ if(!basladi){$('ilk').innerHTML=(n?`Şu an ovada <b style="color:var(--alev)">${n}</b> ateş yanıyor. `:'')+(bugun?`Bu gece ${bugun} okur ocak başına oturdu.`:'');return}
+ $('ipucu').textContent=ufluyor?'Üflüyorsun…':isi<.15?'Köz sönmek üzere. Yavaşça üfle.':isi<.5?'Alev tutuşuyor. Biraz daha.':isi>.85?'Ateşin ovanın her yerinden görünüyor.':'Ateşin yanıyor. Arada bir üfle, sönmesin.'}
+
+async function gonder(){try{const r=await fetch(API+'/ates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,isi:Math.round(isi*100)/100})});if(r.ok){const d=await r.json();digerleri=d.atesler||[];bugun=d.bugun||0}}catch(e){}}
+async function cek(){try{const r=await fetch(API+'/ates?sahip='+encodeURIComponent(sahip));if(r.ok){const d=await r.json();digerleri=d.atesler||[];bugun=d.bugun||0}}catch(e){}}
+cek();setInterval(()=>{if(!basladi||document.hidden)cek()},15000);
+
+$('yak').addEventListener('click',async()=>{sesKur();const ok=await mikrofon();basladi=true;document.body.classList.add('yakildi');$('yak').style.display='none';$('ufle').style.display='inline-block';
+ if(!ok)$('ufle').textContent='Mikrofon yok: basılı tut, üfle';try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}gonder()});
+const ufleB=$('ufle');['pointerdown'].forEach(e=>ufleB.addEventListener(e,ev=>{ev.preventDefault();elle=true}));['pointerup','pointerleave','pointercancel'].forEach(e=>ufleB.addEventListener(e,()=>elle=false));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&basladi){isi=Math.min(isi,.1);gonder()}});
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
