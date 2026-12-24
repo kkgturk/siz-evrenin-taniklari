@@ -3,6 +3,8 @@
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Senin Târık’ın · Siz Evrenin Tanıkları Susarsınız Söze</title>
 <meta name="description" content="Bu gece senin göğünde karanlığı delen en parlak yıldızı bul. Telefonunu göğe kaldır, kılavuz seni ona götürsün.">
+<link rel="canonical" href="https://evrenintaniklari.com/tarik/">
+<meta property="og:title" content="Senin Târık’ın"><meta property="og:description" content="Bu gece sizin göğünüzde karanlığı delen yıldız hangisi?"><meta property="og:image" content="https://evrenintaniklari.com/v/og/tarik.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
@@ -72,7 +74,7 @@ select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;backgrou
 <div class="dugmeler"><button id="paylas" type="button">Kartını al</button><button id="yeniden" class="ikinci" type="button">Yeniden bak</button></div>
 </div></section>
 
-<script src="gok.js"></script>
+<script src="gok.js"></script><script src="/ortak/kimlik.js"></script>
 <script>
 {
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
@@ -81,9 +83,8 @@ const SEHIR=[['İstanbul',41.01,28.98],['Ankara',39.93,32.86],['İzmir',38.42,27
 $('sehirsec').innerHTML=SEHIR.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
 // Kervan yolu: konakların km'si ve gerçek konumu (Birlikte Medine'ye ile aynı yol)
 const YOL=[['Şam',0,33.51,36.29],['Busrâ',110,32.52,36.48],['Maân',430,30.19,35.73],['Tebük',650,28.38,36.57],['Hicr',960,26.79,37.95],['Vâdi’l-Kurâ',1010,26.6,38.1],['Harre',1270,24.75,39.62],['Medine',1330,24.47,39.61]];
-let konum=null,hedef=null,izin=false,yon=null,egim=null,tutma=0,sonT=0,bulundu=false,sahip;
-try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
-if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+let konum=null,hedef=null,izin=false,yon=null,egim=null,tutma=0,sonT=0,bulundu=false;
+const sahip=etKimlik();
 const saat=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
 const sayi=n=>Math.round(n).toLocaleString('tr-TR');
 

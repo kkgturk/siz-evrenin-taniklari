@@ -63,7 +63,7 @@ $('bsalla').onclick=e=>{salla=!salla;e.target.setAttribute('aria-pressed',salla)
 let ses=null;const bses=$('bses');
 function sesAc(v){if(!ses){ses=sesMotoru();ses.sahne(SAHNE[Math.max(cur,0)].ses)}ses.ac(v);ortamSahne(Math.max(cur,0));if(!v){amb.pause();anl.pause();dinle=false}else if(SAHNE[Math.max(cur,0)].amb)amb.play().catch(()=>{});bses.setAttribute('aria-pressed',v);bses.textContent=v?'Ses açık':'Ses kapalı'}
 bses.onclick=e=>{e.stopPropagation();sesAc(!(ses&&ses.acik))};
-addEventListener('pointerdown',function ilk(e){if(e.target.closest&&e.target.closest('#bses'))return;removeEventListener('pointerdown',ilk,true);if(!ses)sesAc(true)},true);
+addEventListener('pointerdown',function ilk(e){if(e.target.closest&&e.target.closest('#bses'))return;removeEventListener('pointerdown',ilk,true);ip.style.opacity=0;if(!ses)sesAc(true)},true);
 // akış
 let cur=-1,yol=0,walkT=0;const perde=$('perde'),soz=$('soz'),nk=$('nokta');
 SAHNE.forEach((s,i)=>{const d=document.createElement('i');d.title=s.yer;d.onclick=()=>git(i);nk.append(d)});
