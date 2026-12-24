@@ -1303,5 +1303,349 @@
 "r": [],
 "i": "One piercing bright star over an empty desert and the dark crown of one old date palm, immense calm night sky",
 "m": "the star glows brighter, palm leaves barely move, very slow push forward"
+},
+"O1x": {
+"r": [],
+"i": "Close low view of rippled night sand in deep lapis blue, a single dry thorn bush trembling in the wind, stars above, no people",
+"m": "the thorn bush trembles, sand grains run across the ripples"
+},
+"O2x": {
+"r": [],
+"i": "Close view of a soothsayer's hands dropping small wooden arrows onto a red cloth by firelight, no face",
+"m": "the arrows fall and roll, firelight flickers"
+},
+"P1x": {
+"r": [],
+"i": "Macro view of golden honeycomb cells with a few bees walking over them, amber backlight",
+"m": "bees walk over the cells, honey glints"
+},
+"P2x": {
+"r": [],
+"i": "A small clay oil lamp burning alone in the last stone doorway of a long blue dark corridor, on the floor",
+"m": "the small flame sways, warm light breathes on the stone"
+},
+"A02x": {
+"r": [],
+"i": "Low angle of a flat mud-brick roof edge in ancient Mecca against a bright sky, three laughing children running along it, dust falling",
+"m": "children run along the roof laughing, dust sprinkles down"
+},
+"A03x": {
+"r": [
+"TARIK"
+],
+"i": "A young man seen from behind standing still in the middle of a dim storeroom, clay jars around, one thin beam of light crossing the floor in front of him",
+"m": "he stands still, shoulders rise and fall with breath, dust drifts in the beam"
+},
+"A05x": {
+"r": [],
+"i": "A small window in a shadowed mud-brick wall, bright daylight pouring in as a soft beam on an empty reed mat, no people",
+"m": "dust drifts slowly in the beam, a light curtain moves"
+},
+"A14x": {
+"r": [
+"TBABA"
+],
+"i": "Low angle close view of the father in maroon cloak holding a straight sword high against the red sunset sky, stern face",
+"m": "his cloak flutters, the blade glints, he breathes heavily"
+},
+"A15x": {
+"r": [
+"DEVE1",
+"TARIK"
+],
+"i": "Three travelers and the old camel seen from behind looking at a far town gate where a tiny figure in maroon disappears, purple dusk",
+"m": "the tiny figure disappears, the travelers stand still, cloaks move in the wind"
+},
+"A21x": {
+"r": [
+"DEVE1"
+],
+"i": "The old camel stopped on a moonlit dune crest looking back over its shoulder with a cheeky half smile, reins hanging loose",
+"m": "the camel chews and tilts its head, sand blows from the crest"
+},
+"A24x": {
+"r": [],
+"i": "Dying campfire embers in the sand at night, a thin line of smoke turning red as it rises, dark ground around",
+"m": "embers pulse, the smoke thickens and glows red"
+},
+"A27x": {
+"r": [
+"TARIK"
+],
+"i": "Dream: a man seen from behind on a black rock before a sea of fire, sparks rushing upward, cloak whipping",
+"m": "sparks fly upward, the cloak whips, heat haze ripples"
+},
+"A28x": {
+"r": [],
+"i": "Dream: close view of a clear water surface spreading over cooled black stone, dawn sky mirrored in it",
+"m": "water spreads softly in rings, the sky trembles in the reflection"
+},
+"A38x": {
+"r": [
+"TARIK"
+],
+"i": "Outside a torn tent on a stormy cliff at night, warm light inside showing three digging shadows on the cloth, no faces",
+"m": "the shadows dig rhythmically, the cloth flaps, rain falls"
+},
+"A43x": {
+"r": [],
+"i": "Morning after rain on a mountain cliff: a white torn tent, drops falling from its edge, a sea of clouds below, golden light",
+"m": "drops fall from the cloth edge, clouds roll slowly"
+},
+"A45x": {
+"r": [],
+"i": "Close view of a straight sword thrust upright into wet earth by a pond, black volcanic mountains reflected in the water at sunset",
+"m": "the water ripples, light glides along the blade"
+},
+"A52x": {
+"r": [],
+"i": "Close view of a camel's feet slowly folding and kneeling down on dry earth in a sunlit empty plot, dust rising, people far behind as blur",
+"m": "the legs fold and settle on the ground, dust puffs up and floats"
+},
+"B01x": {
+"r": [
+"BEKIR"
+],
+"i": "Close view of Bekir with closed eyes smelling a thin small piece of old parchment, warm shaft of light on his face",
+"m": "he inhales slowly, a faint smile, dust floats"
+},
+"B03x": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "A Damascus market street in 707 covered in white dust, Ahmet covering his mouth with his sleeve and Bekir shaking dust from his cloak, ox cart with marble blocks behind",
+"m": "dust blows through the street, Ahmet waves the dust away, the cart rolls"
+},
+"B04x": {
+"r": [
+"AHMET",
+"BEKIR"
+],
+"i": "Close view of laughing Ahmet leaning on cloth bales while Bekir, embarrassed, looks at his own shoulders",
+"m": "Ahmet laughs, Bekir glances at one shoulder then the other"
+},
+"B05x": {
+"r": [],
+"i": "View from the top of an ancient square stone tower over the flat roofs of Damascus at noon, doves flying past, river gardens beyond",
+"m": "doves wheel around the tower, dust drifts over the roofs"
+},
+"B07x": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir waking up on a simple floor mattress in a dark small room, orange forge light flickering through a doorway onto his face",
+"m": "he opens his eyes and listens, orange light pulses on the wall"
+},
+"B08x": {
+"r": [],
+"i": "Close view of a glowing sickle blade plunged into a wooden water tub, a burst of steam, a blacksmith's strong hand with leather wristband",
+"m": "steam bursts and curls, the glow fades to dark"
+},
+"B09x": {
+"r": [
+"ABDULLAH"
+],
+"i": "Close view of Abdullah at the anvil, sooty calm face lit by coals, looking down thoughtfully with the hammer at rest",
+"m": "he turns the hammer slowly in his hand, coals glow"
+},
+"B13x": {
+"r": [],
+"i": "A reflection of a blacksmith's hammer striking an anvil inside a dark brown eye, extreme close view, orange sparks",
+"m": "sparks flash in the eye, the eyelid trembles"
+},
+"B13y": {
+"r": [
+"SIHAB"
+],
+"i": "The scholar Sihab seen from behind on a low stool before rows of young students in a marble courtyard, all looking up at him, white morning light",
+"m": "students lean forward, a page turns, light moves slowly"
+},
+"B17x": {
+"r": [],
+"i": "Close view of glowing coals in a round stone hearth under a grapevine at night, a big old hand holding a small leather bellows",
+"m": "the bellows breathes, coals brighten and dim"
+},
+"B18x": {
+"r": [],
+"i": "Close view of an old small thin parchment booklet open under candle light, faded brown blurred illegible strokes, a finger tracing the edge",
+"m": "the finger moves along the edge, the candle flame trembles"
+},
+"B20x": {
+"r": [],
+"i": "Close view of an old man's bare dusty feet and patched brown robe hem beside a marble column, many sandals walking away in the background",
+"m": "the sandals walk away one by one, dust settles"
+},
+"B21x": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir half hidden behind a marble column, watching with puzzled tender eyes, soft evening light",
+"m": "he tilts his head slightly, blinks, light flickers"
+},
+"B26x": {
+"r": [
+"HAREZMI"
+],
+"i": "Close view of Harezmi's old face looking up with clear childlike eyes, sunlight stripes from scaffolds over him",
+"m": "he blinks slowly, stripes of light slide over his face"
+},
+"B28x": {
+"r": [],
+"i": "A murmuring crowd of men in plain turbans in a marble courtyard leaning toward each other, seen from above, long shadows",
+"m": "heads lean and turn, whispering movement runs through the crowd"
+},
+"B30x": {
+"r": [
+"SIHAB"
+],
+"i": "The scholar Sihab seen from behind walking away through a parted crowd, long shadow of columns, evening light",
+"m": "he walks slowly away, people lower their heads"
+},
+"B34x": {
+"r": [],
+"i": "Close view of water poured from a clay jug splashing on a stone threshold at night, torch light reflections",
+"m": "water splashes and spreads over the stone, reflections dance"
+},
+"B35x": {
+"r": [
+"MERYEM"
+],
+"i": "Close view of little Meryem's wet face with big shining eyes looking up, strands of wet hair, warm torch light",
+"m": "drops run down her hair, she blinks and smiles shyly"
+},
+"B36x": {
+"r": [],
+"i": "Close view of two hands holding a small knife with a simple carved wooden handle in a plain sheath, torch light",
+"m": "the thumb strokes the wooden handle, light flickers"
+},
+"B37x": {
+"r": [
+"BEKIR",
+"TARKAN"
+],
+"i": "Bekir and Tarkan standing side by side by torch light, looking surprised and lost, like strangers listening",
+"m": "they glance at each other, torch light flickers on their faces"
+},
+"B39x": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir riding a camel in a night caravan looking back over his shoulder, torches far behind, stars",
+"m": "he sways with the camel, looks back, torches fade"
+},
+"B42x": {
+"r": [
+"BEKIR"
+],
+"i": "Close view of Bekir's face turned gold and red by a huge sunrise, eyes wide with wonder",
+"m": "the light grows on his face, wind moves his turban cloth"
+},
+"B44x": {
+"r": [],
+"i": "Close view of reed pens writing quickly on parchment pieces on several knees, blurred illegible strokes, leaf shadows moving",
+"m": "pens move quickly, leaf shadows sway"
+},
+"B46x": {
+"r": [
+"VEHB"
+],
+"i": "Close view of Vehb riding a camel at dusk, first puzzled then gently smiling, violet sky",
+"m": "he shakes his head with a gentle smile, swaying"
+},
+"B65x": {
+"r": [],
+"i": "Close view of a clay bowl of white milk held by a young woman's hands in long green sleeves, steam in cold dawn air, no face",
+"m": "the milk ripples, steam curls"
+},
+"B70x": {
+"r": [
+"BEKIR"
+],
+"i": "Dream: seven dark hooded silhouettes standing in a circle on the edge of a very high cliff above clouds, seen from below, no faces",
+"m": "clouds rush past, hoods flap in the wind"
+},
+"B71x": {
+"r": [],
+"i": "A lone horseman on a black volcanic plain at dawn, tiny, dust behind his horse, seen from high rocks",
+"m": "the horseman gallops across, dust trails"
+},
+"B74x": {
+"r": [
+"AHMET"
+],
+"i": "Ahmet close view, happily talking and biting a slice of watermelon at a camp, not noticing anything, camels behind",
+"m": "he chews and laughs, waving the slice"
+},
+"B79x": {
+"r": [],
+"i": "Close row of leather sandals and bare feet of townsmen standing firm on a dusty road, tips of bows and swords, palm shadows",
+"m": "feet shift and brace, dust blows over them"
+},
+"C01x": {
+"r": [],
+"i": "View from a cave mouth over a dawn valley with palm groves and a small flat-roofed town far below, children running down the path",
+"m": "children run down the slope, light grows over the palms"
+},
+"C04x": {
+"r": [],
+"i": "A row of bows and swords being lowered to the ground on a dusty road, only hands and sleeves visible, morning light",
+"m": "hands lay the bows down one after another, dust floats"
+},
+"C05x": {
+"r": [],
+"i": "Close view of a rough palm trunk column with sunlight dots sliding over it, mud-brick wall behind, no people",
+"m": "sun dots shimmer and slide over the bark"
+},
+"C18x": {
+"r": [],
+"i": "Small dark pebbles and gold dust under clear shallow water, bright soft light",
+"m": "gold dust drifts away in the current, pebbles gleam"
+},
+"C20x": {
+"r": [],
+"i": "A cloud of dust hanging over a fallen mud wall, a black hair curtain lying in the rubble, low sunlight, no people",
+"m": "dust drifts and thins, the curtain edge moves in the wind"
+},
+"C22x": {
+"r": [],
+"i": "A crowd of townspeople standing silent among mud rubble seen from behind at a distance, late light, doves on a remaining wall",
+"m": "shoulders tremble, doves take off"
+},
+"C24x": {
+"r": [
+"BEKIR"
+],
+"i": "Close view of Bekir standing quietly at the back among dim columns, oil lamp light on the floor, warm attentive eyes",
+"m": "he watches without blinking, light sways on his face"
+},
+"C30x": {
+"r": [
+"AHMET"
+],
+"i": "First-person view on a palm-lined path: Ahmet's face near, eager and pleading, palms shaking behind",
+"m": "he leans in with pleading eyes, eyebrows raised, mouth closed"
+},
+"C31x": {
+"r": [],
+"i": "First-person view: palm crowns spinning against a bright white sky, edges blurred and darkening",
+"m": "the crowns rotate slowly, white light grows"
+},
+"C36x": {
+"r": [
+"BEKIR"
+],
+"i": "Bekir close view on a windy ridge, eyes following something far, holding a waterskin, red-brown mountain behind",
+"m": "wind moves his cloak, he slowly lowers his gaze"
+},
+"C39x": {
+"r": [],
+"i": "Close view of a bowl of soup and a folded damp cloth beside a reed mat, stripes of warm sun moving over a mud floor",
+"m": "steam rises, the stripes of sunlight move slowly"
+},
+"C40x": {
+"r": [],
+"i": "Close view of a small black smooth pebble and a wooden-handled knife lying on an open palm in doorway light",
+"m": "the fingers close gently over the pebble"
 }
 }
