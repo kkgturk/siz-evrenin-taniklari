@@ -3,6 +3,8 @@
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kaç ateş yanıyordu · Siz Evrenin Tanıkları Susarsınız Söze</title>
 <meta name="description" content="Nefesinle bir ateş yak. Şu an sayfada olan bütün okurların ateşleri aynı gecede yanar.">
+<link rel="canonical" href="https://evrenintaniklari.com/ates/">
+<meta property="og:title" content="Kaç ateş yanıyordu"><meta property="og:description" content="Nefesinizle bir ateş yakın; o an sayfada olan okurların ateşleri aynı ovada yanar."><meta property="og:image" content="https://evrenintaniklari.com/v/og/ates.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05070b">
 <link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
@@ -55,11 +57,11 @@ button.ikinci{background:rgba(5,7,11,.5);color:var(--ink);border:1px solid rgba(
   <button id="ufle" class="ikinci" type="button">Basılı tut, üfle</button>
  </div>
 </div>
+<script src="/ortak/kimlik.js"></script>
 <script>
 {
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
-let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
-if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+const sahip=etKimlik();
 
 let isi=.06,ufluyor=false,elle=false,basladi=false,enCok=0,digerleri=[],bugun=0,sonGonder=0,yandiSay=false;
 const cv=$('tuval'),cx=cv.getContext('2d');let W,H,R;
@@ -133,7 +135,7 @@ async function cek(){try{const r=await fetch(API+'/ates?sahip='+encodeURICompone
 cek();setInterval(()=>{if(!basladi||document.hidden)cek()},15000);
 
 $('yak').addEventListener('click',async()=>{sesKur();const ok=await mikrofon();basladi=true;document.body.classList.add('yakildi');$('yak').style.display='none';$('ufle').style.display='inline-block';
- if(!ok)$('ufle').textContent='Mikrofon yok: basılı tut, üfle';try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}gonder()});
+ if(!ok)$('ufle').textContent='Mikrofon yok: basılı tut, üfle';if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});gonder()});
 const ufleB=$('ufle');['pointerdown'].forEach(e=>ufleB.addEventListener(e,ev=>{ev.preventDefault();elle=true}));['pointerup','pointerleave','pointercancel'].forEach(e=>ufleB.addEventListener(e,()=>elle=false));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&basladi){isi=Math.min(isi,.1);gonder()}});
 }

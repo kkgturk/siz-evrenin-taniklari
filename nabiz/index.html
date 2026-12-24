@@ -3,6 +3,8 @@
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kervanın nabzı · Siz Evrenin Tanıkları Susarsınız Söze</title>
 <meta name="description" content="Parmağını kameraya koy: kalbinin vuruşu, okurların ortak ritmine, kervanın çanına katılsın.">
+<link rel="canonical" href="https://evrenintaniklari.com/nabiz/">
+<meta property="og:title" content="Kervanın nabzı"><meta property="og:description" content="Kalbinizin vuruşu okurların ortak ritmine, kervanın çanına katılsın."><meta property="og:image" content="https://evrenintaniklari.com/v/og/nabiz.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0805">
 <link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
@@ -44,7 +46,7 @@ button.ikinci{background:none;color:var(--ink);border:1px solid rgba(242,232,214
 <p>Kitabın 108. sayfasında bir el göğse gider ve kalbin üstünde bir vuruş durur. Kimse ne dendiğini duymaz.</p>
 <p>Senin kalbin şimdi ne kadar hızlı? Parmağını telefonun arka kamerasına, ışığın da üstüne gelecek biçimde hafifçe koy. Vuruşların, bu saat yürüyen bütün okurlarınkiyle birleşip kervanın çanını çalacak.</p>
 <div class="dugmeler"><button id="basla" type="button">Parmağımı koydum</button><button id="elle" class="ikinci" type="button">Bileğimden sayacağım</button></div>
-<p class="kucuk" style="margin-top:12px">Görüntü telefonundan çıkmaz; yalnız dakikadaki vuruş sayın ortak ritme gider. Bu bir sağlık ölçümü değildir.</p>
+<p class="kucuk" style="margin-top:12px">Görüntü telefonundan çıkmaz; yalnız dakikadaki vuruş sayın ortak ritme gider. Bu bir sağlık ölçümü değildir. <a href="/gizlilik/" style="color:inherit">Aydınlatma metni</a></p>
 </div></section>
 
 <section class="ekran" id="olc"><video id="vid" playsinline muted></video>
@@ -65,12 +67,12 @@ button.ikinci{background:none;color:var(--ink);border:1px solid rgba(242,232,214
 <div class="dugmeler"><button id="dinle" type="button">Çanı dinle</button><button id="paylas" class="ikinci" type="button">Kartını al</button><button id="tekrar" class="ikinci" type="button">Yeniden ölç</button></div>
 </div></section>
 
+<script src="/ortak/kimlik.js"></script>
 <script>
 {
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
 const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
-let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
-if(!sahip)sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const sahip=etKimlik();
 let akis=null,ornek=[],olcuyor=false,benim=0,kervan=null,ses=null;
 
 // --- kamera ile ölçüm (parmak ucundaki kan akışının ışığı değiştirmesi)

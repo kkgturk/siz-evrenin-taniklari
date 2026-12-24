@@ -3,6 +3,8 @@
 <script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gece nöbeti · Siz Evrenin Tanıkları Susarsınız Söze</title>
 <meta name="description" content="Kervanın kandili gece boyunca okurdan okura geçer. Saatini tut, kandili sönmeden sıradakine bırak.">
+<link rel="canonical" href="https://evrenintaniklari.com/nobet/">
+<meta property="og:title" content="Gece nöbeti"><meta property="og:description" content="Kervanın kandilini bir okurdan alın, sıradakine bir kelimeyle bırakın."><meta property="og:image" content="https://evrenintaniklari.com/v/og/nobet.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070605">
 <link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
@@ -63,25 +65,26 @@ input,select{font:inherit;font-size:19px;padding:11px 14px;border-radius:12px;ba
 <div class="dugmeler"><button id="gonder" type="button">Bırak</button><button id="atla" class="ikinci" type="button">Kelimesiz bırak</button></div></div>
 </div></section>
 
+<script src="/ortak/kimlik.js"></script>
 <script>
 {
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
 const SURE=(+Q.get('sure')||180)*1000;
 const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
-let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
-if(!sahip)sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const sahip=etKimlik();
 const BOLGE=['Söylemeyeyim','İstanbul','Ankara','İzmir','Bursa','Konya','Adana','Antalya','Kayseri','Gaziantep','Diyarbakır','Erzurum','Trabzon','Samsun','Van','Eskişehir','Balkanlar','Kafkasya','Orta Asya','Avrupa','Amerika','Arap yarımadası','Başka bir yer'];
 $('bolge').innerHTML=BOLGE.map((b,i)=>`<option value="${i?b:''}">${b}</option>`).join('');
 // Kervan saati: Medine saati (UTC+3). Gece öğlen 12'de başlar, ertesi öğlen biter.
 const kervanSaat=()=>new Date(Date.now()+3*3600e3).getUTCHours();
 const sira=h=>(h-12+24)%24; // halkada 12:00 başta
-let D=null,tutulan=0,bas=0,kilit=null,sayildi=false;
+let halkaDonuyor=false,D=null,tutulan=0,bas=0,kilit=null,sayildi=false;
 async function yukle(){try{const r=await fetch(API+'/nobet');if(r.ok)D=await r.json()}catch(e){}
- if(!D)D={saatler:{},onceki:null};ciz();
+ if(!D)D={saatler:{},onceki:null};cizBasla();
  const tut=Object.keys(D.saatler).length,h=kervanSaat();
  $('halkanot').textContent=(tut?`Bu gece kandil ${tut} saat elden ele geçti. `:'Bu gece kandili henüz kimse tutmadı. ')+`Kervan saatiyle şimdi ${String(h).padStart(2,'0')}:00 nöbeti.`+(D.saatler[h]?'':' Bu saat boş.')}
 const hc=$('halka'),hx=hc.getContext('2d');
-function ciz(){if(!$('giris').classList.contains('acik'))return;requestAnimationFrame(ciz);
+function cizBasla(){if(!halkaDonuyor){halkaDonuyor=true;ciz()}}
+function ciz(){if(!$('giris').classList.contains('acik')){halkaDonuyor=false;return}requestAnimationFrame(ciz);
  const W=hc.clientWidth,r=Math.min(2,devicePixelRatio||1);if(hc.width!==W*r){hc.width=W*r;hc.height=W*r}hx.setTransform(r,0,0,r,0,0);hx.clearRect(0,0,W,W);
  const c=W/2,R=c*.8,now=kervanSaat(),t=performance.now()/1000;
  for(let h=0;h<24;h++){const s=sira(h),a=-Math.PI/2+(s+.5)/24*Math.PI*2,x=c+Math.cos(a)*R,y=c+Math.sin(a)*R,var_=D&&D.saatler[h];
@@ -101,14 +104,14 @@ function adim(){if(!$('nobet').classList.contains('acik'))return;const g=perform
  const s=Math.floor(g/1000);$('sayac').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
  if(g>=SURE&&!sayildi){sayildi=true;bitti()}setTimeout(adim,250)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('nobet').classList.contains('acik')&&!sayildi){$('nnot').textContent='Sayfadan ayrıldın; kandil titredi. Geri döndüğünde nöbetin baştan başlar.';bas=performance.now()}
- else if(!document.hidden&&kilit===null&&$('nobet').classList.contains('acik'))navigator.wakeLock?.request('screen').then(k=>kilit=k).catch(()=>{})});
+ else if(!document.hidden&&(!kilit||kilit.released)&&$('nobet').classList.contains('acik'))navigator.wakeLock?.request('screen').then(k=>kilit=k).catch(()=>{})});
 $('birak').addEventListener('click',()=>{if(kilit){kilit.release();kilit=null}goster('giris');yukle()});
 function bitti(){try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}if(kilit){kilit.release();kilit=null}
  const h=kervanSaat();$('sonmetin').textContent=`Kervan saatiyle ${String(h).padStart(2,'0')}:00 nöbeti senin. Kandil sönmedi.`;goster('son');setTimeout(()=>$('kelime').focus(),300)}
 async function gonderKelime(k){$('knot').textContent='';
  try{const r=await fetch(API+'/nobet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,saat:kervanSaat(),kelime:k,bolge:$('bolge').value})});
   const j=await r.json().catch(()=>({}));if(!r.ok){$('knot').textContent=j.hata||'Bırakılamadı, bir daha dene.';return}D=j}catch(e){$('knot').textContent='Sunucuya ulaşılamadı.';return}
- goster('giris');ciz();yukle()}
+ goster('giris');yukle()}
 $('gonder').addEventListener('click',()=>{const k=$('kelime').value.trim();if(!/^[\p{L}’'-]{2,20}$/u.test(k)){$('knot').textContent='Yalnız tek bir kelime: harflerden oluşsun, 2 ile 20 harf.';return}gonderKelime(k)});
 $('atla').addEventListener('click',()=>gonderKelime(''));
 
