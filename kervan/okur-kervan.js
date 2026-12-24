@@ -376,8 +376,8 @@ $('epaylas').onclick = async () => {
 
 // ------------------------------------------------ SİL
 $('sil').onclick = async () => {
-  if (!confirm('Bu cihazdan kervana, mektuplara ve duvara gönderdiğiniz her şey silinecek. Emin misiniz?')) return;
-  try { await api('/sil', { sahip: ben.id }); const yid = localStorage.getItem('et-yuru-id'); if (yid) { await api('/sil', { sahip: yid }); localStorage.removeItem('et-yuru-id') } localStorage.removeItem('et-yolcu'); localStorage.removeItem('et-gordun'); durum($('sdurum'), 'Verileriniz silindi.', 'i'); setTimeout(() => location.reload(), 1200); }
+  if (!confirm('Bu cihazdan kervana, mektuplara, duvara ve ortak deneyimlere (adım, ateş, nabız, nöbet, Târık) gönderdiğiniz her şey silinecek. Emin misiniz?')) return;
+  try { await api('/sil', { sahip: ben.id }); const yid = localStorage.getItem('et-yuru-id'); if (yid) { await api('/sil', { sahip: yid }); localStorage.removeItem('et-yuru-id') } const eid = localStorage.getItem('et-eski-id'); if (eid) { await api('/sil', { sahip: eid }); localStorage.removeItem('et-eski-id') } localStorage.removeItem('et-yolcu'); localStorage.removeItem('et-gordun'); durum($('sdurum'), 'Verileriniz silindi.', 'i'); setTimeout(() => location.reload(), 1200); }
   catch (e) { durum($('sdurum'), e.message, 'h'); }
 };
 })();
