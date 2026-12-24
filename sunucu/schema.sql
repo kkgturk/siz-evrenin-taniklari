@@ -58,3 +58,5 @@ CREATE TABLE IF NOT EXISTS nabiz(sahip TEXT PRIMARY KEY, zaman INTEGER, bpm INTE
 CREATE TABLE IF NOT EXISTS nobet(sahip TEXT, gece TEXT, saat INTEGER, kelime TEXT, bolge TEXT, zaman INTEGER, PRIMARY KEY(sahip,gece,saat));
 CREATE TABLE IF NOT EXISTS ates(sahip TEXT PRIMARY KEY, isi REAL, zaman INTEGER, gun TEXT);
 CREATE INDEX IF NOT EXISTS ates_zaman ON ates(zaman);
+CREATE TABLE IF NOT EXISTS hida(sahip TEXT, gun TEXT, ezgi TEXT, zaman INTEGER, PRIMARY KEY(sahip,gun));
+CREATE INDEX IF NOT EXISTS hida_zaman ON hida(zaman);

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kervanın hidâsı · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Evden bildiğin bir ezgiyi mırıldan; okurların mırıldanışları kervanın gece ezgisinde birleşsin.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eee6d6;--soft:#a39a8a;--ay:#e9c98b;--sen:#ffd37a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#04060c;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative;overflow:hidden}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:url(img/kervan.webp) 50% 70%/cover no-repeat}
+.yuru{animation:yuru 60s linear infinite alternate}
+@keyframes yuru{from{background-position:38% 70%}to{background-position:62% 70%}}
+.koyu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.55),rgba(4,6,12,.2) 40%,rgba(4,6,12,.92) 78%)}
+canvas.tuval{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ic{position:relative;z-index:2;margin-top:auto;padding:64px 20px calc(26px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+.ust{position:relative;z-index:2;padding:calc(48px + env(safe-area-inset-top)) 20px 0;max-width:560px;width:100%;align-self:center;text-align:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,9vw,50px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--ay);font-style:italic;font-size:17px;line-height:1.45}
+button{background:var(--ay);color:#17120a;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:rgba(4,6,12,.5);color:var(--ink);border:1px solid rgba(238,230,214,.35)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+#sure{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:1;margin:6px 0;color:var(--sen)}
+#kayitNot,#cizNot{min-height:1.4em}
+#ciz{touch-action:none;pointer-events:auto}
+.kart{background:rgba(6,8,14,.8);border:1px solid rgba(233,201,139,.25);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--ay);margin:0 0 6px}
+#onizle{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto koyu"></div>
+<div class="ic">
+<h1>Kervanın hidâsı</h1>
+<p>Kitabın 124. sayfasında Şam’dan çıkan kervan sessizce yürür. Sonra deveciler ezgiye başlar. Bekir bu deve ezgilerinde annesinin onu uyuturken mırıldandığı sesi, babasının örsteki çekicini duyar:</p>
+<blockquote>“Hidâ demek böyle bir şeydi.”</blockquote>
+<p>Senin evinden kalan bir ezgi var mı? Bir ninni, bir türkü, mutfakta mırıldanılan bir hava. Sözsüz, on saniye mırıldan. Sesin kaydedilmez; yalnız ezginin inişi çıkışı alınır ve bu gece okurların mırıldanışlarıyla aynı hidâda yürür.</p>
+<div class="dugmeler" style="justify-content:flex-start"><button id="basla" type="button">Mırıldanmaya başla</button><button id="cizBtn" class="ikinci" type="button">Parmağımla çizeyim</button></div>
+<p class="kucuk" id="bugun" style="margin-top:12px"></p>
+</div></section>
+
+<section class="ekran" id="kayit"><div class="foto koyu"></div><canvas class="tuval" id="kc"></canvas>
+<div class="ust"><p class="kucuk">Gözlerini kapatıp mırıldanabilirsin.</p><div id="sure">10</div><p id="kayitNot"></p></div>
+<div class="ic"><div class="dugmeler"><button id="bitir" class="ikinci" type="button">Yeter, kervana kat</button></div></div>
+</section>
+
+<section class="ekran" id="cizim"><div class="foto koyu"></div><canvas class="tuval" id="ciz"></canvas>
+<div class="ust"><p>Ezgini soldan sağa çiz: yükselen ses yukarı, alçalan aşağı.</p><p class="kucuk" id="cizNot"></p></div>
+<div class="ic"><div class="dugmeler"><button id="cizSil" class="ikinci" type="button">Sil</button><button id="cizTamam" type="button">Kervana kat</button></div></div>
+</section>
+
+<section class="ekran" id="hida"><div class="foto koyu yuru"></div><canvas class="tuval" id="hc"></canvas>
+<div class="ust"><h1 style="font-size:32px">Bu gecenin hidâsı</h1><p class="kucuk" id="kac"></p></div>
+<div class="ic">
+<div class="dugmeler"><button id="dinle" type="button">Kervanı dinle</button><button id="kartBtn" class="ikinci" type="button">Kartımı al</button></div>
+<div class="kart" id="kartKutu" hidden style="margin-top:12px"><h2>MIRILDANIŞIN</h2><img id="onizle" alt="Ezgimin kervandaki izi">
+<div class="dugmeler" style="justify-content:flex-start"><button id="paylas" type="button">Paylaş</button><button id="indir" class="ikinci" type="button">İndir</button></div></div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+let AC=null,benim=null,digerleri=[],bugun=0;
+const acKur=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();return AC};
+fetch(API+'/hida?sahip='+encodeURIComponent(sahip)).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;digerleri=d.ezgiler||[];bugun=d.bugun||0;
+ if(bugun)$('bugun').textContent=`Bu gece ${bugun} okur hidâya mırıldanışını kattı.`}).catch(()=>{});
+
+const tuval=c=>{const r=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return[x,W,H]};
+
+// ---- perde: otokorelasyon (ses kaydedilmez, yalnız frekans okunur)
+function perde(buf,sr){let rms=0;for(const v of buf)rms+=v*v;rms=Math.sqrt(rms/buf.length);if(rms<.012)return null;
+ const n=buf.length,min=Math.floor(sr/900),max=Math.floor(sr/75);let en=-1,ek=0;const c0=buf.reduce((a,v)=>a+v*v,0);
+ for(let k=min;k<=max;k++){let s=0;for(let i=0;i<n-k;i++)s+=buf[i]*buf[i+k];s/=c0;if(s>en){en=s;ek=k}}
+ if(en<.55)return null;return sr/ek}
+const midi=f=>69+12*Math.log2(f/440);
+
+// ---- izden ezgiye: yuvarla, birleştir, kısa sesleri at
+function ezgiYap(iz,adim){const v=iz.filter(x=>x!=null);if(v.length<6)return null;const s=[...v].sort((a,b)=>a-b),orta=s[s.length>>1];
+ const notalar=[];let son=null,d=0;
+ const bit=()=>{if(son!=null&&d>=90)notalar.push([son,d]);else if(son!=null&&notalar.length)notalar[notalar.length-1][1]+=d};
+ for(const x of iz){const n=x==null?null:Math.max(-24,Math.min(24,Math.round(x-orta)));
+  if(n===son)d+=adim;else{bit();son=n;d=adim}}bit();
+ const e=notalar.filter(n=>n[0]!=null).slice(0,40).map(([a,b])=>[a,Math.min(2500,Math.round(b))]);return e.length>=3?e:null}
+
+// ---- mırıldanma kaydı (yalnız perde izi)
+let iz=[],kayitT=null;
+$('basla').addEventListener('click',async()=>{acKur();let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){cizimAc('Mikrofon açılamadı. Ezgini parmağınla çiz.');return}
+ const src=AC.createMediaStreamSource(st),an=AC.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(2048);
+ iz=[];goster('kayit');const [x,W,H]=tuval($('kc'));const t0=performance.now();
+ const dur=()=>{clearInterval(kayitT);st.getTracks().forEach(t=>t.stop());const e=ezgiYap(iz,60);
+  if(!e){cizimAc('Sesini seçemedim. Ezgini parmağınla çizebilirsin.');return}kat(e)};
+ $('bitir').onclick=dur;
+ kayitT=setInterval(()=>{an.getFloatTimeDomainData(buf);const f=perde(buf,AC.sampleRate);iz.push(f?midi(f):null);
+  const k=(performance.now()-t0)/1000;$('sure').textContent=Math.max(0,Math.ceil(10-k));
+  $('kayitNot').textContent=f?'Duyuyorum…':'Mırıldan…';
+  x.clearRect(0,0,W,H);x.strokeStyle='#ffd37a';x.lineWidth=3;x.lineCap='round';x.shadowColor='#ffb84a';x.shadowBlur=12;x.beginPath();let o=false;
+  const v=iz.filter(a=>a!=null),mn=Math.min(...v,60)-3,mx=Math.max(...v,60)+3;
+  iz.forEach((a,i)=>{if(a==null){o=false;return}const px=W*.06+W*.88*i/(10000/60),py=H*.62-(a-mn)/(mx-mn)*H*.35;o?x.lineTo(px,py):x.moveTo(px,py);o=true});x.stroke();
+  if(k>=10)dur()},60)});
+
+// ---- parmakla çizim
+let cizim=[];
+function cizimAc(not){goster('cizim');$('cizNot').textContent=not||'';cizim=[];cizCiz()}
+$('cizBtn').addEventListener('click',()=>{acKur();cizimAc('')});
+const cc=$('ciz');
+function cizCiz(){const [x,W,H]=tuval(cc);x.strokeStyle='rgba(255,211,122,.9)';x.lineWidth=3;x.shadowColor='#ffb84a';x.shadowBlur=10;x.beginPath();cizim.forEach((p,i)=>i?x.lineTo(p[0]*W,p[1]*H):x.moveTo(p[0]*W,p[1]*H));x.stroke()}
+cc.addEventListener('pointerdown',e=>{cizim=[];cc.setPointerCapture(e.pointerId);ekle(e)});
+cc.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')ekle(e)});
+function ekle(e){const r=cc.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];if(!cizim.length||p[0]>cizim[cizim.length-1][0])cizim.push(p);cizCiz()}
+$('cizSil').addEventListener('click',()=>{cizim=[];cizCiz()});
+$('cizTamam').addEventListener('click',()=>{if(cizim.length<5){$('cizNot').textContent='Biraz daha uzun bir çizgi çiz.';return}
+ const a=cizim[0][0],b=cizim[cizim.length-1][0],izz=[];for(let i=0;i<=80;i++){const t=a+(b-a)*i/80;let j=cizim.findIndex(p=>p[0]>=t);if(j<0)j=cizim.length-1;izz.push(60+(.5-cizim[j][1])*30)}
+ const e=ezgiYap(izz,110);if(!e){$('cizNot').textContent='Çizgide biraz iniş çıkış olsun.';return}kat(e)});
+
+// ---- kervana kat
+async function kat(e){benim=e;goster('hida');try{const r=await fetch(API+'/hida',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,ezgi:e})});if(r.ok){const d=await r.json();digerleri=d.ezgiler||[];bugun=d.bugun||bugun}}catch(e){}
+ $('kac').textContent=digerleri.length?`Senin mırıldanışın ve ${digerleri.length} okurunki aynı ezgide yürüyor.`:'Bu gece hidâyı sen başlattın. Sonraki okurlar senin mırıldanışına eşlik edecek.';
+ hidaCiz()}
+
+// ---- ses: deveci sesi gibi sıcak bir ses, deve adımı, örs
+const DIZI=[0,1,3,5,7,8,10];   // Re üzerine hüzzam/uşşak kokulu yedi ses
+const yakala=s=>{const o=Math.floor(s/12),r=((s%12)+12)%12;let en=DIZI[0];for(const d of DIZI)if(Math.abs(d-r)<Math.abs(en-r))en=d;return o*12+en};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function ses(m,t,d,kazanc,pan){const o=AC.createOscillator(),o2=AC.createOscillator();o.type='sawtooth';o2.type='triangle';o.frequency.value=o2.frequency.value=hz(m);o2.detune.value=7;
+ const vib=AC.createOscillator(),vg=AC.createGain();vib.frequency.value=5.2;vg.gain.value=hz(m)*.012;vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+ const f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),lp=AC.createBiquadFilter();f1.type=f2.type='bandpass';f1.frequency.value=650;f2.frequency.value=1100;f1.Q.value=4;f2.Q.value=6;lp.type='lowpass';lp.frequency.value=2400;
+ const g=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();if(p.pan)p.pan.value=pan;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kazanc,t+.08);g.gain.setValueAtTime(kazanc,t+Math.max(.1,d-.1));g.gain.linearRampToValueAtTime(0,t+d+.05);
+ const m1=AC.createGain();m1.gain.value=.5;[o,o2].forEach(s=>{s.connect(f1);s.connect(f2);s.connect(m1)});const lpIn=AC.createGain();f1.connect(lpIn);f2.connect(lpIn);m1.connect(lp);lpIn.connect(lp);lp.connect(g).connect(p).connect(AC.destination);
+ [o,o2,vib].forEach(s=>{s.start(t);s.stop(t+d+.1)})}
+function adim(t,g){const n=AC.sampleRate*.25|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);
+ const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=260;const k=AC.createGain();k.gain.value=g;s.connect(f).connect(k).connect(AC.destination);s.start(t)}
+function ors(t){[[1,.18],[2.76,.08],[5.4,.05],[8.9,.03]].forEach(([r,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880*r;g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0005,t+1.4);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
+
+let calan=false,basT=0,SURE=40;
+const sesler=()=>[{e:benim,ben:true},...digerleri.slice(0,9).map(e=>({e}))];
+$('dinle').addEventListener('click',()=>{if(calan)return;acKur();calan=true;$('dinle').textContent='Kervan yürüyor…';const t0=AC.currentTime+.2;basT=t0;
+ sesler().forEach((v,i)=>{if(!v.e)return;const kok=[50,57,62,45,55][i%5],pan=v.ben?0:(i%2?-1:1)*(.25+.1*(i%4)),gir=v.ben?0:2.4*i;let t=t0+gir;
+  while(t<t0+SURE){for(const [s,d] of v.e){if(t>=t0+SURE)break;const dd=d/1000;ses(kok+yakala(s),t,dd,v.ben?.11:.05,pan);t+=dd}t+=.6}});
+ for(let t=t0,i=0;t<t0+SURE;t+=.9,i++){adim(t,i%2?.35:.5);if(i%4===0)ors(t+.45)}
+ setTimeout(()=>{calan=false;$('dinle').textContent='Bir daha dinle'},SURE*1000+400)});
+
+// ---- görsel: her mırıldanış gökte bir ışık çizgisi; senin çizgin en parlak
+function hidaCiz(){const c=$('hc');function kare(){if(!$('hida').classList.contains('acik'))return;requestAnimationFrame(kare);const [x,W,H]=tuval(c);
+ const ilerle=calan&&AC?((AC.currentTime-basT)/SURE):(performance.now()/40000)%1;
+ sesler().forEach((v,i)=>{if(!v.e)return;const top=v.e.reduce((a,n)=>a+n[1],0);let t=0;const y0=H*(.2+.055*i),uz=W*1.6;
+  x.lineWidth=v.ben?3:1.5;x.strokeStyle=v.ben?'rgba(255,211,122,.95)':`rgba(220,230,255,${.25+.04*(9-i)})`;x.shadowColor=v.ben?'#ffb84a':'#8fb0ff';x.shadowBlur=v.ben?14:6;
+  x.beginPath();const kay=-ilerle*uz*.6+W*.05;v.e.forEach(([s,d],j)=>{const a=kay+t/top*uz,b=kay+(t+d)/top*uz,y=y0-s*H*.008;j?x.lineTo(a,y):x.moveTo(a,y);x.lineTo(b,y);t+=d});x.stroke()});x.shadowBlur=0}
+ kare()}
+
+// ---- kart
+let kartBlob=null;
+$('kartBtn').addEventListener('click',async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');const im=new Image();im.src='img/kervan.webp';await im.decode();
+ const s=Math.max(1080/im.width,1350/im.height);x.drawImage(im,(1080-im.width*s)/2,(1350-im.height*s)*.75,im.width*s,im.height*s);
+ const top=benim.reduce((a,n)=>a+n[1],0);let t=0;x.strokeStyle='#ffd37a';x.lineWidth=6;x.shadowColor='#ffb84a';x.shadowBlur=24;x.lineCap='round';x.beginPath();
+ benim.forEach(([st,d],j)=>{const a=90+t/top*900,b=90+(t+d)/top*900,y=430-st*14;j?x.lineTo(a,y):x.moveTo(a,y);x.lineTo(b,y);t+=d});x.stroke();x.shadowBlur=0;
+ const g=x.createLinearGradient(0,880,0,1350);g.addColorStop(0,'rgba(4,6,12,0)');g.addColorStop(.4,'rgba(4,6,12,.9)');x.fillStyle=g;x.fillRect(0,860,1080,490);
+ await document.fonts.load('600 76px "Cormorant Garamond"');x.fillStyle='#eee6d6';x.font='600 76px "Cormorant Garamond", serif';x.fillText('Evden kalan ezgim',80,1130);
+ x.font='italic 40px "EB Garamond", serif';x.fillText('bu gece kervanın hidâsına karıştı.',80,1190);
+ x.fillStyle='#a39a8a';x.font='26px "EB Garamond", serif';x.fillText('Siz Evrenin Tanıkları Susarsınız Söze · evrenintaniklari.com',80,1290);
+ kartBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));$('onizle').src=URL.createObjectURL(kartBlob);$('kartKutu').hidden=false});
+$('paylas').addEventListener('click',async()=>{const f=new File([kartBlob],'hida.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:'Evden kalan ezgim kervanın hidâsına karıştı.'})}catch(e){}});
+$('indir').addEventListener('click',()=>{const a=document.createElement('a');a.href=$('onizle').src;a.download='hida.jpg';a.click()});
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>

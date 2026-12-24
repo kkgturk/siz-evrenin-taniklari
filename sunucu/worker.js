@@ -491,6 +491,30 @@ async function atesPost(env, req, b) {
   return J(env, req, await atesOzet(env, b.sahip));
 }
 
+// ---------------- Kervanın hidâsı (s.124) ----------------
+async function hidaOzet(env, sahip) {
+  const r = await env.DB.prepare('SELECT sahip, ezgi FROM hida WHERE zaman > ? ORDER BY zaman DESC LIMIT 16').bind(Date.now() - 7 * 864e5).all();
+  const b = await env.DB.prepare('SELECT COUNT(*) n FROM hida WHERE gun=?').bind(GUN()).first();
+  const ezgiler = (r.results || []).filter(x => x.sahip !== sahip).slice(0, 15).map(x => JSON.parse(x.ezgi));
+  return { ezgiler, bugun: b ? b.n : 0 };
+}
+async function hidaGet(env, req, u) { return J(env, req, await hidaOzet(env, u.searchParams.get('sahip') || '')); }
+async function hidaPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'hida', 20)) return hata(env, req, 'Bugünlük yeter.', 429);
+  const e = Array.isArray(b.ezgi) ? b.ezgi : [];
+  if (e.length < 3 || e.length > 40) return hata(env, req, 'Ezgi çok kısa ya da çok uzun.');
+  const ezgi = [];
+  for (const n of e) {
+    if (!Array.isArray(n) || n.length !== 2) return hata(env, req, 'ezgi');
+    const st = Math.round(+n[0]), d = Math.round(+n[1]);
+    if (!(st >= -24 && st <= 24 && d >= 60 && d <= 2500)) return hata(env, req, 'ezgi');
+    ezgi.push([st, d]);
+  }
+  await env.DB.prepare('INSERT INTO hida(sahip,gun,ezgi,zaman) VALUES(?,?,?,?) ON CONFLICT(sahip,gun) DO UPDATE SET ezgi=excluded.ezgi, zaman=excluded.zaman').bind(b.sahip, GUN(), JSON.stringify(ezgi), Date.now()).run();
+  return J(env, req, await hidaOzet(env, b.sahip));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -502,7 +526,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM hida WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -568,6 +593,7 @@ export default {
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
         if (p === '/ates') return atesGet(env, req, u);
+        if (p === '/hida') return hidaGet(env, req, u);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -588,6 +614,7 @@ export default {
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/ates') return atesPost(env, req, b);
+        if (p === '/hida') return hidaPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);
