@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kapıdaki gölge · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Karanlık bir çadırda, kapıda bir gölge. Kulaklığını tak, kıpırdama, sonra kapıyı usulca arala.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e9e3d6;--soft:#9b9384;--ay:#b9cbe6}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px;transition:opacity 2s}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative;overflow:hidden}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:center/cover no-repeat}
+.koyu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 30%,rgba(0,0,0,.94) 72%)}
+.ic{position:relative;z-index:2;margin-top:auto;padding:64px 20px calc(26px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,9vw,50px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--ay);font-style:italic;font-size:17px;line-height:1.45}
+button{background:var(--ay);color:#0b0f16;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:rgba(0,0,0,.4);color:var(--ink);border:1px solid rgba(233,227,214,.3)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#bek .foto{transition:filter 1.2s linear}
+#bekNot{font-size:20px;text-align:center;min-height:1.5em;transition:opacity 1s}
+#bekAlt{text-align:center}
+#arala{display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#deveF{opacity:0}
+textarea{font:inherit;font-size:18px;width:100%;min-height:84px;padding:11px 14px;border-radius:12px;background:#0a0a0a;color:var(--ink);border:1px solid rgba(233,227,214,.25);resize:vertical}
+#hata{color:#e59a8a;min-height:1.3em;font-size:15px}
+.duvar{display:grid;gap:8px;margin:10px 0 14px}
+.duvar div{background:rgba(185,203,230,.07);border-left:2px solid rgba(185,203,230,.4);padding:8px 12px;font-style:italic;font-size:17px;line-height:1.4}
+.kart{background:rgba(8,10,14,.85);border:1px solid rgba(185,203,230,.22);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.kart h2{font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--ay);margin:0 0 6px}
+#onizle{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+.karanlik header{opacity:0}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto koyu" style="background-image:url(img/golge.webp);filter:brightness(.7)"></div>
+<div class="ic">
+<h1>Kapıdaki gölge</h1>
+<p>Kitabın 40. sayfasında Tarık çadırda gözlerini açar; kapıyı büyük bir gölge karartmıştır. O bölgede aslanlar olduğunu bilir. Arkadaşlarını sessizce uyandırır:</p>
+<blockquote>“Doğruldular, çıt çıkarmadan baktılar. Gölge hareketsiz bir şekilde duruyordu.”</blockquote>
+<p>Şimdi çadırda sen varsın. Kulaklığını tak, odanın ışığını kıs, telefonu iki elinle tut. Bir dakika boyunca kıpırdama.</p>
+<div class="dugmeler"><button id="gir" type="button">Çadıra gir</button></div>
+<p class="kucuk" style="margin-top:12px" id="gOzet"></p>
+</div></section>
+
+<section class="ekran" id="bek"><div class="foto" id="golgeF" style="background-image:url(img/golge.webp);filter:brightness(.04)"></div><div class="foto" id="deveF" style="background-image:url(img/deve.webp)"></div>
+<div class="ic">
+<p id="bekNot">Kıpırdama.</p>
+<div id="bekAlt"><button id="arala" type="button">Basılı tut: kapıyı usulca arala</button></div>
+</div></section>
+
+<section class="ekran" id="son"><div class="foto koyu" style="background-image:url(img/deve.webp)"></div>
+<div class="ic">
+<blockquote>“Devesi arkalarından takip etmiş, çadırın önüne kadar kendi kendine gelmişti.”</blockquote>
+<p id="sonOzet"></p>
+<div class="kart"><h2>SENİN KAPINDAKİ GÖLGE</h2>
+<p class="kucuk">Korkuyla beklediğin, sonra sana dönen bir şey oldu mu? Kapıdaki gölgenin aslında ne olduğunu bir cümleyle yaz. Ad, adres yazma; cümlen okurların duvarında adsız durur.</p>
+<textarea id="cumle" maxlength="140" placeholder="Gece kapıyı çalan, sabaha karşı dönen babammış."></textarea>
+<div id="hata"></div>
+<div class="dugmeler"><button id="yaz" type="button">Duvara bırak</button><button id="atla" class="ikinci" type="button">Yazmadan geç</button></div>
+</div>
+<div id="duvarKutu" hidden><h2 style="font-family:Cinzel,serif;font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--ay)">OKURLARIN KAPISINDAKİ GÖLGELER</h2><div class="duvar" id="duvar"></div>
+<img id="onizle" alt="Kapıdaki gölge kartı" hidden>
+<div class="dugmeler"><button id="kartBtn" type="button">Kartımı al</button></div></div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+let ozet=null,kipir=0,SURE=+(Q.get('sure')||55);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch(API+'/golge').then(r=>r.ok?r.json():null).then(d=>{ozet=d;if(d&&d.n)$('gOzet').textContent=`${d.n} okur bu çadırda bekledi.`+(d.sakin!=null?` Yüzde ${d.sakin}’i hiç kıpırdamadı.`:'')}).catch(()=>{});
+
+// ---- ses: rüzgâr, kumda ağır adımlar (başın etrafında dolaşır), soluk, devenin homurtusu
+let AC,ana,ruzgarG;
+function gurultu(sn){const n=AC.sampleRate*sn|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+function sesKur(){AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();ana=AC.createGain();ana.gain.value=1;ana.connect(AC.destination);
+ AC.listener.positionX?(AC.listener.positionX.value=0,AC.listener.positionZ.value=0):AC.listener.setPosition(0,0,0);
+ const r=AC.createBufferSource();r.buffer=gurultu(4);r.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.5;ruzgarG=AC.createGain();ruzgarG.gain.value=.05;
+ const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.13;lg.gain.value=.035;l.connect(lg).connect(ruzgarG.gain);l.start();r.connect(f).connect(ruzgarG).connect(ana);r.start()}
+function panner(){const p=AC.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=1;p.rolloffFactor=1.2;p.connect(ana);return p}
+const kon=(p,x,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=0;p.positionZ.value=z}else p.setPosition(x,0,z)};
+function adim(p,g){const t=AC.currentTime;[0,.16].forEach((o,i)=>{const s=AC.createBufferSource();s.buffer=gurultu(.22);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=700+Math.random()*500;f.Q.value=.9;
+ const k=AC.createGain();k.gain.setValueAtTime(0,t+o);k.gain.linearRampToValueAtTime(g*(i?.6:1),t+o+.02);k.gain.exponentialRampToValueAtTime(.001,t+o+.2);s.connect(f).connect(k).connect(p);s.start(t+o)})}
+function soluk(p,g){const t=AC.currentTime,s=AC.createBufferSource();s.buffer=gurultu(2.4);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=380;
+ const k=AC.createGain();k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(g,t+.9);k.gain.linearRampToValueAtTime(g*.3,t+1.3);k.gain.linearRampToValueAtTime(g*.8,t+1.6);k.gain.linearRampToValueAtTime(0,t+2.3);s.connect(f).connect(k).connect(p);s.start(t)}
+function homurtu(){const t=AC.currentTime,o=AC.createOscillator(),n=AC.createBufferSource();o.type='sawtooth';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(52,t+1.4);
+ const am=AC.createOscillator(),ag=AC.createGain();am.frequency.value=23;ag.gain.value=.5;am.connect(ag);
+ const k=AC.createGain();k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(.35,t+.15);k.gain.linearRampToValueAtTime(0,t+1.6);ag.connect(k.gain);
+ const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=1.4;n.buffer=gurultu(1.6);const nk=AC.createGain();nk.gain.value=.12;
+ o.connect(f);n.connect(nk).connect(f);f.connect(k).connect(ana);[o,am,n].forEach(s=>{s.start(t);s.stop(t+1.7)})}
+function hisirti(g){const t=AC.currentTime,s=AC.createBufferSource();s.buffer=gurultu(.5);const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=2200;const k=AC.createGain();k.gain.setValueAtTime(g,t);k.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(f).connect(k).connect(ana);s.start(t)}
+
+// ---- bekleyiş
+let bas=0,durdu=0,adimT=0,solukT=0,P=null,bitti=false,sonK=0;
+function hareket(e){const r=e.rotationRate;let m=0;if(r)m=Math.hypot(r.alpha||0,r.beta||0,r.gamma||0);const a=e.acceleration;if(a&&a.x!=null)m=Math.max(m,Math.hypot(a.x,a.y,a.z)*18);
+ const t=performance.now();if(m>40&&!bitti&&t-sonK>2500){sonK=t;kipir++;durdu=t+4000;$('bekNot').textContent='Gölge durdu. Kıpırdama.';try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}}
+$('gir').addEventListener('click',async()=>{try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission()}catch(e){}
+ sesKur();P=panner();addEventListener('devicemotion',hareket);document.body.classList.add('karanlik');goster('bek');bas=performance.now();
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}requestAnimationFrame(dongu)});
+function dongu(t){if(bitti)return;requestAnimationFrame(dongu);const k=Math.min(1,(t-bas)/(SURE*1000)),dur=t<durdu;
+ // gölge arkadan sağdan dolaşıp kapıya (öne) gelir
+ const aci=Math.PI*.8*(1-k)+(-Math.PI*.02),uz=7-5.6*k;kon(P,Math.sin(aci)*uz,-Math.cos(aci)*uz);
+ if(!dur&&k<.88&&t>adimT){adimT=t+1100+Math.random()*300;adim(P,.9)}
+ if(k>.55&&t>solukT){solukT=t+2900;soluk(P,.25+.4*k)}
+ $('golgeF').style.filter=`brightness(${(.04+.8*Math.pow(k,1.6)).toFixed(3)})`;
+ if(!dur){$('bekNot').textContent=k<.3?'Kıpırdama.':k<.6?'Kumda bir şey yürüyor.':k<.88?'Kapının önünde. Çıt çıkarma.':'Gölge hareketsiz duruyor.'}
+ if(k>=1){bitti=true;$('arala').style.display='inline-block';$('bekNot').textContent='Gölge hareketsiz duruyor. Ne olduğunu görmek için kapıyı arala.'}}
+
+// ---- kapıyı arala: basılı tuttukça perde açılır
+let acik=0,tutuyor=false,acildi=false;
+const ar=$('arala');ar.addEventListener('pointerdown',e=>{e.preventDefault();tutuyor=true;hisirti(.15)});['pointerup','pointerleave','pointercancel'].forEach(v=>ar.addEventListener(v,()=>tutuyor=false));
+(function ac(){requestAnimationFrame(ac);if(!bitti||acildi)return;acik=Math.max(0,Math.min(1,acik+(tutuyor?.005:-.012)));$('deveF').style.opacity=acik;
+ if(tutuyor&&Math.random()<.06)hisirti(.08);if(acik>=1){acildi=true;homurtu();ruzgarG&&ruzgarG.gain.setTargetAtTime(.02,AC.currentTime,1);removeEventListener('devicemotion',hareket);
+  setTimeout(()=>{document.body.classList.remove('karanlik');sonGoster()},2200)}})();
+
+function sonGoster(){$('sonOzet').textContent=kipir===0?'Bekleyiş boyunca hiç kıpırdamadın.':`Bekleyişte ${kipir} kez kıpırdadın; gölge her seferinde durup dinledi.`;goster('son')}
+
+// ---- duvar
+async function gonder(cumle){$('hata').textContent='';try{const r=await fetch(API+'/golge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,cumle,kipir})}),d=await r.json();
+ if(!r.ok){$('hata').textContent=d.hata||'Olmadı, bir daha dene.';return false}ozet=d;return true}catch(e){$('hata').textContent='Sunucuya ulaşılamadı.';return false}}
+function duvar(){const c=(ozet&&ozet.cumleler)||[];$('duvar').innerHTML=c.length?c.map(x=>`<div>${esc(x)}</div>`).join(''):'<div>Duvar boş. İlk gölgeyi sen bıraktın.</div>';$('duvarKutu').hidden=false;$('duvarKutu').scrollIntoView({behavior:'smooth'})}
+let benimCumle='';
+$('yaz').addEventListener('click',async()=>{const c=$('cumle').value.trim();if(!c){$('hata').textContent='Bir cümle yaz ya da yazmadan geç.';return}$('yaz').disabled=true;if(await gonder(c)){benimCumle=c;duvar()}else $('yaz').disabled=false});
+$('atla').addEventListener('click',async()=>{await gonder('');duvar()});
+
+// ---- kart
+$('kartBtn').addEventListener('click',async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');const im=new Image();im.src='img/deve.webp';await im.decode();
+ const s=Math.max(1080/im.width,1350/im.height);x.drawImage(im,(1080-im.width*s)*.62,(1350-im.height*s)/2,im.width*s,im.height*s);
+ const g=x.createLinearGradient(0,700,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,'rgba(0,0,0,.9)');x.fillStyle=g;x.fillRect(0,680,1080,670);
+ await document.fonts.load('600 70px "Cormorant Garamond"');await document.fonts.load('italic 40px "EB Garamond"');
+ x.fillStyle='#b9cbe6';x.font='500 28px Cinzel, serif';x.fillText('KAPIDAKİ GÖLGE',80,960);
+ x.fillStyle='#e9e3d6';x.font='italic 44px "EB Garamond", serif';const sat=sar(x,benimCumle||'Kapıdaki gölge, sandığım şey değildi.',920);sat.slice(0,3).forEach((l,i)=>x.fillText(l,80,1040+i*56));
+ x.fillStyle='#9b9384';x.font='26px "EB Garamond", serif';x.fillText('Siz Evrenin Tanıkları Susarsınız Söze · evrenintaniklari.com',80,1290);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));$('onizle').src=URL.createObjectURL(blob);$('onizle').hidden=false;
+ const f=new File([blob],'kapidaki-golge.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch(e){}});
+function sar(x,t,w){const k=t.split(' '),o=[];let l='';for(const s of k){const d=l?l+' '+s:s;if(x.measureText(d).width>w&&l){o.push(l);l=s}else l=d}if(l)o.push(l);return o}
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>

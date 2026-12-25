@@ -491,6 +491,27 @@ async function atesPost(env, req, b) {
   return J(env, req, await atesOzet(env, b.sahip));
 }
 
+// ---------------- Kapıdaki gölge (s.40) ----------------
+async function golgeOzet(env) {
+  const r = await env.DB.prepare('SELECT cumle FROM golge WHERE cumle != \'\' ORDER BY id DESC LIMIT 24').all();
+  const t = await env.DB.prepare('SELECT COUNT(*) n, SUM(CASE WHEN kipir=0 THEN 1 ELSE 0 END) s FROM golge').first();
+  return { cumleler: (r.results || []).map(x => x.cumle), n: t ? t.n : 0, sakin: t && t.n ? Math.round(100 * t.s / t.n) : null };
+}
+async function golgeGet(env, req) { return J(env, req, await golgeOzet(env)); }
+async function golgePost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'golge', 6)) return hata(env, req, 'Bugünlük yeter.', 429);
+  const kipir = Math.max(0, Math.min(99, Math.round(+b.kipir || 0)));
+  const cumle = String(b.cumle || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  if (cumle) {
+    if (/https?:|www\.|@|\d{6,}/i.test(cumle) || KABA.test(cumle)) return hata(env, req, 'Bu cümle duvara yazılamıyor; başka türlü söyle.');
+    const c = await yz(env, 'Bir okur sitesinin ortak duvarına, korkup sonra iyi çıkan bir şey hakkında tek cümle yazılıyor. Küfür, hakaret, cinsellik, şiddet çağrısı, siyasi slogan, reklam, açık kişi adı-soyadı, telefon ya da adres varsa yalnız HAYIR yaz. Değilse yalnız EVET yaz.', 'Cümle: ' + cumle, 8);
+    if (!/EVET/i.test(c || '')) return hata(env, req, 'Bu cümle duvara yazılamıyor; başka türlü söyle.');
+  }
+  await env.DB.prepare('INSERT INTO golge(sahip,cumle,kipir,gun,zaman) VALUES(?,?,?,?,?)').bind(b.sahip, cumle, kipir, GUN(), Date.now()).run();
+  return J(env, req, await golgeOzet(env));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -502,7 +523,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM golge WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -568,6 +590,7 @@ export default {
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
         if (p === '/ates') return atesGet(env, req, u);
+        if (p === '/golge') return golgeGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -588,6 +611,7 @@ export default {
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/ates') return atesPost(env, req, b);
+        if (p === '/golge') return golgePost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);
