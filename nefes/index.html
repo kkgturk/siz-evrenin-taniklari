@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aynı nefes · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Kervan aynı anda adım atar, aynı anda nefes alır. Şu an bu sayfadaki bütün okurlarla aynı anda nefes al.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03050a">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e8e4da;--soft:#9a968c;--ay:#c9d6ea}
+*{box-sizing:border-box}
+html,body{margin:0;background:#03050a;color:var(--ink);font-family:"EB Garamond",serif}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px}
+header a{color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85}
+.ekran{min-height:100svh;display:none;flex-direction:column;position:relative;overflow:hidden}
+.ekran.acik{display:flex}
+.foto{position:absolute;inset:0;background:url(img/adim.webp) center/cover no-repeat}
+.koyu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,10,.3) 25%,rgba(3,5,10,.94) 70%)}
+.ic{position:relative;z-index:2;margin-top:auto;padding:64px 20px calc(26px + env(safe-area-inset-bottom));max-width:560px;width:100%;align-self:center}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,9vw,50px);line-height:1.05;margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:0 0 12px}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--ay);font-style:italic;font-size:17px;line-height:1.45}
+button{background:var(--ay);color:#0a0f18;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px}
+button.ikinci{background:rgba(3,5,10,.5);color:var(--ink);border:1px solid rgba(232,228,218,.3)}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+#nfoto{transition:filter .2s linear}
+#tuval{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#yon{font-family:"Cormorant Garamond",serif;font-size:40px;text-align:center;margin:0 0 6px;min-height:1.2em}
+#kac{text-align:center}
+#onizle{width:100%;border-radius:12px;display:block;margin:10px 0}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+
+<section class="ekran acik" id="giris"><div class="foto koyu"></div>
+<div class="ic">
+<h1>Aynı nefes</h1>
+<p>Kitabın 124. sayfasında Şam’dan çıkan kervan gece sessizce yürür. Bekir develeri seyreder:</p>
+<blockquote>“sanki hepsi aynı anda adım atıyor, aynı anda nefes alıyordu”</blockquote>
+<p>Bu sayfayı açan her okur, dünyanın neresinde olursa olsun, aynı saniyede nefes alır, aynı saniyede verir. Dört adımda al, dört adımda ver. Üç dakika kervanla yürü.</p>
+<div class="dugmeler" style="justify-content:flex-start"><button id="basla" type="button">Kervana katıl</button></div>
+<p class="kucuk" id="ozet" style="margin-top:12px"></p>
+</div></section>
+
+<section class="ekran" id="nefes"><div class="foto" id="nfoto"></div><canvas id="tuval"></canvas>
+<div class="ic">
+<p id="yon"></p>
+<p id="kac" class="kucuk"></p>
+<div class="dugmeler"><button id="birak" class="ikinci" type="button">Kervandan ayrıl</button></div>
+</div></section>
+
+<section class="ekran" id="son"><div class="foto koyu"></div>
+<div class="ic">
+<p id="sonMetin"></p>
+<img id="onizle" alt="Aynı nefes kartı" hidden>
+<div class="dugmeler" style="justify-content:flex-start"><button id="kartBtn" type="button">Kartımı al</button><button id="yine" class="ikinci" type="button">Bir daha yürü</button></div>
+</div></section>
+
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const goster=id=>{document.querySelectorAll('.ekran').forEach(e=>e.classList.toggle('acik',e.id===id));scrollTo(0,0)};
+let sahip;try{sahip=localStorage.getItem('et-yuru-id')||localStorage.getItem('et-yolcu')}catch(e){}
+if(!sahip){sahip=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('et-yolcu',sahip)}catch(e){}}
+// Ortak saat: her okur aynı evrede. 8 saniye: 4 al, 4 ver; her saniye bir adım.
+const DONEM=8000,SURE=+(Q.get('sure')||180);
+const evre=()=>(Date.now()%DONEM)/DONEM;
+let simdi=0,bugun=0,enCok=0,bas=0,acik=false,AC=null,ruzG=null,sonAdim=-1,sonYon=-1;
+const al=d=>{if(!d)return;simdi=d.simdi||0;bugun=d.bugun||0;enCok=Math.max(enCok,simdi)};
+fetch(API+'/nefes').then(r=>r.ok?r.json():null).then(d=>{al(d);if(d)$('ozet').textContent=(simdi?`Şu an ${simdi} okur kervanla nefes alıyor. `:'')+(bugun?`Bugün ${bugun} okur yürüdü.`:'')}).catch(()=>{});
+async function nabiz(){try{const r=await fetch(API+'/nefes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip})});if(r.ok)al(await r.json())}catch(e){}}
+
+function gurultu(sn){const n=AC.sampleRate*sn|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let s=0;for(let i=0;i<n;i++){s=s*.9+(Math.random()*2-1)*.1;d[i]=s*3}return b}
+function sesKur(){AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();const r=AC.createBufferSource();r.buffer=gurultu(4);r.loop=true;
+ const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=.4;ruzG=AC.createGain();ruzG.gain.value=0;r.connect(f).connect(ruzG).connect(AC.destination);r.start()}
+function adim(g){const t=AC.currentTime,s=AC.createBufferSource();s.buffer=gurultu(.3);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=300;const k=AC.createGain();
+ k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(g,t+.03);k.gain.exponentialRampToValueAtTime(.001,t+.28);s.connect(f).connect(k).connect(AC.destination);s.start(t)}
+
+$('basla').addEventListener('click',()=>{sesKur();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}acik=true;bas=Date.now();goster('nefes');nabiz();requestAnimationFrame(ciz)});
+const nt=setInterval(()=>{if(acik&&!document.hidden)nabiz()},15000);
+$('birak').addEventListener('click',bitir);
+$('yine').addEventListener('click',()=>{acik=true;bas=Date.now();goster('nefes');requestAnimationFrame(ciz)});
+
+function ciz(){if(!acik)return;requestAnimationFrame(ciz);const e=evre(),alir=e<.5,k=alir?e*2:(1-e)*2,yum=.5-.5*Math.cos(Math.PI*k);
+ const c=$('tuval'),r=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!==W*r){c.width=W*r;c.height=H*r}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
+ const R=Math.min(W,H)*(.12+.2*yum),cy=H*.38,g=x.createRadialGradient(W/2,cy,R*.2,W/2,cy,R*1.6);g.addColorStop(0,`rgba(201,214,234,${.06+.16*yum})`);g.addColorStop(1,'rgba(201,214,234,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle=`rgba(232,228,218,${.35+.4*yum})`;x.lineWidth=1.5;x.beginPath();x.arc(W/2,cy,R,0,7);x.stroke();
+ // öbür okurlar: halkanın çevresinde aynı nefesle büyüyüp küçülen noktalar
+ const n=Math.min(simdi>0?simdi-1:0,60);for(let i=0;i<n;i++){const a=i*2.399,rr=R*(1.25+.5*((i*37)%10)/10);x.fillStyle=`rgba(232,228,218,${.25+.5*yum})`;x.beginPath();x.arc(W/2+Math.cos(a)*rr,cy+Math.sin(a)*rr,1.4+1.6*yum,0,7);x.fill()}
+ $('nfoto').style.filter=`brightness(${(.35+.35*yum).toFixed(3)})`;
+ const yon=alir?0:1;if(yon!==sonYon){sonYon=yon;$('yon').textContent=alir?'Al':'Ver';try{navigator.vibrate&&navigator.vibrate(alir?[40]:[15,60,15])}catch(e){}}
+ const ad=Math.floor(Date.now()/1000);if(ad!==sonAdim){sonAdim=ad;if(AC)adim(ad%2?.35:.5)}
+ if(ruzG)ruzG.gain.setTargetAtTime(.02+.09*yum,AC.currentTime,.15);
+ $('kac').textContent=simdi>1?`Şu an seninle birlikte ${simdi} okur aynı anda nefes alıyor.`:'Şu an kervanda yalnızsın; sonraki okur senin nefesine katılacak.';
+ const gecen=(Date.now()-bas)/1000;if(gecen>=SURE)bitir()}
+function bitir(){acik=false;if(ruzG)ruzG.gain.setTargetAtTime(0,AC.currentTime,.3);const dk=Math.max(1,Math.round((Date.now()-bas)/60000));
+ $('sonMetin').innerHTML=`Kervanla ${dk} dakika yürüdün, aşağı yukarı ${Math.round((Date.now()-bas)/8000)} nefes. `+(enCok>1?`En kalabalık anda <b>${enCok}</b> okur aynı saniyede nefes aldı.`:'Bu sefer yalnız yürüdün; izin sonrakilere kaldı.');goster('son')}
+
+$('kartBtn').addEventListener('click',async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');const im=new Image();im.src='img/adim.webp';await im.decode();
+ const s=Math.max(1080/im.width,1350/im.height);x.filter='brightness(.8)';x.drawImage(im,(1080-im.width*s)/2,(1350-im.height*s)/2,im.width*s,im.height*s);x.filter='none';
+ const g=x.createLinearGradient(0,700,0,1350);g.addColorStop(0,'rgba(3,5,10,0)');g.addColorStop(.45,'rgba(3,5,10,.92)');x.fillStyle=g;x.fillRect(0,680,1080,670);
+ await document.fonts.load('600 76px "Cormorant Garamond"');x.fillStyle='#e8e4da';x.font='600 76px "Cormorant Garamond", serif';
+ x.fillText(enCok>1?`${enCok} okurla`:'Kervanla',80,1080);x.fillText('aynı anda nefes aldım.',80,1160);
+ x.fillStyle='#9a968c';x.font='26px "EB Garamond", serif';x.fillText('Siz Evrenin Tanıkları Susarsınız Söze · evrenintaniklari.com',80,1290);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));$('onizle').src=URL.createObjectURL(blob);$('onizle').hidden=false;
+ const f=new File([blob],'ayni-nefes.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch(e){}});
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
