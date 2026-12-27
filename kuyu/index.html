@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kuyu sırası · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Şu an bu sayfadaki okurlarla aynı kuyu sırasında bekleyin. Sıra size gelince ipi kendiniz çekin; kırbanızı mı, arkanızdakininkini mi doldurursunuz?">
+<link rel="canonical" href="https://evrenintaniklari.com/kuyu/">
+<meta property="og:title" content="Kuyu sırası"><meta property="og:description" content="Okurlarla aynı kuyu sırası. Sıra size gelince ipi siz çekersiniz."><meta property="og:image" content="https://evrenintaniklari.com/v/og/kuyu.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120c06">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5ead6;--soft:#c2ad8c;--kum:#e8a85a;--su:#7fc4d8}
+*{box-sizing:border-box}
+html,body{-webkit-user-select:none;user-select:none;margin:0;background:#120c06;color:var(--ink);font-family:"EB Garamond",serif;min-height:100%}
+header{position:fixed;top:0;left:0;right:0;z-index:9;padding:calc(12px + env(safe-area-inset-top)) 16px;pointer-events:none}
+header a{pointer-events:auto;color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85;text-shadow:0 1px 6px #000}
+.zemin{position:fixed;inset:0;background:center 40%/cover no-repeat;transition:opacity 1.6s}
+#z1{background-image:url(img/sira.webp)}#z2{background-image:url(img/ic.webp);opacity:0}
+#perde{position:fixed;inset:0;background:linear-gradient(180deg,rgba(18,12,6,.85),rgba(18,12,6,.3) 40%,rgba(18,12,6,.9));pointer-events:none}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,10vw,56px);line-height:1.04;margin:0 0 10px;text-shadow:0 2px 14px #000}
+p{font-size:18px;line-height:1.45;margin:0 0 12px;text-shadow:0 1px 8px #000}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--kum);font-style:italic;font-size:17px;line-height:1.45;text-shadow:0 1px 8px #000}
+.adim{display:none}.adim.acik{display:block;animation:gel .8s ease both}
+@keyframes gel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+button{background:var(--kum);color:#211204;border:0;border-radius:26px;padding:13px 22px;font:inherit;font-size:18px;cursor:pointer;min-height:48px;margin:6px 6px 6px 0}
+button.ikinci{background:rgba(18,12,6,.6);color:var(--ink);border:1px solid rgba(245,234,214,.35)}
+/* sıra */
+#sira{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 12px;min-height:44px}
+#sira i{display:block;width:16px;height:34px;border-radius:8px 8px 3px 3px;background:rgba(245,234,214,.35);transition:all .8s}
+#sira i.okur{background:var(--kum)}
+#sira i.sen{background:var(--su);height:42px}
+#sira i.gitti{opacity:0;width:0;margin:0 -3px}
+#onunde{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 4px;text-shadow:0 1px 8px #000}
+#onunde b{color:var(--kum);font-size:34px}
+#laf{min-height:3.1em;font-style:italic;color:#eadcc2;transition:opacity .6s}
+#tas{position:relative;height:190px;border-radius:12px;overflow:hidden;margin:10px 0 8px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#tas div{position:absolute;inset:-10%;background:url(img/tas.webp) center/cover;transition:filter .25s}
+#tas span{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,40%),rgba(255,255,255,.55),transparent 32%);mix-blend-mode:overlay;pointer-events:none}
+/* kuyu başı */
+#kuyuBasi{touch-action:none;user-select:none;-webkit-user-select:none}
+#ip{position:relative;height:46vh;margin:8px auto 10px;width:140px;border-radius:70px;background:radial-gradient(ellipse at 50% 100%,rgba(127,196,216,.25),rgba(0,0,0,.35) 60%);border:1px solid rgba(245,234,214,.2)}
+#ipCizgi{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:repeating-linear-gradient(170deg,#c49a5e 0 6px,#8b6431 6px 10px);background-size:6px 10px;border-radius:3px}
+#kova{position:absolute;left:50%;width:54px;height:44px;margin-left:-27px;border-radius:6px 6px 18px 18px;background:linear-gradient(180deg,#7a5228,#4d3015);box-shadow:inset 0 6px 0 rgba(127,196,216,.0);transition:top .25s}
+#kova.dolu{box-shadow:inset 0 8px 0 rgba(127,196,216,.85)}
+#derin{font-size:16px;color:var(--soft);text-align:center}
+#kirba{display:flex;gap:8px;justify-content:center;margin:4px 0 8px}
+#kirba i{width:22px;height:30px;border-radius:40% 40% 50% 50%;border:2px solid #b78b52;background:linear-gradient(0deg,var(--su) var(--d,0%),transparent var(--d,0%))}
+#secimler{display:none}
+#son .sayi{font-family:"Cormorant Garamond",serif;font-size:21px;margin:0 0 6px;text-shadow:0 1px 8px #000}
+#son .sayi b{color:var(--kum);font-size:28px}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+<div id="z1" class="zemin"></div><div id="z2" class="zemin"></div><div id="perde"></div>
+<main>
+ <section id="a0" class="adim acik">
+  <h1>Kuyu sırası</h1>
+  <p>Kitabın 132. sayfasında kervan bir kuyu başında konaklar. Bekir’in kırbasında su kalmamıştır:</p>
+  <blockquote>“O daha kuyuya varana kadar önünde yüz kişi olmuştu bile.”</blockquote>
+  <p>Bu sıra gerçek. Şu an bu sayfada olan okurlar senin önünde ya da arkanda bekliyor. Sıra sana gelince ipi kendi elinle çekeceksin. Sonra kırbanla ne yapacağına sen karar vereceksin.</p>
+  <button id="gir" type="button">Kırbanı al, sıraya gir</button>
+  <p class="kucuk">Kimsenin adı görünmez; sırada yalnız kaç kişi olduğu ve ne yaptıkları sayılır.</p>
+ </section>
+
+ <section id="a1" class="adim">
+  <div id="onunde"></div>
+  <div id="sira"></div>
+  <p id="laf"></p>
+  <div id="tas"><div></div><span></span></div>
+  <p class="kucuk" id="tasYazi">Gölgelikte mühürlü sandıklar açılmış, Medine’deki mescide gidecek mozaik taşları diziliyor. Telefonu yavaşça eğ; Rum usta “Göz aldanır,” demişti, “nereden baktığına bağlı olarak kimi su gibi görünür, kimi ağaç.”</p>
+ </section>
+
+ <section id="a2" class="adim" >
+  <div id="kuyuBasi">
+   <p id="kuyuYazi">Sıra sende. Kovayı salladın. İpi parmağınla aşağı doğru çek, el üstüne el.</p>
+   <div id="ip"><div id="ipCizgi"></div><div id="kova"></div></div>
+   <div id="derin"></div>
+   <div id="kirba"></div>
+  </div>
+  <div id="secimler">
+   <p id="arkadaYazi"></p>
+   <button id="cekil" type="button">Kenara çekil, iç</button>
+   <button id="birDaha" class="ikinci" type="button">Bir kırba daha doldur</button>
+   <button id="ikram" class="ikinci" type="button">Arkandakinin kırbasını doldur</button>
+  </div>
+ </section>
+
+ <section id="a3" class="adim">
+  <h1 style="font-size:40px">Kırban dolu</h1>
+  <p id="sonYazi"></p>
+  <div id="son"></div>
+  <p class="kucuk">134. sayfada Bekir sıra kendisine gelince kırbasını doldurur, kenara çekilir, oturur, doyasıya içer.</p>
+  <button id="tekrar" class="ikinci" type="button">Yeniden sıraya gir</button>
+ </section>
+</main>
+<script src="/ortak/kimlik.js"></script>
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const sahip=etKimlik(),bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const HIZ=+Q.get('hiz')||1;// deneme için
+let AC=null,durum={onunde:0,arkada:0,ikram:false},kirbaSay=0,kirbaHedef=1,ikramEtti=false,ikramAldi=false;
+
+async function api(gov){try{const r=await fetch(API+'/kuyu'+(gov?'':'?sahip='+sahip),gov?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({sahip},gov))}:{});if(r.ok)return await r.json()}catch(e){}return null}
+
+// ---- ses: çöl rüzgârı, ip gıcırtısı, su
+function ses(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+ if(ses.k)return;ses.k=1;const sr=AC.sampleRate,n=sr*3,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let s=0;for(let i=0;i<n;i++){s=s*.99+(Math.random()*2-1)*.01;d[i]=s*7}
+ const src=AC.createBufferSource();src.buffer=b;src.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.6;const g=AC.createGain();g.gain.value=0;
+ src.connect(f).connect(g).connect(AC.destination);src.start();g.gain.linearRampToValueAtTime(.12,AC.currentTime+3)}
+function gicir(){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(180+Math.random()*60,t);o.frequency.linearRampToValueAtTime(120,t+.28);
+ f.type='bandpass';f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(f).connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)}
+function su(uzun){if(!AC)return;const t=AC.currentTime,sr=AC.sampleRate,m=Math.floor(sr*(uzun?1.4:.4)),b=AC.createBuffer(1,m,sr),d=b.getChannelData(0);
+ for(let i=0;i<m;i++){const e=Math.sin(Math.PI*i/m);d[i]=(Math.random()*2-1)*e*(.5+.5*Math.sin(i/90))}
+ const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=uzun?700:1300;f.Q.value=1.2;const g=AC.createGain();g.gain.value=.25;s.connect(f).connect(g).connect(AC.destination);s.start(t)}
+
+// ---- sırada: kervan halkı + gerçek okurlar
+const LAF=['“Haydi arkadaş, kaç kırba doldurdun? Sıra bize de gelecek!”','“Taşların da canı vardır, sıcakta terler.”','“Duralım da ne kadar duralım? Susuzluktan öldük burada.”','“Ben nasıl beklediysem öyle bekleyeceksin.”','“Durun yahu, sadece kendimize mi dolduruyoruz?”','“Göz aldanır.”'];
+let halk=3,lafI=0;
+function siraCiz(){const s=$('sira');s.innerHTML='';const okurOnde=durum.onunde;
+ for(let i=0;i<halk;i++)s.appendChild(Object.assign(document.createElement('i'),{title:'kervan halkından'}));
+ for(let i=0;i<okurOnde;i++)s.appendChild(Object.assign(document.createElement('i'),{className:'okur'}));
+ s.appendChild(Object.assign(document.createElement('i'),{className:'sen'}));
+ for(let i=0;i<Math.min(durum.arkada,12);i++)s.appendChild(Object.assign(document.createElement('i'),{className:'okur'}));
+ const n=halk+okurOnde;$('onunde').innerHTML=n?'Önünde <b>'+n+'</b> kişi var'+(okurOnde?', aralarında '+okurOnde+' okur.':'.'):'Sıra sende.';
+}
+async function siradaBekle(){
+ $('a0').classList.remove('acik');$('a1').classList.add('acik');
+ durum=await api({is:'gir'})||durum;siraCiz();
+ let son=Date.now(),lafZ=0;
+ while(true){
+  await bekle(1000/HIZ);
+  if(Date.now()-lafZ>6500/HIZ){lafZ=Date.now();$('laf').style.opacity=0;setTimeout(()=>{$('laf').textContent=LAF[lafI++%LAF.length];$('laf').style.opacity=1},500)}
+  if(Date.now()-son>8000/HIZ){son=Date.now();
+   if(halk>0){halk--;su(false)}
+   const d=await api({is:'bekle'});if(d)durum=d;siraCiz()}
+  if(halk===0&&durum.onunde===0)break;
+ }
+ kuyuBasi();
+}
+// mozaik: eğince renk değişir (gyro yoksa parmakla sürükle)
+function tasEgim(gx,gy){const d=$('tas').firstChild;d.style.filter='hue-rotate('+(gx*1.6)+'deg) saturate('+(1.1+Math.abs(gy)/60)+') brightness('+(1+gy/120)+')';
+ d.style.transform='translate('+(gx/9)+'px,'+(gy/9)+'px)';$('tas').style.setProperty('--x',(50+gx)+'%');$('tas').style.setProperty('--y',(40+gy)+'%')}
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tasEgim(Math.max(-45,Math.min(45,e.gamma)),Math.max(-45,Math.min(45,(e.beta||45)-45)))});
+$('tas').addEventListener('pointermove',e=>{const r=$('tas').getBoundingClientRect();tasEgim((e.clientX-r.left)/r.width*90-45,(e.clientY-r.top)/r.height*90-45)});
+
+// ---- kuyu başı: ipi aşağı doğru çekerek kovayı yukarı al
+let derinlik=1,cekiyor=false,sonY=0,top=0;
+function kirbaCiz(){const k=$('kirba');k.innerHTML='';for(let i=0;i<Math.max(kirbaHedef,kirbaSay);i++){const e=document.createElement('i');e.style.setProperty('--d',(i<kirbaSay?100:0)+'%');k.appendChild(e)}}
+function kovaYer(){const h=$('ip').clientHeight-50;$('kova').style.top=(derinlik*h)+'px';$('derin').textContent=derinlik<.02?'Kova yukarıda.':'Kova '+Math.round(derinlik*14)+' kulaç aşağıda'}
+async function kuyuBasi(){
+ $('a1').classList.remove('acik');$('a2').classList.add('acik');$('z2').style.opacity=1;
+ const d=await api({is:'bekle'});if(d)durum=d;
+ if(durum.ikram&&!ikramAldi){ikramAldi=true;kirbaSay=1;kirbaCiz();su(true);
+  $('kuyuYazi').textContent='Kuyuya vardığında kırban doluydu. Önündeki okurlardan biri seninkini de doldurmuş.';
+  $('kova').classList.add('dolu');derinlik=0;kovaYer();return secimGoster()}
+ derinlik=1;kovaYer();kirbaCiz();
+}
+const ipAlan=$('kuyuBasi');
+ipAlan.addEventListener('pointerdown',e=>{if(!$('a2').classList.contains('acik')||derinlik<=0)return;cekiyor=true;sonY=e.clientY;ses()});
+addEventListener('pointerup',()=>cekiyor=false);
+ipAlan.addEventListener('pointermove',e=>{if(!cekiyor||derinlik<=0)return;const dy=e.clientY-sonY;sonY=e.clientY;if(dy<=0)return;
+ top+=dy;derinlik=Math.max(0,derinlik-dy/1400);$('ipCizgi').style.backgroundPositionY=(top)+'px';if(top%60<dy)gicir();kovaYer();
+ if(derinlik<=0){cekiyor=false;dolu()}});
+function dolu(){$('kova').classList.add('dolu');su(true);kirbaSay++;kirbaCiz();
+ if(ikramEtti){$('kuyuYazi').textContent='Arkandakinin kırbası da doldu.';return bitir()}
+ if(kirbaSay<kirbaHedef){$('kuyuYazi').textContent='Kırba doldu. Kovayı yeniden salladın.';setTimeout(()=>{$('kova').classList.remove('dolu');derinlik=1;kovaYer()},900);return}
+ secimGoster()}
+function secimGoster(){$('kuyuYazi').textContent=ikramAldi?$('kuyuYazi').textContent:'Kırban doldu.';$('secimler').style.display='block';
+ $('arkadaYazi').textContent=durum.arkada?'Arkanda '+durum.arkada+' okur bekliyor.':'Şu an arkanda bekleyen okur yok; kervan halkı bekliyor.';
+ $('ikram').style.display=ikramEtti?'none':'';}
+$('cekil').onclick=()=>bitir();
+$('birDaha').onclick=()=>{$('secimler').style.display='none';kirbaHedef=kirbaSay+1;$('kuyuYazi').textContent='Bir kırba daha. Arkadan biri “Kaç kırba doldurdun?” diye sesleniyor.';$('kova').classList.remove('dolu');derinlik=1;kovaYer();kirbaCiz()};
+$('ikram').onclick=()=>{$('secimler').style.display='none';ikramEtti=true;$('kuyuYazi').textContent='Arkandakinin kırbasını aldın. Kovayı yeniden salla, çek.';$('kova').classList.remove('dolu');derinlik=1;kovaYer()};
+async function bitir(){$('secimler').style.display='none';
+ const kendi=ikramEtti?kirbaSay-1:kirbaSay;
+ const d=await api({is:'bitir',kirba:kendi,ikram:ikramEtti});
+ await bekle(900);$('a2').classList.remove('acik');$('a3').classList.add('acik');$('z2').style.opacity=0;
+ $('sonYazi').textContent=ikramEtti?'Kendi kırbanı doldurdun, arkandakinin kırbasını da. Onun kuyuya vardığında kırbası dolu olacak.':kendi>1?kendi+' kırba doldurdun. Arkandakiler o kadar bekledi.':'Kırbanı doldurdun, kenara çekildin.';
+ if(d){$('son').innerHTML='<p class="sayi">Bugün bu kuyudan <b>'+d.bugun+'</b> okur su çekti.</p><p class="sayi"><b>'+d.ikramSay+'</b> okur arkasındakinin kırbasını doldurdu, <b>'+d.cokSay+'</b> okur birden çok kırba doldurdu.</p>'}
+}
+$('gir').onclick=()=>{ses();siradaBekle()};
+$('tekrar').onclick=()=>{kirbaSay=0;kirbaHedef=1;ikramEtti=false;halk=2;$('kova').classList.remove('dolu');$('a3').classList.remove('acik');siradaBekle()};
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>

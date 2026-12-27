@@ -491,6 +491,39 @@ async function atesPost(env, req, b) {
   return J(env, req, await atesOzet(env, b.sahip));
 }
 
+// ---------------- Kuyu sırası (s.132-134) ----------------
+async function kuyuOzet(env, sahip) {
+  const t = Date.now() - 30000, g = GUN();
+  const ben = sahip ? await env.DB.prepare('SELECT girdi, aldi, bitti FROM kuyu WHERE sahip=? AND gun=?').bind(sahip, g).first() : null;
+  let onunde = 0, arkada = 0;
+  if (ben && !ben.bitti) {
+    const r = await env.DB.prepare('SELECT SUM(CASE WHEN girdi < ? THEN 1 ELSE 0 END) o, SUM(CASE WHEN girdi > ? THEN 1 ELSE 0 END) a FROM kuyu WHERE gun=? AND bitti IS NULL AND zaman > ? AND sahip != ?').bind(ben.girdi, ben.girdi, g, t, sahip).first();
+    onunde = r?.o || 0; arkada = r?.a || 0;
+  }
+  const s = await env.DB.prepare('SELECT COUNT(*) n, SUM(CASE WHEN ikram=1 THEN 1 ELSE 0 END) i, SUM(CASE WHEN kirba>1 THEN 1 ELSE 0 END) c FROM kuyu WHERE gun=? AND bitti IS NOT NULL').bind(g).first();
+  return { onunde, arkada, ikram: !!(ben && ben.aldi), bugun: s?.n || 0, ikramSay: s?.i || 0, cokSay: s?.c || 0 };
+}
+async function kuyuGet(env, req, u) { return J(env, req, await kuyuOzet(env, u.searchParams.get('sahip') || '')); }
+async function kuyuPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'kuyu', 400)) return hata(env, req, 'Bugünlük yeter.', 429);
+  const now = Date.now(), g = GUN();
+  if (b.is === 'gir') {
+    await env.DB.prepare('INSERT INTO kuyu(sahip,gun,girdi,zaman,bitti,kirba,ikram,aldi) VALUES(?,?,?,?,NULL,0,0,0) ON CONFLICT(sahip,gun) DO UPDATE SET girdi=excluded.girdi, zaman=excluded.zaman, bitti=NULL, aldi=0').bind(b.sahip, g, now, now).run();
+  } else if (b.is === 'bekle') {
+    await env.DB.prepare('UPDATE kuyu SET zaman=? WHERE sahip=? AND gun=? AND bitti IS NULL').bind(now, b.sahip, g).run();
+  } else if (b.is === 'bitir') {
+    const kirba = Math.max(0, Math.min(9, parseInt(b.kirba, 10) || 0)), ikram = b.ikram ? 1 : 0;
+    const ben = await env.DB.prepare('SELECT girdi FROM kuyu WHERE sahip=? AND gun=?').bind(b.sahip, g).first();
+    await env.DB.prepare('UPDATE kuyu SET bitti=?, zaman=?, kirba=?, ikram=? WHERE sahip=? AND gun=?').bind(now, now, kirba, ikram, b.sahip, g).run();
+    if (ikram && ben) {
+      const s = await env.DB.prepare('SELECT sahip FROM kuyu WHERE gun=? AND bitti IS NULL AND aldi=0 AND zaman > ? AND girdi > ? ORDER BY girdi LIMIT 1').bind(g, now - 30000, ben.girdi).first();
+      if (s) await env.DB.prepare('UPDATE kuyu SET aldi=1 WHERE sahip=? AND gun=?').bind(s.sahip, g).run();
+    }
+  } else return hata(env, req, 'iş');
+  return J(env, req, await kuyuOzet(env, b.sahip));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -502,7 +535,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM kuyu WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -568,6 +602,7 @@ export default {
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
         if (p === '/ates') return atesGet(env, req, u);
+        if (p === '/kuyu') return kuyuGet(env, req, u);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -588,6 +623,7 @@ export default {
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/ates') return atesPost(env, req, b);
+        if (p === '/kuyu') return kuyuPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);
