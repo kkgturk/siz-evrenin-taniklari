@@ -118,5 +118,30 @@
   "soru": "Çocuğum bu romanı okuyabilir mi?",
   "cevap": "Roman yetişkin okur düşünülerek yazıldı; ölüm, hastalık ve kayıp gibi konuları ağır bir dille işler. Çocuklar için sitede ayrı bir köşe var: romandaki sahnelerden uyarlanmış, renkli ve sesli kısa hikâyeler kitaptaki karekodla açılır. Boyama sayfasındaki karakalem çizimleri ise herkese açıktır; indirip kâğıtta ya da ekranda boyayabilirsiniz.",
   "tarih": "2026-12-23"
+ },
+ {
+  "soru": "Yazarlara bir şey yazmak istiyorum, nasıl ulaşabilirim?",
+  "cevap": "Kitaptaki karekodla açılan okur kervanı sayfasında yazarlara mektup bölümü var; mektubunuzu oradan gönderebilirsiniz. Aynı sayfada altını çizdiğiniz bir cümlenin fotoğrafını da paylaşabilirsiniz. Yayınlanmasına izin verdiğiniz mektuplar, okunup onaylandıktan sonra sayfadaki mektuplar arasında yer alır.",
+  "tarih": "2026-12-27"
+ },
+ {
+  "soru": "Romandaki Rum ustalar tarihte var mıydı?",
+  "cevap": "Evet. Taberî ve Belâzürî’nin aktardığına göre Halife Velîd, Mescid-i Nebevî’yi yeniden yaptırırken Bizans imparatorundan usta ve mozaik istedi; imparator da işçiler ve yüklerce mozaik taşı gönderdi. Rivayetlerdeki sayılar kaynaktan kaynağa değişir. Romanda bu ustalar Şam’dan çıkan kervanla Medine’ye gider ve mescidin inşaatında çalışır. Kervan Defteri’ndeki “Konstantiniyye’den gelen ustalar” notunda ayrıntıları bulabilirsiniz.",
+  "tarih": "2026-12-27"
+ },
+ {
+  "soru": "Romandaki yemekler o döneme uygun mu?",
+  "cevap": "Romanda geçen yiyecekler, Emevî dönemi Şam’ında ve Hicaz’da bilinen yiyeceklerdir: hurma, zeytinyağı, sacda pişmiş ince ekmek, deve sütü, ayran, bal, pekmez. Kervandaki valinin sofrasında ekmeğin üstüne et suyu dökülüp kuşbaşı etle verilen yemek, Arapların serîd dediği ve Türkçede tirit diye bilinen yemektir. Şam sabahında Bekir’in katmeri zeytinyağına ve zahtere banması da Levant mutfağının bugün de süren bir alışkanlığıdır.",
+  "tarih": "2026-12-27"
+ },
+ {
+  "soru": "Mescid-i Nebevî’nin yeşil kubbesi romandaki dönemde var mıydı?",
+  "cevap": "Hayır. Romanın geçtiği Emevî döneminde Mescid-i Nebevî’de kubbe yoktu. İlk kubbe, Peygamber’in kabri üzerine 1279’da Memlük sultanı Kalavun zamanında ahşaptan yapıldı; yeşile ise 1837’de, Osmanlı padişahı II. Mahmud döneminde boyandı. Romanın İkinci Bölüm’ünde bu ayrıntı Şam’daki bir sahnede önem kazanır.",
+  "tarih": "2026-12-27"
+ },
+ {
+  "soru": "Sitedeki Şam, yol ve Medine sahnelerine neden giremiyorum?",
+  "cevap": "Bu sahneler kitabın okurları için hazırlandı ve kitabın sayfalarındaki karekodlarla açılıyor. Karekod sizi doğrudan o sayfanın sahnesine götürür. Karekodsuz gelenlere ise kitaptan küçük bir soru sorulur; doğru cevap kapıyı açar. Kitabı henüz edinmemiş ziyaretçiler için gök sayfası ve söylenti oyunu gibi bazı deneyimler herkese açık bırakıldı; tamamının listesi Deneyimler sayfasında.",
+  "tarih": "2026-12-27"
  }
 ]
