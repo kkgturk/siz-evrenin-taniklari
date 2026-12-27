@@ -491,6 +491,28 @@ async function atesPost(env, req, b) {
   return J(env, req, await atesOzet(env, b.sahip));
 }
 
+// ---------------- Adın yankılansın (s.75) ----------------
+async function yankiOzet(env) {
+  const r = await env.DB.prepare("SELECT ad FROM yanki WHERE ad != '' AND zaman > ? ORDER BY zaman DESC LIMIT 5").bind(Date.now() - 3 * 864e5).all();
+  const b = await env.DB.prepare('SELECT COUNT(*) n FROM yanki WHERE gun=?').bind(GUN()).first();
+  return { adlar: (r.results || []).map(x => x.ad), bugun: b ? b.n : 0 };
+}
+async function yankiGet(env, req) { return J(env, req, await yankiOzet(env)); }
+async function yankiPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'yanki', 20)) return hata(env, req, 'Bugünlük yeter.', 429);
+  let ad = String(b.ad || '').trim().slice(0, 20);
+  if (ad && !/^[\p{L}’'-]{2,20}$/u.test(ad)) return hata(env, req, 'Tomara yalnız tek bir ad yazılabilir.');
+  if (ad && KABA.test(ad)) return hata(env, req, 'Bu ad tomara yazılamıyor.');
+  if (ad) {
+    const c = await yz(env, 'Bir okur sitesinde başka okurlara gösterilecek tek bir kelimeyi denetliyorsun. Bir insanın kendi adı ya da lakabı olabilecek sıradan bir kelimeyse yalnız EVET yaz. Küfür, hakaret, cinsellik, siyasi slogan, ünlü bir siyasetçinin adı, marka ya da reklamsa yalnız HAYIR yaz.', 'Kelime: ' + ad, 8);
+    if (!/EVET/i.test(c || '')) return hata(env, req, 'Bu ad tomara yazılamıyor.');
+    ad = ad.charAt(0).toLocaleUpperCase('tr') + ad.slice(1);
+  }
+  await env.DB.prepare("INSERT INTO yanki(sahip,gun,ad,zaman) VALUES(?,?,?,?) ON CONFLICT(sahip,gun) DO UPDATE SET ad=CASE WHEN excluded.ad != '' OR ? THEN excluded.ad ELSE yanki.ad END, zaman=excluded.zaman").bind(b.sahip, GUN(), ad, Date.now(), b.gizle ? 1 : 0).run();
+  return J(env, req, await yankiOzet(env));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -502,7 +524,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM yanki WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -568,6 +591,7 @@ export default {
         if (p === '/nabiz') return nabizGet(env, req);
         if (p === '/nobet') return nobetGet(env, req);
         if (p === '/ates') return atesGet(env, req, u);
+        if (p === '/yanki') return yankiGet(env, req);
         const m = p.match(/^\/foto\/(\d+)$/); if (m) return fotoGet(env, req, +m[1], false);
         if (p === '/') return J(env, req, { ad: 'Siz Evrenin Tanıkları okur sunucusu', durum: 'açık' });
       }
@@ -588,6 +612,7 @@ export default {
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/ates') return atesPost(env, req, b);
+        if (p === '/yanki') return yankiPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);

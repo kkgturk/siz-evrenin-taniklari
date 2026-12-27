@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/ortak/kilit.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adın yankılansın · Siz Evrenin Tanıkları Susarsınız Söze</title>
+<meta name="description" content="Adını fısılda; mermer sofa onu yükseltir ve iki kez yankılar. Kâtip tomardaki adının yanına çentiğini düşer.">
+<link rel="canonical" href="https://evrenintaniklari.com/yanki/">
+<meta property="og:title" content="Adın yankılansın"><meta property="og:description" content="Adınızı fısıldayın; Şam’daki konağın mermer sofası onu iki kez yankılasın."><meta property="og:image" content="https://evrenintaniklari.com/v/og/yanki.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0906">
+<link rel="icon" type="image/png" sizes="48x48" href="/v/simge-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3ead8;--soft:#b9a98c;--altin:#e2b866;--mur:#3a2412;--parsomen:#ead9b4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b0906;color:var(--ink);font-family:"EB Garamond",serif;min-height:100%}
+header{position:fixed;top:0;left:0;right:0;z-index:9;padding:calc(12px + env(safe-area-inset-top)) 16px;pointer-events:none}
+header a{pointer-events:auto;color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;opacity:.85;text-shadow:0 1px 6px #000}
+#zemin{position:fixed;inset:0;background:url(img/sofa.webp) center 30%/cover no-repeat;filter:brightness(.62) saturate(.9);transition:filter 2.5s,transform 14s ease-out;transform:scale(1.04)}
+#zemin.isik{filter:brightness(.95) saturate(1);transform:scale(1.1)}
+#perde{position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,9,6,.82),rgba(11,9,6,.35) 45%,rgba(11,9,6,.88));pointer-events:none}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,10vw,54px);line-height:1.04;margin:0 0 10px;text-shadow:0 2px 14px #000}
+p{font-size:18px;line-height:1.45;margin:0 0 12px;text-shadow:0 1px 8px #000}
+.kucuk{font-size:15px;color:var(--soft)}
+blockquote{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--altin);font-style:italic;font-size:17px;line-height:1.45;text-shadow:0 1px 8px #000}
+.adim{display:none}.adim.acik{display:block;animation:gel .9s ease both}
+@keyframes gel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+label{display:block;font-size:16px;color:var(--soft);margin:6px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:21px;padding:12px 14px;border-radius:10px;border:1px solid rgba(243,234,216,.35);background:rgba(11,9,6,.6);color:var(--ink)}
+input[type=text]::placeholder{color:rgba(243,234,216,.4)}
+button{background:var(--altin);color:#1e1405;border:0;border-radius:26px;padding:13px 24px;font:inherit;font-size:19px;cursor:pointer;min-height:48px;margin:6px 6px 6px 0}
+button.ikinci{background:rgba(11,9,6,.55);color:var(--ink);border:1px solid rgba(243,234,216,.35)}
+button:disabled{opacity:.45}
+.secim{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:10px 0}
+.secim input{width:20px;height:20px;margin-top:2px;accent-color:var(--altin)}
+/* tomar */
+#tomarKap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:62vh}
+#tomar{position:relative;width:min(100%,420px);background:linear-gradient(90deg,#cdb68a,var(--parsomen) 8%,#f0e2c2 50%,var(--parsomen) 92%,#cdb68a);color:var(--mur);
+ border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.7);max-height:0;overflow:hidden;transition:max-height 2.6s cubic-bezier(.3,.7,.2,1);padding:0 26px}
+#tomar.acik{max-height:70vh}
+#tomar::before,#tomar::after{content:"";position:absolute;left:-8px;right:-8px;height:16px;border-radius:9px;background:linear-gradient(180deg,#8b6a3d,#5b4021 60%,#3c2913);z-index:2}
+#tomar::before{top:0}#tomar::after{bottom:0}
+#liste{list-style:none;margin:0;padding:30px 0 30px;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.5}
+#liste li{display:flex;justify-content:space-between;gap:12px;opacity:.45;transition:opacity .8s,color .8s}
+#liste li.okunuyor{opacity:1;color:#1a0d03}
+#liste li.okundu{opacity:.8}
+#liste li .centik{flex:none;width:14px;text-align:right;opacity:0;transition:opacity .6s;font-family:serif}
+#liste li.okundu .centik{opacity:1}
+#liste li.sen{font-weight:600;font-size:24px}
+#liste li.okur{font-style:italic}
+#yankiYazi{position:fixed;left:0;right:0;bottom:31%;text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,8vw,44px);pointer-events:none;z-index:4;padding:0 18px}
+#yankiYazi span{display:block;opacity:0;text-shadow:0 0 18px rgba(226,184,102,.7),0 2px 10px #000}
+#yankiYazi span.bir{animation:yan1 3.4s ease-out forwards}
+#yankiYazi span.iki{animation:yan2 4.4s ease-out forwards;margin-top:-1.3em;filter:blur(1.5px)}
+@keyframes yan1{0%{opacity:0;transform:scale(.96)}12%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:scale(1.06)}}
+@keyframes yan2{0%{opacity:0;transform:scale(1)}20%{opacity:.55}100%{opacity:0;transform:scale(1.28) translateY(-24px)}}
+#metre{height:6px;border-radius:3px;background:rgba(243,234,216,.15);overflow:hidden;margin:6px 0 12px}
+#metre i{display:block;height:100%;width:0;background:var(--altin);transition:width .08s}
+#alt{position:relative;z-index:3}
+#durum{min-height:1.5em}
+#sayac{font-family:"Cormorant Garamond",serif;font-size:20px;margin-top:8px;text-shadow:0 1px 8px #000}
+#sayac b{color:var(--altin);font-size:28px;font-weight:600}
+</style></head><body>
+<header><a href="/okur/">✦ EVRENİN TANIKLARI</a></header>
+<div id="zemin"></div><div id="perde"></div>
+<main>
+ <section id="a0" class="adim acik">
+  <h1>Adın yankılansın</h1>
+  <p>Şam’daki konağın mermer sofasında kâtip tomarı açar, Medine’ye gidecek talebelerin adlarını okur. Kitabın 74. sayfası o sofanın sesi nasıl taşıdığını söyler:</p>
+  <blockquote>“Sesi alçaktı; konak bu sesi dahi yükseltmeyi beceriyor, gürleştiriyordu.”</blockquote>
+  <p>75. sayfada Bekir adını bekler, bekler… sonra “Heyecandan isminin iki kez yankılandığını fark etmemişti.”</p>
+  <p>Bu sofada okunmak istediğin adı yaz. Sıra sana gelince adını yalnızca fısılda; sofa onu yükseltecek ve iki kez yankılayacak.</p>
+  <label for="ad">Tomarda nasıl okunmak istiyorsan öyle yaz</label>
+  <input id="ad" type="text" maxlength="60" autocomplete="off" placeholder="Adın ve künyen">
+  <p class="kucuk" style="margin-top:8px">Bekir’inki “Bekir bin Abdullah et-Türkî” idi: kendi adı, babasının adı, bir yön. Sen istediğin kadarını yaz.</p>
+  <button id="basla" type="button">Sofaya gir</button>
+  <p class="kucuk">Sesin kaydedilmez, hiçbir yere gönderilmez; yalnız bu telefonda, o anda yankılanır. Kulaklıkla daha iyi duyulur.</p>
+ </section>
+
+ <section id="a1" class="adim" style="flex:1;display:none;flex-direction:column">
+  <div id="tomarKap"><div id="tomar"><ul id="liste"></ul></div></div>
+  <div id="alt">
+   <p id="durum"></p>
+   <div id="fisilKap" style="display:none">
+    <div id="metre"><i></i></div>
+    <button id="fisil" type="button">Adını fısılda</button>
+    <button id="sessiz" class="ikinci" type="button">Mikrofonsuz</button>
+   </div>
+   <div id="kalkKap" style="display:none">
+    <button id="kalk" type="button">Ayağa kalk</button>
+    <p class="kucuk" id="kalkIpucu">Telefonu elinde tutarak ayağa kalkarsan sofa bunu fark eder.</p>
+   </div>
+   <div id="sonKap" style="display:none">
+    <button id="tekrar" class="ikinci" type="button">Yankıyı bir daha dinle</button>
+    <label class="secim"><input type="checkbox" id="goster"> <span>Adımın yalnız ilk kelimesi bugünkü tomarda başka okurlara da okunsun.</span></label>
+    <div id="sayac"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<div id="yankiYazi"></div>
+<script src="/ortak/kimlik.js"></script>
+<script>
+{
+const Q=new URLSearchParams(location.search),API=Q.get('api')||'https://api.evrenintaniklari.com',$=i=>document.getElementById(i);
+const sahip=etKimlik();
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+let CIKIS=null,kunye='',AC=null,yankiBuf=null,oda=null,okurAdlari=[],bugun=0;
+
+try{const k=localStorage.getItem('et-yanki-ad');if(k)$('ad').value=k}catch(e){}
+fetch(API+'/yanki').then(r=>r.ok?r.json():null).then(d=>{if(d){okurAdlari=d.adlar||[];bugun=d.bugun||0}}).catch(()=>{});
+
+// ---- mermer sofa: elle üretilmiş oda yankısı (erken yansımalar + uzun, parlak kuyruk)
+function odaKur(){
+ const sr=AC.sampleRate,n=Math.floor(sr*3.6),ir=AC.createBuffer(2,n,sr);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);
+  for(let i=0;i<n;i++){const t=i/sr;d[i]=(Math.random()*2-1)*Math.exp(-t/0.62)*(t<0.012?t/0.012:1)*.55}
+  [0.019,0.031,0.047,0.066,0.089,0.118].forEach((t,k)=>{const j=Math.floor((t+c*0.004)*sr);d[j]+=(.7-k*.09)*(k%2?-1:1)})}
+ const cv=AC.createConvolver();cv.buffer=ir;return cv}
+function ses(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(!CIKIS){CIKIS=AC.createDynamicsCompressor();CIKIS.threshold.value=-8;CIKIS.ratio.value=12;CIKIS.knee.value=4;CIKIS.connect(AC.destination)}if(!oda){oda=odaKur();const g=AC.createGain();g.gain.value=.9;oda.connect(g).connect(CIKIS)}}
+
+// ---- sofanın uğultusu ve dışarıdan incelerek gelen amele sesleri (s.74)
+let ortamG=null;
+function ortam(){if(ortamG)return;const sr=AC.sampleRate,n=sr*3,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let s=0;
+ for(let i=0;i<n;i++){s=s*.985+(Math.random()*2-1)*.015;d[i]=s*5}
+ const src=AC.createBufferSource();src.buffer=b;src.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=260;
+ ortamG=AC.createGain();ortamG.gain.value=0;src.connect(f).connect(ortamG).connect(CIKIS);src.start();ortamG.gain.linearRampToValueAtTime(.18,AC.currentTime+3);
+ const vur=()=>{if(!ortamG)return;const t=AC.currentTime,m=Math.floor(sr*.05),bb=AC.createBuffer(1,m,sr),dd=bb.getChannelData(0);
+  for(let i=0;i<m;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/m,9);const s2=AC.createBufferSource();s2.buffer=bb;
+  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1700+Math.random()*900;bp.Q.value=6;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;const g=AC.createGain();g.gain.value=.05+Math.random()*.05;
+  s2.connect(bp).connect(lp).connect(g);g.connect(CIKIS);g.connect(oda);s2.start(t);setTimeout(vur,900+Math.random()*2600)};
+ setTimeout(vur,1500)}
+
+// ---- tomar
+const KITAP=['Said bin Müslim el-Kelbî','Ahmet bin Süleyman el-Kâtib'];
+function satir(ad,sinif){const li=document.createElement('li');li.className=sinif||'';li.innerHTML='<span></span><span class="centik">ı</span>';li.firstChild.textContent=ad;$('liste').appendChild(li);return li}
+function kalemTik(){if(!AC)return;const t=AC.currentTime,sr=AC.sampleRate,m=Math.floor(sr*.02),b=AC.createBuffer(1,m,sr),d=b.getChannelData(0);
+ for(let i=0;i<m;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/m,4);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=3000;
+ const g=AC.createGain();g.gain.value=.12;s.connect(f).connect(g);g.connect(CIKIS);g.connect(oda);s.start(t)}
+
+async function oku(){
+ $('a0').classList.remove('acik');$('a0').style.display='none';$('a1').style.display='flex';$('a1').classList.add('acik');
+ $('zemin').classList.add('isik');
+ const adlar=[KITAP[0],...okurAdlari.slice(0,5).map(a=>({a})),KITAP[1]];
+ const lis=adlar.map(x=>typeof x==='string'?satir(x):satir(x.a,'okur'));
+ const sen=satir(kunye,'sen');sen.firstChild.textContent='· · ·';
+ $('durum').textContent='Kâtip tomarı açıyor.';
+ await bekle(400);$('tomar').classList.add('acik');await bekle(2600);
+ $('durum').textContent='Adlar okunuyor. Okunan ayağa kalkıyor, hocalarını selamlıyor.';
+ for(const li of lis){li.classList.add('okunuyor');konus(li.firstChild.textContent,.35);await bekle(1900);li.classList.remove('okunuyor');li.classList.add('okundu');kalemTik();await bekle(500)}
+ sen.classList.add('okunuyor');
+ $('durum').textContent='Tomar daralıyor. Sıra sende. Adını, yanındakine söyler gibi, yalnızca fısılda.';
+ $('fisilKap').style.display='block';
+}
+// kitaptaki adlar kâtibin uzaktan gelen sesi gibi (cihazın sesiyle, varsa)
+function konus(m,h){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(m);u.lang='tr-TR';u.rate=.85;u.volume=h;speechSynthesis.speak(u)}catch(e){}}
+
+// ---- fısıltıyı yakala: konuşma başlayınca kayda başla, susunca bitir
+async function fisilda(){
+ $('fisil').disabled=true;$('sessiz').disabled=true;
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}})}catch(e){$('durum').textContent='Mikrofon açılamadı. Adın sofada yine okunacak.';return sessizOku()}
+ const src=AC.createMediaStreamSource(st),pr=AC.createScriptProcessor(2048,1,1),sifir=AC.createGain();sifir.gain.value=0;
+ src.connect(pr);pr.connect(sifir).connect(CIKIS);
+ $('durum').textContent='Dinliyor… adını fısılda.';
+ const parca=[];let taban=0,ts=0,basladi=false,sessizSure=0,toplam=0;const sr=AC.sampleRate;
+ await new Promise(son=>{
+  const bit=setTimeout(()=>son(),9000);
+  pr.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<x.length;i++)s+=x[i]*x[i];const rms=Math.sqrt(s/x.length);
+   const dt=x.length/sr;ts+=dt;if(ts<.5){taban=Math.max(taban,rms);return}
+   $('metre').firstChild.style.width=Math.min(100,rms/Math.max(taban*6,.02)*100)+'%';
+   const ses=rms>Math.max(taban*2.2,.004);
+   if(ses&&!basladi){basladi=true;$('durum').textContent='Sofa duyuyor…'}
+   if(basladi){parca.push(new Float32Array(x));toplam+=dt;sessizSure=ses?0:sessizSure+dt;if(sessizSure>.9||toplam>5){clearTimeout(bit);son()}}};
+ });
+ pr.onaudioprocess=null;src.disconnect();pr.disconnect();st.getTracks().forEach(t=>t.stop());$('metre').firstChild.style.width='0';
+ if(toplam<.35){$('durum').textContent='Sesini duyamadık. Bir daha dene ya da mikrofonsuz devam et.';$('fisil').disabled=false;$('sessiz').disabled=false;return}
+ // baştaki küçük payı da al, sondaki sessizliği kes; konağın yaptığını yap: alçak sesi yükselt
+ const n=parca.reduce((a,p)=>a+p.length,0),buf=AC.createBuffer(1,n,sr),d=buf.getChannelData(0);let o=0,tepe=0;
+ for(const p of parca){d.set(p,o);o+=p.length}
+ for(let i=0;i<n;i++)tepe=Math.max(tepe,Math.abs(d[i]));const k=.92/Math.max(tepe,1e-4);
+ const yum=Math.floor(sr*.03);for(let i=0;i<n;i++){let g=k;if(i<yum)g*=i/yum;if(i>n-yum*4)g*=(n-i)/(yum*4);d[i]*=g}
+ yankiBuf=buf;try{localStorage.setItem('et-yanki-ad',kunye)}catch(e){}
+ yankila();
+}
+function yankila(){
+ $('durum').textContent='Adın sofada yankılanıyor…';
+ const t=AC.currentTime+.15,dur=yankiBuf?yankiBuf.duration:1.6;
+ if(yankiBuf){
+  const kat=(zaman,kuru,islak,hiz)=>{const s=AC.createBufferSource();s.buffer=yankiBuf;s.playbackRate.value=hiz;
+   const sk=AC.createDynamicsCompressor();sk.threshold.value=-30;sk.ratio.value=6;sk.knee.value=10;
+   const ton=AC.createBiquadFilter();ton.type='peaking';ton.frequency.value=220;ton.gain.value=5;ton.Q.value=.8;
+   const g1=AC.createGain();g1.gain.value=kuru;const g2=AC.createGain();g2.gain.value=islak;
+   s.connect(sk).connect(ton);ton.connect(g1).connect(CIKIS);ton.connect(g2).connect(oda);s.start(zaman)};
+  kat(t,.85,.75,1);           // sofa adını gürleştirir
+  kat(t+dur+.28,.12,.7,.985); // ve bir kez daha, uzaktan
+ }else konus(kunye,1);
+ const y=$('yankiYazi');y.innerHTML='';const a=document.createElement('span'),b=document.createElement('span');a.textContent=b.textContent=kunye;
+ a.className='bir';y.appendChild(a);setTimeout(()=>{b.className='iki';y.appendChild(b)},(dur+.4)*1000);
+ const sen=document.querySelector('#liste li.sen');sen.firstChild.textContent=kunye;
+ $('fisilKap').style.display='none';
+ setTimeout(kalkHazir,(dur*2+1.4)*1000);
+}
+function sessizOku(){yankiBuf=null;try{localStorage.setItem('et-yanki-ad',kunye)}catch(e){}yankila()}
+
+// ---- ayağa kalk: telefonun yukarı kalkışını (dikey ivme) ya da düğmeyi bekle
+let kalkti=false;
+function kalkHazir(){
+ if(kalkti)return;$('durum').textContent='Adın okundu. Herkesin bakışı sende.';$('kalkKap').style.display='block';
+ const dinle=e=>{const a=e.accelerationIncludingGravity||{},z=Math.hypot(a.x||0,a.y||0,a.z||0);if(z>13.5){removeEventListener('devicemotion',dinle);kalk()}};
+ const izin=window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission;
+ if(!izin)addEventListener('devicemotion',dinle);
+ else $('kalkIpucu').textContent='Ayağa kalkınca düğmeye dokun.';
+}
+async function kalk(){if(kalkti)return;kalkti=true;$('kalkKap').style.display='none';
+ const sen=document.querySelector('#liste li.sen');sen.classList.remove('okunuyor');await bekle(900);kalemTik();sen.classList.add('okundu');
+ $('durum').textContent='Ayaktasın. Kâtip kalemini hokkaya batırdı; adının yanına küçük bir çentik düştü.';
+ $('sonKap').style.display='block';gonder();
+}
+async function gonder(){
+ const ilk=(kunye.split(/\s+/)[0]||'').replace(/[^\p{L}’'-]/gu,'').slice(0,20);
+ const ad=$('goster').checked?ilk:'';
+ try{const r=await fetch(API+'/yanki',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sahip,ad,gizle:!$('goster').checked})});
+  const d=await r.json().catch(()=>({}));if(r.ok){bugun=d.bugun||bugun;sayac()}else if(ad&&d.hata){$('sayac').textContent=d.hata}}catch(e){sayac()}
+}
+function sayac(){$('sayac').innerHTML='Bugün bu sofada <b>'+(bugun||1)+'</b> ad okundu.'}
+
+$('basla').onclick=()=>{kunye=$('ad').value.replace(/\s+/g,' ').trim().slice(0,60);if(kunye.length<2){$('ad').focus();return}ses();ortam();oku()};
+$('ad').addEventListener('keydown',e=>{if(e.key==='Enter')$('basla').click()});
+$('fisil').onclick=fisilda;
+$('sessiz').onclick=()=>{$('fisil').disabled=true;$('sessiz').disabled=true;sessizOku()};
+$('kalk').onclick=async()=>{const izin=window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission;if(izin){try{await izin()}catch(e){}}kalk()};
+$('tekrar').onclick=()=>{ses();yankila2()};
+function yankila2(){const t=AC.currentTime+.1,dur=yankiBuf?yankiBuf.duration:1.6;if(!yankiBuf)return konus(kunye,1);
+ const s=AC.createBufferSource();s.buffer=yankiBuf;const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(CIKIS);g.connect(oda);s.start(t);
+ const s2=AC.createBufferSource();s2.buffer=yankiBuf;s2.playbackRate.value=.985;const g2=AC.createGain();g2.gain.value=.5;s2.connect(g2).connect(oda);s2.start(t+dur+.28);
+ const y=$('yankiYazi');y.innerHTML='';const a=document.createElement('span');a.textContent=kunye;a.className='bir';y.appendChild(a)}
+$('goster').onchange=gonder;
+}
+</script>
+<script src="/ortak/kaynak.js"></script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ad7b2f0976474a936336f2244bed2e"}'></script>
+</body></html>
