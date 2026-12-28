@@ -544,7 +544,11 @@
    "id": "uUwNALS7GjA",
    "yayin": "2026-12-25T10:00:00+03:00"
   },
-  {"baslik": "Şam · Cami şantiyesi, şafaktan önce", "id": "feoJOlSOkpQ", "yayin": "2026-12-25T17:00:00+03:00"},
+  {
+   "baslik": "Şam · Cami şantiyesi, şafaktan önce",
+   "id": "feoJOlSOkpQ",
+   "yayin": "2026-12-25T17:00:00+03:00"
+  },
   {
    "baslik": "Handa güvenlik kamerası",
    "id": "DiGhpwCjXhg",
@@ -560,11 +564,10 @@
    "id": "YTLJRzRUMxQ",
    "yayin": "2026-12-27T10:00:00+03:00"
   },
-  {"baslik": "Şam · Divan", "id": "z1JdR7w-fi8", "yayin": "2026-12-27T17:00:00+03:00"},
   {
-   "baslik": "Yedinci yüzyıl mekân yorumları",
-   "id": "cIdOkHktD40",
-   "yayin": "2026-12-28T15:00:00+03:00"
+   "baslik": "Şam · Divan",
+   "id": "z1JdR7w-fi8",
+   "yayin": "2026-12-27T17:00:00+03:00"
   },
   {
    "baslik": "Kendöz nedir?",
@@ -577,44 +580,9 @@
    "yayin": "2026-12-29T10:00:00+03:00"
   },
   {
-   "baslik": "Kimsenin okuyamadığı kitap",
-   "id": "BnQCP9jU3Io",
-   "yayin": "2026-12-31T10:00:00+03:00"
-  },
-  {
-   "baslik": "Kervanın mesajlaşma grubu",
-   "id": "5dOIwlWlXuA",
-   "yayin": "2027-01-01T15:00:00+03:00"
-  },
-  {
-   "baslik": "Bir tanık ne zaman tanıktır?",
-   "id": "RIMIPlIyEek",
-   "yayin": "2027-01-02T10:00:00+03:00"
-  },
-  {
-   "baslik": "Kervanla kargo takibi",
-   "id": "sf2FdnhucWY",
-   "yayin": "2027-01-03T15:00:00+03:00"
-  },
-  {
-   "baslik": "Otuz gün",
-   "id": "0GXnzDx746I",
-   "yayin": "2027-01-04T10:00:00+03:00"
-  },
-  {
-   "baslik": "Devenin şarjı",
-   "id": "d0PprkbRzVI",
-   "yayin": "2027-01-05T15:00:00+03:00"
-  },
-  {
    "baslik": "Yirmi beş dinar",
    "id": "JX-lL7CBS1o",
    "yayin": "2027-01-06T10:00:00+03:00"
-  },
-  {
-   "baslik": "Bir kervancının kilit ekranı",
-   "id": "IzPyt0YjzbE",
-   "yayin": "2027-01-07T15:00:00+03:00"
   },
   {
    "baslik": "Bir ben vardır bende (Yunus Emre)",
@@ -622,29 +590,9 @@
    "yayin": "2027-01-08T10:00:00+03:00"
   },
   {
-   "baslik": "Kervanın sesli asistanı",
-   "id": "JPxv2dNdDgs",
-   "yayin": "2027-01-09T15:00:00+03:00"
-  },
-  {
    "baslik": "Söz kalacak, söyleyiş gidecekti",
    "id": "rYMlLsV8ZVU",
    "yayin": "2027-01-10T10:00:00+03:00"
-  },
-  {
-   "baslik": "Devenin adım sayarı",
-   "id": "hasVcZQvoeo",
-   "yayin": "2027-01-11T15:00:00+03:00"
-  },
-  {
-   "baslik": "Kervandan canlı yayın",
-   "id": "LvJbCVUeixU",
-   "yayin": "2027-01-13T15:00:00+03:00"
-  },
-  {
-   "baslik": "Kervanda online check-in",
-   "id": "o86V_-0IDNQ",
-   "yayin": "2027-01-15T15:00:00+03:00"
   }
  ],
  "bekleme": {
