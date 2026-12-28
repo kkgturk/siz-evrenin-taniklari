@@ -491,6 +491,50 @@ async function atesPost(env, req, b) {
   return J(env, req, await atesOzet(env, b.sahip));
 }
 
+// ---------------- Dönüp bakanlar (s.175-176) ----------------
+// Her okur katarda altı yerden birine oturur; bakış yalnız yer numarasıyla gider, kimin kime baktığı saklanmaz.
+async function bakisDurum(env, sahip) {
+  const now = Date.now(), t = now - 15000;
+  const r = await env.DB.prepare('SELECT sahip, yer, hedef, hzaman FROM bakis WHERE zaman > ?').bind(t).all();
+  const hepsi = r.results || [];
+  const ben = hepsi.find(x => x.sahip === sahip);
+  const benim = ben ? ben.yer : -1;
+  const digerleri = hepsi.filter(x => x.sahip !== sahip && x.yer >= 0).map(x => x.yer);
+  let gelen = null, gelenZaman = null, dondu = false;
+  if (benim >= 0) {
+    const g = hepsi.filter(x => x.sahip !== sahip && x.hedef === benim && x.hzaman > now - 9000).sort((a, b) => b.hzaman - a.hzaman)[0];
+    if (g) { gelen = g.yer; gelenZaman = g.hzaman; }
+    if (ben.hedef != null && ben.hzaman > now - 20000) {
+      const o = hepsi.find(x => x.yer === ben.hedef && x.sahip !== sahip);
+      dondu = !!(o && o.hedef === benim && o.hzaman > ben.hzaman);
+    }
+  }
+  const s = await env.DB.prepare('SELECT sayi FROM sinir WHERE anahtar=?').bind(GUN() + ':gozgoze:genel').first();
+  return { benim, digerleri, gelen, gelenZaman, dondu, gozgoze: s?.sayi || 0 };
+}
+async function bakisPost(env, req, b) {
+  if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
+  if (!await sinir(env, req, 'bakis', 3000)) return hata(env, req, 'Bugünlük yeter.', 429);
+  const now = Date.now();
+  let ben = await env.DB.prepare('SELECT yer FROM bakis WHERE sahip=? AND zaman > ?').bind(b.sahip, now - 15000).first();
+  if (!ben) {
+    const r = await env.DB.prepare('SELECT yer FROM bakis WHERE zaman > ? AND sahip != ?').bind(now - 15000, b.sahip).all();
+    const dolu = new Set((r.results || []).map(x => x.yer));
+    let yer = -1; for (let i = 0; i < 6; i++) if (!dolu.has(i)) { yer = i; break; }
+    await env.DB.prepare('INSERT INTO bakis(sahip,yer,zaman,hedef,hzaman) VALUES(?,?,?,NULL,0) ON CONFLICT(sahip) DO UPDATE SET yer=excluded.yer, zaman=excluded.zaman, hedef=NULL, hzaman=0').bind(b.sahip, yer, now).run();
+  } else await env.DB.prepare('UPDATE bakis SET zaman=? WHERE sahip=?').bind(now, b.sahip).run();
+  let karsilikli = false;
+  if (b.is === 'bak') {
+    const yer = sayi(b.yer, 0, 5);
+    if (yer === null) return hata(env, req, 'yer');
+    await env.DB.prepare('UPDATE bakis SET hedef=?, hzaman=? WHERE sahip=?').bind(yer, now, b.sahip).run();
+    const benYer = (await env.DB.prepare('SELECT yer FROM bakis WHERE sahip=?').bind(b.sahip).first())?.yer;
+    const o = await env.DB.prepare('SELECT hedef, hzaman FROM bakis WHERE yer=? AND zaman > ? AND sahip != ?').bind(yer, now - 15000, b.sahip).first();
+    if (o && o.hedef === benYer && o.hzaman > now - 20000) { karsilikli = true; await genelSinir(env, 'gozgoze', 1e9); }
+  }
+  return J(env, req, Object.assign(await bakisDurum(env, b.sahip), { karsilikli }));
+}
+
 async function silPost(env, req, b) {
   if (!kimlikOk(b.sahip)) return hata(env, req, 'kimlik');
   await env.DB.batch([
@@ -502,7 +546,8 @@ async function silPost(env, req, b) {
     env.DB.prepare('DELETE FROM tarik WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nabiz WHERE sahip=?').bind(b.sahip),
     env.DB.prepare('DELETE FROM nobet WHERE sahip=?').bind(b.sahip),
-    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip)
+    env.DB.prepare('DELETE FROM ates WHERE sahip=?').bind(b.sahip),
+    env.DB.prepare('DELETE FROM bakis WHERE sahip=?').bind(b.sahip)
   ]);
   return J(env, req, { tamam: true });
 }
@@ -588,6 +633,7 @@ export default {
         if (p === '/nabiz') return nabizPost(env, req, b);
         if (p === '/nobet') return nobetPost(env, req, b);
         if (p === '/ates') return atesPost(env, req, b);
+        if (p === '/bakis') return bakisPost(env, req, b);
         if (p === '/sil') return silPost(env, req, b);
       }
       return hata(env, req, 'yok', 404);
